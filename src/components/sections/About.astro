@@ -3,29 +3,48 @@ import { about } from '../../data/business';
 ---
 
 <section id="about" class="section">
-  <div class="container about">
-    <div class="portrait">Portrait to be supplied</div>
+  <div class="container about-grid">
     <div>
-      <h2>About me</h2>
+      <p class="eyebrow">01 / About me</p>
+      <h2>I'm Giuseppe.</h2>
       {about.map((paragraph) => <p>{paragraph}</p>)}
+      <a href="#services">What I do <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="portrait" role="img" aria-label="Giuseppe's portrait pending">
+      <span>Giuseppe's portrait to be supplied</span>
     </div>
   </div>
 </section>
+
 <style>
-  .about {
+  .about-grid {
     display: grid;
     gap: 2rem;
     align-items: center;
   }
+  .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
   .portrait {
     display: grid;
-    place-items: center;
-    min-height: 260px;
+    place-content: center;
+    aspect-ratio: 4 / 3;
     background: var(--color-stone);
+    padding: 1rem;
+    text-align: center;
   }
-  @media (min-width: 760px) {
-    .about {
-      grid-template-columns: 1fr 1.3fr;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    text-underline-offset: 0.3rem;
+  }
+  @media (min-width: 800px) {
+    .about-grid {
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 4rem;
     }
   }

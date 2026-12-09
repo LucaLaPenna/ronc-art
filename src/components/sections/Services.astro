@@ -4,33 +4,66 @@ import { services } from '../../data/services';
 
 <section id="services" class="section services">
   <div class="container">
-    <h2>What I do</h2>
+    <p class="eyebrow">02 / Services</p>
+    <h2>What I do.</h2>
+    <p class="introduction">
+      General building and specialist finishes for homes and commercial spaces.
+    </p>
     <ul>
       {
-        services.map((service) => (
+        services.map((service, index) => (
           <li>
+            <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <h3>{service.name}</h3>
             <p>{service.description}</p>
           </li>
         ))
       }
     </ul>
+    <a href="#contact">Discuss your project <span aria-hidden="true">→</span></a>
   </div>
 </section>
+
 <style>
   .services {
     background: var(--color-olive);
     color: white;
   }
+  .eyebrow,
+  .number {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .introduction {
+    max-width: 36rem;
+  }
   ul {
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    margin-block: 2rem;
   }
   li {
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-stone);
+  }
+  .number {
+    margin-bottom: 0.8rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    text-underline-offset: 0.3rem;
+  }
+  @media (min-width: 900px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>
