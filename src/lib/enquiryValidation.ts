@@ -9,8 +9,7 @@ export interface Enquiry {
 }
 
 export type EnquiryResult =
-  | { ok: true; value: Enquiry }
-  | { ok: false; reason: 'invalid' | 'too_large' };
+  { ok: true; value: Enquiry } | { ok: false; reason: 'invalid' | 'too_large' };
 
 const encoder = new TextEncoder();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
