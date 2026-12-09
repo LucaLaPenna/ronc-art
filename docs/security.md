@@ -4,15 +4,14 @@
 
 Every pull request and push to main runs quality, application security and workflow security checks. The security workflow also runs daily at 04:23 UTC and supports manual dispatch. The jobs fail on scanner errors; no findings are silently ignored.
 
-| Check                                                                                       | Failure threshold                  |
-| ------------------------------------------------------------------------------------------- | ---------------------------------- |
-| ESLint, Prettier, Astro check, Vitest, source length, build                                 | Any failure                        |
-| Gitleaks (full reachable Git history and working tree)                                      | Any secret                         |
-| npm audit                                                                                   | High or critical                   |
-| Trivy repository scan (including development dependencies and infrastructure configuration) | High or critical                   |
-| Semgrep community default rules                                                             | Any reported finding or scan error |
-| Actionlint                                                                                  | Any error                          |
-| Zizmor offline workflow audits                                                              | Medium or higher                   |
+Findings policy:
+
+- npm audit and Trivy: critical findings block; all lower severities remain visible for review.
+- Gitleaks: every detected secret blocks, because exposed credentials are treated as critical.
+- Semgrep and Zizmor: report findings without blocking because these configurations do not provide a native critical severity threshold. Scanner execution and configuration errors still block.
+- ESLint, Prettier, Astro check, Vitest, source length, build and Actionlint: any failure blocks.
+
+Review all reported findings before production launch. A passing scan is not a declaration of security.
 
 Trivy publishes a CycloneDX SBOM for each scan. Reports and builds are retained for seven days. Gitleaks redacts secret values. Semgrep runs locally in CI, fetches community rules, disables metrics and does not require a cloud account. Zizmor offline mode does not perform GitHub API dependent audits.
 
