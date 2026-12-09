@@ -4,13 +4,15 @@ export const business = {
   location: 'Cambridge',
   domain: 'ronc-art.co.uk',
   description: 'General Building & Property Services',
+  logo: '/images/ronc-logo.webp',
   contact: {
-    email: '',
-    phone: '',
+    email: 'Info@ronc-art.co.uk',
+    phone: '+44 7753 174676',
+    alternativePhone: '+44 7935 809176',
   },
   social: {
-    instagram: '',
-    tiktok: '',
+    instagram: 'https://www.instagram.com/ronc_art2/',
+    tiktok: 'https://www.tiktok.com/@giusepperonca7',
   },
 } as const;
 
