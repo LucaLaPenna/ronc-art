@@ -2,14 +2,13 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 
 const limit = 300;
-const directories = ['src', 'backend', 'infrastructure', 'tests', 'scripts'];
 const extensions = new Set(['.astro', '.ts', '.js', '.mjs', '.css', '.tf', '.json', '.yaml', '.yml', '.html', '.tsx', '.jsx']);
 const violations = [];
-const ignored = new Set(['node_modules', 'dist', '.astro', '.terraform', 'coverage']);
+const ignored = new Set(['node_modules', 'dist', '.astro', '.terraform', 'coverage', '.git', '.github']);
 
 async function inspect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (ignored.has(entry.name) || entry.name === 'package-lock.json') continue;
+    if (ignored.has(entry.name) || entry.name === 'package-lock.json' || entry.name.endsWith('.generated.ts')) continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) {
       await inspect(path);
@@ -21,7 +20,7 @@ async function inspect(directory) {
   }
 }
 
-for (const directory of directories) await inspect(directory);
+await inspect('.');
 
 if (violations.length) {
   console.error(`Source files must not exceed ${limit} lines:\n${violations.join('\n')}`);

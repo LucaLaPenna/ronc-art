@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12.0 <23"
+    "node": ">=22.22.3 <23",
+    "npm": ">=11.19.1 <12"
   },
   "scripts": {
     "dev": "astro dev",
@@ -32,5 +33,6 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
     "vitest": "^4.0.0"
-  }
+  },
+  "packageManager": "npm@11.19.1"
 }

@@ -6,9 +6,10 @@ Production domain: `ronc-art.co.uk`. The website is not yet ready for public rel
 
 ## Development
 
-Requires Node.js 22.12 or later within Node 22 and npm.
+Requires Node.js 22.23.5 (see `.nvmrc`) and npm 11.19.1. The newer npm resolver avoids a known npm 10 peer dependency resolution crash.
 
 ```sh
+npm install --global npm@11.19.1
 npm install
 npm run dev
 ```
