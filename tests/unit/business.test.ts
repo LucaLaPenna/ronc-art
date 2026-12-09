@@ -6,7 +6,9 @@ describe('Ronc Art business content', () => {
   it('uses the confirmed production domain and location', () => {
     expect(business.domain).toBe('ronc-art.co.uk');
     expect(business.location).toBe('Cambridge');
-    expect(about.join(' ')).toContain('2019');
+    expect(business.owner).toBe('Giuseppe Antonio Ronca');
+    expect(business.serviceRadiusMiles).toBe(15);
+    expect(about.join(' ')).toContain('building business');
   });
 
   it('includes general building and Venetian plaster without advertising excluded trades', () => {

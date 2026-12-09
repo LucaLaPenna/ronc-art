@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 coverage/
+build/
 .env
 .env.*
 !.env.example
@@ -11,4 +12,11 @@ coverage/
 *.tfplan
 *.tfvars
 !*.tfvars.example
+*.tfvars.json
+*.tfbackend
+backend.local.hcl
+crash.log
+crash.*.log
 .DS_Store
+playwright-report/
+test-results/

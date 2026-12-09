@@ -1,0 +1,3 @@
+bucket = "ronc-art-terraform-state-REPLACE_ACCOUNT_ID"
+key    = "preview/terraform.tfstate"
+region = "eu-west-2"
