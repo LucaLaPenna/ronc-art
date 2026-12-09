@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    encrypt      = true
+    # Inherit the state bucket SSE-KMS default rather than request SSE-S3.
     use_lockfile = true
   }
 }
