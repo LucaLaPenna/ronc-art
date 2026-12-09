@@ -20,7 +20,9 @@
     "validate": "npm run lint && npm run check && npm test && npm run check:lines && npm run build",
     "test:browser": "playwright test",
     "test:browser:install": "playwright install chromium webkit",
-    "test:browser:report": "playwright show-report"
+    "test:browser:report": "playwright show-report",
+    "build:production": "node scripts/buildProduction.mjs",
+    "test:release": "node --test tests/release/*.test.mjs"
   },
   "dependencies": {
     "astro": "7.4.14"
