@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 coverage/
+build/
 .env
 .env.*
 !.env.example
@@ -17,3 +18,5 @@ backend.local.hcl
 crash.log
 crash.*.log
 .DS_Store
+playwright-report/
+test-results/

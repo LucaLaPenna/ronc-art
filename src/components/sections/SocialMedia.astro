@@ -1,0 +1,50 @@
+---
+import { business } from '../../data/business';
+
+const links = [
+  { name: 'Instagram', url: business.social.instagram },
+  { name: 'TikTok', url: business.social.tiktok },
+].filter(({ url }) => url.length > 0);
+---
+
+<section class="section social" aria-labelledby="social-heading">
+  <div class="container">
+    <h2 id="social-heading">Follow our work.</h2>
+    <p>Updates and completed projects on social media.</p>
+    {
+      links.length > 0 ? (
+        <ul>
+          {links.map(({ name, url }) => (
+            <li>
+              <a href={url}>{name} ↗</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="preview-note">Verified profile links to be supplied.</p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .social {
+    background: var(--color-stone);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    text-underline-offset: 0.3rem;
+  }
+  .preview-note {
+    font-size: 0.9rem;
+  }
+</style>

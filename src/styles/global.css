@@ -12,6 +12,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.65;
+  padding-bottom: calc(65px + env(safe-area-inset-bottom));
 }
 h1,
 h2,
@@ -22,7 +23,8 @@ h3 {
   line-height: 1.15;
 }
 h1 {
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  overflow-wrap: anywhere;
 }
 h2 {
   font-size: clamp(2rem, 4vw, 3.25rem);
@@ -49,7 +51,10 @@ img {
   padding-block: var(--section-space);
 }
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
   background: var(--color-bronze);
   color: var(--color-black);
   padding: 0.8rem 1.4rem;
@@ -59,5 +64,16 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 800px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 799px) {
+  html {
+    scroll-padding-bottom: calc(65px + env(safe-area-inset-bottom));
   }
 }

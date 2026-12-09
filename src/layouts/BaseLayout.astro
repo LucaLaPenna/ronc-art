@@ -1,6 +1,8 @@
 ---
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import ContactActions from '../components/layout/ContactActions.astro';
+import { release } from '../data/release';
 import '../styles/global.css';
 
 interface Props {
@@ -9,6 +11,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -17,7 +20,19 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    {
+      release.publicSite ? (
+        <>
+          <link rel="canonical" href={canonical.href} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical.href} />
+          <meta property="og:type" content="website" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex, nofollow" />
+      )
+    }
     <title>{title}</title>
   </head>
   <body>
@@ -25,6 +40,7 @@ const { title, description } = Astro.props;
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
+    <ContactActions />
   </body>
 </html>
 <style>

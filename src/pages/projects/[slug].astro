@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGallery from '../../components/gallery/ProjectGallery.astro';
+import BeforeAfter from '../../components/gallery/BeforeAfter.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={`${project.title} | Ronc Art`} description={project.summary}>
+  <section class="section">
+    <div class="container">
+      <p><a href="/projects/">All projects</a></p>
+      <p>{project.category}</p>
+      <h1>{project.title}</h1>
+      <p>{project.summary}</p>
+      <ProjectGallery photos={project.photos} />
+      {
+        project.comparison && (
+          <BeforeAfter
+            id="project-comparison"
+            before={project.comparison.before}
+            after={project.comparison.after}
+          />
+        )
+      }
+      <p><a class="button" href="/#contact">Discuss your project</a></p>
+    </div>
+  </section>
+</BaseLayout>
