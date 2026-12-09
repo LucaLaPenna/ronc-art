@@ -45,7 +45,7 @@ jobs:
             jq -e --arg sha "$HEAD_SHA" --arg repo "$GITHUB_REPOSITORY" \
               '.state == "open" and .head.sha == $sha and .head.repo.full_name == $repo' >/dev/null
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100")
-          for file in validate security pipeline-security infrastructure; do
+          for file in validate security pipeline-security infrastructure browser; do
             run_id=$(jq -er --arg path ".github/workflows/$file.yml" \
               '[.workflow_runs[] | select((.path | split("@")[0]) == $path)] | sort_by(.run_number) | last | select(.conclusion == "success") | .id' <<< "$runs")
             if [[ "$file" == "validate" ]]; then

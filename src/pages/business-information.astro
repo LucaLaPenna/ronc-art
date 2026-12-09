@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+---
+
+<BaseLayout
+  title="Business information | Ronc Art"
+  description="Trading information for Ronc Art."
+>
+  <article class="container section">
+    <h1>Business information</h1>
+    <p>{business.owner} trades as {business.name}.</p>
+    <p>Independent building services based in Cambridge.</p>
+    <p>Preview only: business correspondence address pending approval.</p>
+    <p>
+      <a href={`mailto:${business.contact.email}`}>Email Ronc Art</a>
+    </p>
+  </article>
+</BaseLayout>

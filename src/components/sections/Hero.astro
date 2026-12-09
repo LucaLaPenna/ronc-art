@@ -3,28 +3,89 @@ import { business } from '../../data/business';
 ---
 
 <section class="section hero">
-  <div class="container">
-    <p class="location">{business.location}</p>
-    <h1>{business.description}</h1>
-    <p>Construction, interiors, exteriors and specialist finishes.</p>
-    <a class="button" href="#services">Explore my services</a>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="location">Cambridge · Residential &amp; commercial</p>
+      <h1>{business.description}</h1>
+      <p class="intro">
+        Building, renovations and specialist finishes for homes and commercial
+        properties in Cambridge and the surrounding areas.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#contact">Request a quote</a>
+        <a class="work-link" href="#services">Explore our services</a>
+        <a class="work-link" href="#projects"
+          >See our work <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+    <div
+      class="project-preview"
+      role="img"
+      aria-label="Project photograph pending"
+    >
+      <span>RONC ART · PORTFOLIO</span>
+      <p>Real project photograph to be supplied</p>
+    </div>
   </div>
 </section>
+
 <style>
   .hero {
     background: var(--color-black);
     color: var(--color-ivory);
-    padding-block: clamp(4rem, 12vw, 10rem);
+    padding-block: clamp(2.75rem, 7vw, 7rem);
+  }
+  .hero-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .location {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .intro {
+    max-width: 38rem;
+    font-size: 1.05rem;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    text-underline-offset: 0.3rem;
   }
   .button:focus-visible {
     outline-color: var(--color-ivory);
   }
-  h1 {
-    max-width: 850px;
+  .project-preview {
+    display: grid;
+    place-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    min-height: 16rem;
+    aspect-ratio: 4 / 3;
+    background: var(--color-stone);
+    color: var(--color-black);
+    text-align: center;
   }
-  .location {
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--color-stone);
+  .project-preview span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 1fr;
+      gap: 4rem;
+    }
   }
 </style>

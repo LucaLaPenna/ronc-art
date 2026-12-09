@@ -1,11 +1,11 @@
 # Content and branding
 
-Giuseppe is originally from Italy, moved to Cambridge in 2019 and has worked in construction throughout his working life. He established his independent business around five years before December 2026. Confirm the precise establishment date before publication.
+Ronc Art is an independent building business operated by Giuseppe Antonio Ronca. Focus the public website on services, completed projects, geographical coverage and quotations rather than personal biography. A portrait is not required.
 
-Ronc Art undertakes residential and commercial work, indoors and outdoors. Do not advertise plumbing or electrical work.
+Ronc Art undertakes residential and commercial work, indoors and outdoors. Do not advertise plumbing or electrical work. Do not publish invented prices; provide a clear route to request a project-specific quote.
 
-Outstanding assets: original logo (remove only its slogan), Giuseppe's portrait, completed project images and videos with permissions, verified Instagram and TikTok URLs, telephone, email, service areas and genuine reviews.
+The owner supplied the logo, two telephone numbers, email and social profiles on 9 December 2026. The local WebP artwork excludes the slogan without redrawing the logo. Social profile URLs omit share parameters.
 
-No invented testimonials or photos purporting to show his work. Keep provisional details out of production.
+The approximate service area is 15 miles from Cambridge city centre. The locally hosted schematic uses approximate settlement positions (Cambridge 52.205 N, 0.1225 E) from public geographic references: https://en.wikipedia.org/wiki/Cambridge and https://countrystatecity.org/country/united-kingdom/cambridgeshire . It is illustrative, not a driving-distance map; no map provider, external requests or trackers are required.
 
-The current text logo is a temporary development placeholder, not a replacement brand. Confirm all first-person copy with Giuseppe.
+Outstanding content: approved photographs of completed projects, and the business correspondence address. The owner confirms the business is not VAT registered. No invented testimonials or project photos.
