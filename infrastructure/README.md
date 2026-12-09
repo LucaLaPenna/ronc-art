@@ -2,7 +2,7 @@
 
 Plan only. No resources have been created or approved for deployment.
 
-Use the separate bootstrap root to create the encrypted, versioned state bucket after the AWS account and region are approved. Keep the bootstrap state in approved encrypted storage, never in Git or a CI artifact. The website root uses separate backend keys for preview and production, native S3 lockfiles, and an explicit AWS account allowlist. Do not run these roots with unapproved account credentials.
+Use the separate bootstrap root to create the encrypted, versioned state bucket after the AWS account and region are approved. Keep the bootstrap state in approved encrypted storage, never in Git or a CI artifact. The website root uses separate backend keys for preview and production, native S3 lockfiles, and an explicit AWS account allowlist. The backend omits the explicit encrypt option so S3 uses the bootstrap bucket SSE-KMS default for state and lock objects; verify this configuration before use. Do not run these roots with unapproved account credentials.
 
 For validation without AWS credentials, run the following from the repository root:
 
