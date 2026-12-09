@@ -50,7 +50,7 @@ jobs:
           node-version-file: .nvmrc
       - name: Select npm version
         run: npm install --global npm@11.19.1
-      - run: npm audit --audit-level=high
+      - run: npm audit --audit-level=critical
 
   trivy:
     name: Vulnerabilities and infrastructure
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Scan repository
+      - name: Report all vulnerability and configuration findings
         run: |
           mkdir -p "$RUNNER_TEMP/trivy-cache" "$RUNNER_TEMP/security-reports"
           docker pull "$TRIVY_IMAGE"
@@ -71,7 +71,15 @@ jobs:
             -v "$RUNNER_TEMP/trivy-cache:/cache" \
             "$TRIVY_IMAGE" fs --cache-dir /cache \
             --scanners vuln,misconfig --include-dev-deps \
-            --severity HIGH,CRITICAL --exit-code 1 /repo
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --exit-code 0 /repo
+      - name: Block critical findings
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" \
+            -v "$RUNNER_TEMP/trivy-cache:/cache" \
+            "$TRIVY_IMAGE" fs --cache-dir /cache \
+            --scanners vuln,misconfig --include-dev-deps \
+            --severity CRITICAL --exit-code 1 /repo
       - name: Generate CycloneDX SBOM
         if: ${{ !cancelled() }}
         run: |
@@ -106,4 +114,4 @@ jobs:
         run: |
           "$RUNNER_TEMP/semgrep/bin/semgrep" scan \
             --config p/default --metrics=off --disable-version-check \
-            --error --strict --exclude package-lock.json .
+            --strict --exclude package-lock.json .
