@@ -1,9 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import {
-  verifyPublicBuild,
-  verifyReleaseApproval,
-} from './releaseChecks.mjs';
+import { verifyPublicBuild, verifyReleaseApproval } from './releaseChecks.mjs';
 import { business } from '../src/data/business.ts';
 import { projects } from '../src/data/projects.ts';
 

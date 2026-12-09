@@ -47,7 +47,8 @@ export async function verifyReleaseApproval(approval, business, projects) {
   }
 }
 
-const placeholder = /development preview|draft for review|preview only|to be supplied|will be added before launch|not an approved public privacy notice|review before publication|portrait pending|photograph pending|require confirmation before launch|contact details and the date of this notice/i;
+const placeholder =
+  /development preview|draft for review|preview only|to be supplied|will be added before launch|not an approved public privacy notice|review before publication|portrait pending|photograph pending|require confirmation before launch|contact details and the date of this notice/i;
 
 export async function verifyPublicBuild(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -56,7 +57,10 @@ export async function verifyPublicBuild(directory) {
       await verifyPublicBuild(path);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');
-      if (placeholder.test(html) || /name=["']robots["'][^>]*noindex/i.test(html)) {
+      if (
+        placeholder.test(html) ||
+        /name=["']robots["'][^>]*noindex/i.test(html)
+      ) {
         throw new Error('Preview content or indexing restriction in ' + path);
       }
     }

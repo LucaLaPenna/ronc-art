@@ -1,7 +1,4 @@
-import {
-  validateEnquiry,
-  type Enquiry,
-} from '../src/lib/enquiryValidation.js';
+import { validateEnquiry, type Enquiry } from '../src/lib/enquiryValidation.js';
 
 interface Request {
   requestContext?: { http?: { method?: string } };

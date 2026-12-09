@@ -6,7 +6,11 @@ import { release } from '../../data/release';
 <footer>
   <div class="container">
     <p><strong>{business.name}</strong> · {business.location}</p>
-    {!release.publicSite && <p>Development preview. Not yet open for enquiries.</p>}
+    {
+      !release.publicSite && (
+        <p>Development preview. Not yet open for enquiries.</p>
+      )
+    }
     <nav aria-label="Legal information">
       <a href="/privacy/">Privacy notice</a>
       <a href="/cookies/">Cookies</a>

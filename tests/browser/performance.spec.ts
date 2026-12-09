@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage stays within static asset and request budgets', async ({ page }) => {
+test('homepage stays within static asset and request budgets', async ({
+  page,
+}) => {
   const responses = new Map<string, number>();
   const pending: Promise<void>[] = [];
   page.on('response', (response) => {

@@ -12,7 +12,9 @@ import {
 
 test('unknown or false approval values block a release', () => {
   assert.deepEqual(missingApprovals({}), requiredApprovals);
-  assert.ok(missingApprovals({ contentApproved: 'true' }).includes('contentApproved'));
+  assert.ok(
+    missingApprovals({ contentApproved: 'true' }).includes('contentApproved'),
+  );
 });
 
 test('unapproved content cannot be released', async () => {

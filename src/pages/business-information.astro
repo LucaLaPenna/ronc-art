@@ -3,10 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { business } from '../data/business';
 ---
 
-<BaseLayout title="Business information | Ronc Art" description="Trading information for Ronc Art.">
+<BaseLayout
+  title="Business information | Ronc Art"
+  description="Trading information for Ronc Art."
+>
   <article class="container section">
     <h1>Business information</h1>
-    <p>{business.name} is an independent building business based in {business.location}.</p>
-    <p><strong>Preview only:</strong> full legal trading identity, service address, contact details and applicable VAT information require confirmation before launch.</p>
+    <p>
+      {business.name} is an independent building business based in {
+        business.location
+      }.
+    </p>
+    <p>
+      <strong>Preview only:</strong> full legal trading identity, service address,
+      contact details and applicable VAT information require confirmation before launch.
+    </p>
   </article>
 </BaseLayout>
