@@ -4,7 +4,9 @@ test('supplied logo and contact links render locally', async ({ page }) => {
   await page.goto('/');
   const logo = page.locator('header img');
   await expect(logo).toBeVisible();
-  const width = await logo.evaluate((img: HTMLImageElement) => img.naturalWidth);
+  const width = await logo.evaluate(
+    (img: HTMLImageElement) => img.naturalWidth,
+  );
   expect(width).toBe(240);
   const contact = page.locator('#contact');
   await expect(contact.locator('a[href="tel:+447753174676"]')).toBeVisible();
