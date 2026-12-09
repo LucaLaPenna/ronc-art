@@ -4,15 +4,24 @@ import ProjectCard from '../../components/gallery/ProjectCard.astro';
 import { projects } from '../../data/projects';
 ---
 
-<BaseLayout title="My work | Ronc Art" description="Completed building and renovation projects in Cambridge.">
+<BaseLayout
+  title="My work | Ronc Art"
+  description="Completed building and renovation projects in Cambridge."
+>
   <section class="section">
     <div class="container">
       <h1>My work</h1>
-      {projects.length === 0 ? (
-        <p>Approved project photographs will be added before launch.</p>
-      ) : (
-        <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
-      )}
+      {
+        projects.length === 0 ? (
+          <p>Approved project photographs will be added before launch.</p>
+        ) : (
+          <div class="project-grid">
+            {projects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )
+      }
       <p><a href="/#contact">Discuss your own project</a></p>
     </div>
   </section>

@@ -12,29 +12,52 @@ const { before, after, id } = Astro.props;
 
 <figure class="comparison" data-comparison>
   <div class="images">
-    <img src={after.src} alt={after.alt} width={after.width} height={after.height} loading="lazy" decoding="async" />
+    <img
+      src={after.src}
+      alt={after.alt}
+      width={after.width}
+      height={after.height}
+      loading="lazy"
+      decoding="async"
+    />
     <div class="before">
-      <img src={before.src} alt={before.alt} width={before.width} height={before.height} loading="lazy" decoding="async" />
+      <img
+        src={before.src}
+        alt={before.alt}
+        width={before.width}
+        height={before.height}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <span class="before-label" aria-hidden="true">Before</span>
     <span class="after-label" aria-hidden="true">After</span>
   </div>
   <label for={id}>Before and after comparison</label>
-  <input id={id} type="range" min="0" max="100" value="50" aria-valuetext="50% before" />
+  <input
+    id={id}
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-valuetext="50% before"
+  />
   <figcaption>Move the slider to compare both photographs.</figcaption>
 </figure>
 
 <script>
   function initialiseComparisons() {
-    document.querySelectorAll<HTMLElement>('[data-comparison]').forEach((figure) => {
-      const range = figure.querySelector<HTMLInputElement>('input');
-      if (!range || range.dataset.ready) return;
-      range.dataset.ready = 'true';
-      range.addEventListener('input', () => {
-        figure.style.setProperty('--reveal', range.value + '%');
-        range.setAttribute('aria-valuetext', range.value + '% before');
+    document
+      .querySelectorAll<HTMLElement>('[data-comparison]')
+      .forEach((figure) => {
+        const range = figure.querySelector<HTMLInputElement>('input');
+        if (!range || range.dataset.ready) return;
+        range.dataset.ready = 'true';
+        range.addEventListener('input', () => {
+          figure.style.setProperty('--reveal', range.value + '%');
+          range.setAttribute('aria-valuetext', range.value + '% before');
+        });
       });
-    });
   }
   initialiseComparisons();
 </script>

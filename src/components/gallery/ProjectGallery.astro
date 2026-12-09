@@ -8,14 +8,23 @@ const { photos } = Astro.props;
 ---
 
 <div class="gallery">
-  {photos.map((photo) => (
-    <figure>
-      <a href={photo.src} aria-label={`View full photograph: ${photo.alt}`}>
-        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-      </a>
-      <figcaption>{photo.alt}</figcaption>
-    </figure>
-  ))}
+  {
+    photos.map((photo) => (
+      <figure>
+        <a href={photo.src} aria-label={`View full photograph: ${photo.alt}`}>
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <figcaption>{photo.alt}</figcaption>
+      </figure>
+    ))
+  }
 </div>
 
 <style>

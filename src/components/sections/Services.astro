@@ -13,14 +13,17 @@ import { services } from '../../data/services';
       {
         services.map((service, index) => (
           <li>
-            <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
             <h3>{service.name}</h3>
             <p>{service.description}</p>
           </li>
         ))
       }
     </ul>
-    <a href="#contact">Discuss your project <span aria-hidden="true">→</span></a>
+    <a href="#contact">Discuss your project <span aria-hidden="true">→</span></a
+    >
   </div>
 </section>
 

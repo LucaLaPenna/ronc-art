@@ -26,9 +26,15 @@ const { project } = Astro.props;
       <h1>{project.title}</h1>
       <p>{project.summary}</p>
       <ProjectGallery photos={project.photos} />
-      {project.comparison && (
-        <BeforeAfter id="project-comparison" before={project.comparison.before} after={project.comparison.after} />
-      )}
+      {
+        project.comparison && (
+          <BeforeAfter
+            id="project-comparison"
+            before={project.comparison.before}
+            after={project.comparison.after}
+          />
+        )
+      }
       <p><a class="button" href="/#contact">Discuss your project</a></p>
     </div>
   </section>

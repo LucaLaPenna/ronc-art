@@ -14,7 +14,11 @@ const links = [
     {
       links.length > 0 ? (
         <ul>
-          {links.map(({ name, url }) => <li><a href={url}>{name} ↗</a></li>)}
+          {links.map(({ name, url }) => (
+            <li>
+              <a href={url}>{name} ↗</a>
+            </li>
+          ))}
         </ul>
       ) : (
         <p class="preview-note">Verified profile links to be supplied.</p>

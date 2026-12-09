@@ -18,7 +18,9 @@ describe('approved portfolio content', () => {
         photos.push(project.comparison.before, project.comparison.after);
       }
       for (const photo of photos) {
-        expect(photo.src).toMatch(/^\/images\/projects\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/);
+        expect(photo.src).toMatch(
+          /^\/images\/projects\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/,
+        );
         expect(photo.alt.trim()).not.toBe('');
         expect(photo.width).toBeGreaterThan(0);
         expect(photo.height).toBeGreaterThan(0);

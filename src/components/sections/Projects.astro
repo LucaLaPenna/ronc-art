@@ -6,11 +6,17 @@ import ProjectCard from '../gallery/ProjectCard.astro';
 <section id="projects" class="section">
   <div class="container">
     <h2>My work</h2>
-    {projects.length === 0 ? (
-      <p>Approved project photographs will be added before launch.</p>
-    ) : (
-      <div class="project-grid">{projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}</div>
-    )}
+    {
+      projects.length === 0 ? (
+        <p>Approved project photographs will be added before launch.</p>
+      ) : (
+        <div class="project-grid">
+          {projects.slice(0, 3).map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      )
+    }
     <a class="button" href="/projects/">View portfolio</a>
   </div>
 </section>

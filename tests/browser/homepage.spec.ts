@@ -30,9 +30,7 @@ test('page fits the viewport and has a visible keyboard skip link', async ({
 
 test('services navigation resolves to a real section', async ({ page }) => {
   await page.goto('/');
-  await page
-    .getByRole('link', { name: 'Explore my services' })
-    .click();
+  await page.getByRole('link', { name: 'Explore my services' }).click();
   await expect(page).toHaveURL(/#services$/);
   await expect(page.locator('#services')).toBeInViewport();
 });
