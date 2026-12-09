@@ -1,9 +1,31 @@
+---
+import { projects } from '../../data/projects';
+import ProjectCard from '../gallery/ProjectCard.astro';
+---
+
 <section id="projects" class="section">
   <div class="container">
-    <h2>My work</h2>
-    <p>
-      Project photographs and galleries will be added here once supplied and
-      approved.
-    </p>
+    <h2>Our projects</h2>
+    {
+      projects.length === 0 ? (
+        <p>Approved project photographs will be added before launch.</p>
+      ) : (
+        <div class="project-grid">
+          {projects.slice(0, 3).map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      )
+    }
+    <a class="button" href="/projects/">View portfolio</a>
   </div>
 </section>
+
+<style>
+  .project-grid {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+</style>

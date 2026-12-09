@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+---
+
+<BaseLayout
+  title="Privacy notice | Ronc Art"
+  description="Proposed privacy information for Ronc Art."
+>
+  <article class="container section">
+    <h1>Privacy notice</h1>
+    <p>
+      <strong>Draft for review. Not an approved public privacy notice.</strong>
+    </p>
+    <h2>Who is responsible for your information?</h2>
+    <p>
+      {business.owner}, trading as {business.name}, is the proposed data
+      controller. Confirm the business correspondence address and privacy
+      contact before publication.
+    </p>
+    <h2>Information and purposes</h2>
+    <p>
+      The proposed enquiry service uses your name, email address and project
+      message to respond to your request. Please do not submit sensitive
+      information. The service is disabled in the review environment.
+    </p>
+    <h2>Lawful basis and retention</h2>
+    <p>
+      Handling requests for a quotation may be necessary to take steps at your
+      request before entering a contract. Other enquiries may rely on legitimate
+      interests where appropriate. The business must approve the applicable
+      bases and the retention schedule before activation.
+    </p>
+    <h2>Recipients and transfers</h2>
+    <p>
+      Amazon Web Services is the proposed hosting and email delivery provider.
+      Confirm the processing locations, recipients, contracts and any
+      international transfer safeguards before publication.
+    </p>
+    <h2>Your rights</h2>
+    <p>
+      Depending on the circumstances, you may have rights to access, correct,
+      erase, restrict or object to processing, or receive your information in a
+      portable format. You may also complain to the Information Commissioner's
+      Office at <a href="https://ico.org.uk/">ico.org.uk</a>.
+    </p>
+    <p>
+      Contact details and the date of this notice will be provided after
+      approval.
+    </p>
+  </article>
+</BaseLayout>

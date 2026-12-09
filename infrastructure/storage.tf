@@ -59,10 +59,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "website" {
 
 data "aws_iam_policy_document" "website" {
   dynamic "statement" {
-    for_each = aws_cloudfront_distribution.preview
+    for_each = concat(aws_cloudfront_distribution.preview, aws_cloudfront_distribution.production)
 
     content {
-      sid       = "AllowPreviewCloudFront"
+      sid       = "AllowWebsiteCloudFront"
       actions   = ["s3:GetObject"]
       resources = ["${aws_s3_bucket.website.arn}/*"]
 
