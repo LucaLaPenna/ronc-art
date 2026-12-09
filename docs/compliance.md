@@ -2,7 +2,7 @@
 
 This checklist is an engineering baseline, not a declaration of legal compliance.
 
-- [ ] Confirm Giuseppe's full legal name, trading name, business address, contact details and VAT status.
+- [ ] Confirm the business correspondence address. Legal name, trading name, contact details and non-registration for VAT have been supplied.
 - [ ] Confirm which services and geographical areas are offered.
 - [ ] Publish an accurate privacy notice describing controller details, purposes, lawful bases, retention, recipients, rights and applicable transfers.
 - [ ] Complete the ICO fee self-assessment and document the result.
