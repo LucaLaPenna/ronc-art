@@ -5,7 +5,9 @@ import { navigation } from '../../data/navigation';
 
 <header>
   <div class="container header">
-    <a class="brand" href="/" aria-label="Ronc Art home">{business.name}</a>
+    <a class="brand" href="/" aria-label="Ronc Art home">
+      <img src={business.logo} alt={business.name} width="240" height="225" />
+    </a>
     <details class="mobile-menu" data-mobile-menu>
       <summary>Menu <span aria-hidden="true">☰</span></summary>
       <nav aria-label="Mobile navigation">
@@ -44,7 +46,7 @@ import { navigation } from '../../data/navigation';
   .header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
+    align-items: center;
     gap: 1rem;
     padding-block: 1rem;
   }
@@ -56,6 +58,11 @@ import { navigation } from '../../data/navigation';
     font-size: clamp(1.3rem, 5vw, 1.8rem);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+  }
+  .brand img {
+    width: 88px;
+    height: auto;
+    display: block;
   }
   .mobile-menu {
     display: contents;
