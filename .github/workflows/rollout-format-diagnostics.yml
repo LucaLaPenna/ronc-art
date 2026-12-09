@@ -1,0 +1,29 @@
+name: Rollout formatting diagnostics
+
+on:
+  push:
+    branches: [maintenance/rollout-format]
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global npm@11.19.1
+      - run: npm ci
+      - name: Produce formatting corrections for review
+        run: |
+          npm run format
+          node --input-type=module -e 'import { execFileSync } from "node:child_process"; import { readFileSync } from "node:fs"; for (const path of execFileSync("git", ["diff", "--name-only", "-z"], {encoding:"utf8"}).split("\0").filter(Boolean)) { console.log("FORMAT:" + JSON.stringify({path,content:readFileSync(path,"utf8")})); }'
+      - run: npm run validate
+      - run: npm run test:release
+      - run: bash scripts/packageContact.sh
