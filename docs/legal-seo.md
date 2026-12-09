@@ -1,9 +1,9 @@
 # Legal and search readiness
 
 The three legal routes are review drafts, not approved publication copy.
-Confirm the controller and legal identity, address, contact details, VAT
-status, lawful bases, retention, processors, transfers, rights and notice
-date. Update the source with approved wording before production.
+The owner confirms that Ronc Art is not VAT registered; no VAT number is required.
+Confirm the correspondence address, lawful bases, retention, processors,
+transfers, rights and notice date. Update the source with approved wording before production.
 
 The default static build has noindex metadata, blocks crawling and emits
 an empty sitemap. Only the explicitly approved production build enables
