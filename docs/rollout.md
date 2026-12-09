@@ -1,6 +1,6 @@
 # Website rollout
 
-Build and review the following stack in order. Each PR targets the previous branch, except the first which targets main. Keep drafts until the complete checks and review are verified. Do not squash merge an earlier PR without coordinating ancestry and retargeting its successor; never force push without approval.
+Build and review the following stack in order. Each PR targets the previous branch, except the first which targets main. Open implementation PRs ready for review; passing checks and resolved review feedback are required before merging. Do not squash merge an earlier PR without coordinating ancestry and retargeting its successor; never force push without approval.
 
 | Stage | Branch | Deliverable |
 | --- | --- | --- |
