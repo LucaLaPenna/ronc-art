@@ -1,10 +1,13 @@
 ---
+import ContactDetails from './ContactDetails.astro';
+
 const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
 ---
 
 <section id="contact" class="section contact">
   <div class="container">
     <h2>Get in touch</h2>
+    <ContactDetails />
     {
       enabled ? (
         <form id="enquiry-form" method="post" action="/api/enquiries">
@@ -45,7 +48,7 @@ const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
           <noscript>JavaScript is required to submit this form.</noscript>
         </form>
       ) : (
-        <p>Contact details and the enquiry form will be added before launch.</p>
+        <p>The online enquiry form is not available yet. Please call or email us.</p>
       )
     }
   </div>

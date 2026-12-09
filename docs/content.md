@@ -4,8 +4,10 @@ Giuseppe is originally from Italy, moved to Cambridge in 2019 and has worked in 
 
 Ronc Art undertakes residential and commercial work, indoors and outdoors. Do not advertise plumbing or electrical work.
 
-Outstanding assets: original logo (remove only its slogan), Giuseppe's portrait, completed project images and videos with permissions, verified Instagram and TikTok URLs, telephone, email, service areas and genuine reviews.
+Supplied by the owner on 9 December 2026: original R/A logo and wordmark, two telephone numbers, email, Instagram and TikTok URLs. The local WebP asset is cropped from the supplied artwork to exclude the slogan; it is not a redraw. Social profile URLs omit share parameters. Confirm contact routing and profile links before publication.
+
+Outstanding assets: Giuseppe's portrait, completed project images and videos with permissions, service areas and any genuine reviews.
 
 No invented testimonials or photos purporting to show his work. Keep provisional details out of production.
 
-The current text logo is a temporary development placeholder, not a replacement brand. Confirm all first-person copy with Giuseppe.
+Confirm all first-person copy with Giuseppe.
