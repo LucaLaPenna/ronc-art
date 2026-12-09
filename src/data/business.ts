@@ -16,6 +16,6 @@ export const business = {
 
 export const about = [
   "I'm Giuseppe, originally from Italy. I've worked in construction my entire working life and moved to Cambridge in 2019.",
-  "I run Ronc Art as an independent building business, working on residential and commercial projects, both indoors and outdoors.",
-  "My work ranges from general construction to plastering, tiling, decorating and traditional Italian finishes such as Venetian plaster.",
+  'I run Ronc Art as an independent building business, working on residential and commercial projects, both indoors and outdoors.',
+  'My work ranges from general construction to plastering, tiling, decorating and traditional Italian finishes such as Venetian plaster.',
 ];

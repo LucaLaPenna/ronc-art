@@ -22,17 +22,17 @@ npm run preview
 
 ## Structure
 
-| Path | Purpose |
-| --- | --- |
-| `src/components` | Website layout and sections |
-| `src/data` | Business information and services |
-| `src/styles` | Shared design tokens and styles |
-| `src/pages` | Website routes |
-| `backend` | Planned contact enquiry processing |
-| `infrastructure` | Planned AWS Terraform resources |
-| `tests` | Automated tests |
-| `docs` | Architecture, content and release requirements |
-| `.github/workflows` | Automated validation and future deployments |
+| Path                | Purpose                                        |
+| ------------------- | ---------------------------------------------- |
+| `src/components`    | Website layout and sections                    |
+| `src/data`          | Business information and services              |
+| `src/styles`        | Shared design tokens and styles                |
+| `src/pages`         | Website routes                                 |
+| `backend`           | Planned contact enquiry processing             |
+| `infrastructure`    | Planned AWS Terraform resources                |
+| `tests`             | Automated tests                                |
+| `docs`              | Architecture, content and release requirements |
+| `.github/workflows` | Automated validation and future deployments    |
 
 See [development standards](AGENTS.md) and [launch requirements](docs/compliance.md).
 

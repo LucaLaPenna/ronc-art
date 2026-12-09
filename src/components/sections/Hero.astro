@@ -1,6 +1,7 @@
 ---
 import { business } from '../../data/business';
 ---
+
 <section class="section hero">
   <div class="container">
     <p class="location">{business.location}</p>
@@ -10,8 +11,20 @@ import { business } from '../../data/business';
   </div>
 </section>
 <style>
-  .hero { background: var(--color-black); color: var(--color-ivory); padding-block: clamp(4rem, 12vw, 10rem); }
-  .button:focus-visible { outline-color: var(--color-ivory); }
-  h1 { max-width: 850px; }
-  .location { text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-stone); }
+  .hero {
+    background: var(--color-black);
+    color: var(--color-ivory);
+    padding-block: clamp(4rem, 12vw, 10rem);
+  }
+  .button:focus-visible {
+    outline-color: var(--color-ivory);
+  }
+  h1 {
+    max-width: 850px;
+  }
+  .location {
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-stone);
+  }
 </style>
