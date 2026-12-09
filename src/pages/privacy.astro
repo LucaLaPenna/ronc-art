@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
 ---
 
 <BaseLayout
@@ -13,9 +14,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
     <h2>Who is responsible for your information?</h2>
     <p>
-      Ronc Art is a building business in Cambridge. The controller's full legal
-      name, correspondence address and privacy contact must be confirmed before
-      launch.
+      {business.owner}, trading as {business.name}, is the proposed data
+      controller. Confirm the business correspondence address and privacy
+      contact before publication.
     </p>
     <h2>Information and purposes</h2>
     <p>

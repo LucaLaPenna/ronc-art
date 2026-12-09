@@ -5,7 +5,7 @@ test('portfolio overview is reachable and responsive', async ({ page }) => {
   await page.getByRole('link', { name: 'View portfolio' }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
   await expect(
-    page.getByRole('heading', { name: 'My work', level: 1 }),
+    page.getByRole('heading', { name: 'Our projects', level: 1 }),
   ).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
