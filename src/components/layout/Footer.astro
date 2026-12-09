@@ -1,11 +1,21 @@
 ---
 import { business } from '../../data/business';
+import { release } from '../../data/release';
 ---
 
 <footer>
   <div class="container">
     <p><strong>{business.name}</strong> · {business.location}</p>
-    <p>Development preview. Not yet open for enquiries.</p>
+    {
+      !release.publicSite && (
+        <p>Development preview. Not yet open for enquiries.</p>
+      )
+    }
+    <nav aria-label="Legal information">
+      <a href="/privacy/">Privacy notice</a>
+      <a href="/cookies/">Cookies</a>
+      <a href="/business-information/">Business information</a>
+    </nav>
   </div>
 </footer>
 <style>
@@ -13,5 +23,15 @@ import { business } from '../../data/business';
     background: var(--color-black);
     color: var(--color-ivory);
     padding-block: 2rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
   }
 </style>
