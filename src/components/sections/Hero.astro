@@ -1,0 +1,16 @@
+---
+import { business } from '../../data/business';
+---
+<section class="section hero">
+  <div class="container">
+    <p class="location">{business.location}</p>
+    <h1>{business.description}</h1>
+    <p>Construction, interiors, exteriors and specialist finishes.</p>
+    <a class="button" href="#services">Explore my services</a>
+  </div>
+</section>
+<style>
+  .hero { background: var(--color-black); color: var(--color-ivory); padding-block: clamp(4rem, 12vw, 10rem); }
+  h1 { max-width: 850px; }
+  .location { text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-stone); }
+</style>

@@ -2,8 +2,39 @@
 
 General building and property services in Cambridge, UK.
 
-Private repository for the Ronc Art website. Production domain: `ronc-art.co.uk`.
+Production domain: `ronc-art.co.uk`. The website is not yet ready for public release.
 
-The website will use Astro, TypeScript and native CSS, with AWS infrastructure managed through Terraform.
+## Development
 
-Development changes are reviewed through pull requests. No production deployment is authorised until the launch checklist is complete.
+Requires Node.js 22.12 or later within Node 22 and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Once the initial dependency lockfile is committed, use `npm ci`.
+
+```sh
+npm run validate
+npm run format
+npm run preview
+```
+
+## Structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/components` | Website layout and sections |
+| `src/data` | Business information and services |
+| `src/styles` | Shared design tokens and styles |
+| `src/pages` | Website routes |
+| `backend` | Planned contact enquiry processing |
+| `infrastructure` | Planned AWS Terraform resources |
+| `tests` | Automated tests |
+| `docs` | Architecture, content and release requirements |
+| `.github/workflows` | Automated validation and future deployments |
+
+See [development standards](AGENTS.md) and [launch requirements](docs/compliance.md).
+
+The initial CI run generates a lockfile artifact because the development environment could not access npm. Commit that file and switch validation to reproducible installation before merging for production. No AWS deployment workflow is active.

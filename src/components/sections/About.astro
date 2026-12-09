@@ -1,0 +1,19 @@
+---
+import { about } from '../../data/business';
+---
+<section id="about" class="section">
+  <div class="container about">
+    <div class="portrait">Portrait to be supplied</div>
+    <div>
+      <h2>About me</h2>
+      {about.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+<style>
+  .about { display: grid; gap: 2rem; align-items: center; }
+  .portrait { display: grid; place-items: center; min-height: 260px; background: var(--color-stone); }
+  @media (min-width: 760px) {
+    .about { grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+  }
+</style>

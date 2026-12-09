@@ -1,0 +1,21 @@
+---
+import { services } from '../../data/services';
+---
+<section id="services" class="section services">
+  <div class="container">
+    <h2>What I do</h2>
+    <ul>
+      {services.map((service) => (
+        <li>
+          <h3>{service.name}</h3>
+          <p>{service.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .services { background: var(--color-olive); color: white; }
+  ul { padding: 0; list-style: none; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  li { padding-top: 1.25rem; border-top: 1px solid var(--color-stone); }
+</style>
