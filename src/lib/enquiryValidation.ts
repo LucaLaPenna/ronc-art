@@ -15,6 +15,13 @@ export type EnquiryResult =
 const encoder = new TextEncoder();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function containsControlCharacters(value: string): boolean {
+  return [...value].some((character) => {
+    const code = character.charCodeAt(0);
+    return code < 32 && code !== 9 && code !== 10 && code !== 13;
+  });
+}
+
 export function validateEnquiry(raw: string): EnquiryResult {
   if (encoder.encode(raw).byteLength > MAX_ENQUIRY_BYTES) {
     return { ok: false, reason: 'too_large' };
@@ -55,7 +62,9 @@ export function validateEnquiry(raw: string): EnquiryResult {
     !emailPattern.test(email) ||
     message.length < 10 ||
     message.length > MAX_MESSAGE_LENGTH ||
-    /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(name + email + message)
+    containsControlCharacters(name + email + message) ||
+    name.includes('\n') ||
+    name.includes('\r')
   ) {
     return { ok: false, reason: 'invalid' };
   }
