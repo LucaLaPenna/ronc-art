@@ -16,9 +16,15 @@ test('navigation adapts to viewport and remains keyboard accessible', async ({
     await nav.getByRole('link', { name: 'Services' }).click();
     await expect(page).toHaveURL(/#services$/);
     await expect(nav).not.toBeVisible();
-    await expect(page.getByRole('complementary', { name: 'Quick contact' })).toBeVisible();
+    await expect(
+      page.getByRole('complementary', { name: 'Quick contact' }),
+    ).toBeVisible();
   } else {
-    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
-    await expect(page.getByRole('complementary', { name: 'Quick contact' })).not.toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Main navigation' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('complementary', { name: 'Quick contact' }),
+    ).not.toBeVisible();
   }
 });
