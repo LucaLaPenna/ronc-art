@@ -1,0 +1,49 @@
+import cf from 'cloudfront';
+import crypto from 'crypto';
+
+function denied() {
+  return {
+    statusCode: 401,
+    statusDescription: 'Unauthorized',
+    headers: {
+      'www-authenticate': { value: 'Basic realm="Ronc Art private preview", charset="UTF-8"' },
+      'cache-control': { value: 'private, no-store' },
+      'x-robots-tag': { value: 'noindex, nofollow, noarchive' },
+    },
+  };
+}
+
+function equalDigest(left, right) {
+  if (left.length !== 64 || right.length !== 64) return false;
+  let mismatch = 0;
+  for (let i = 0; i < 64; i++) {
+    mismatch |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
+async function handler(event) {
+  const request = event.request;
+  const authorization = request.headers.authorization;
+  if (!authorization || !/^Basic [A-Za-z0-9+/=]{1,512}$/.test(authorization.value)) {
+    return denied();
+  }
+
+  try {
+    const expected = await cf.kvs().get('preview-auth-sha256');
+    const actual = crypto.createHash('sha256').update(authorization.value).digest('hex');
+    if (!/^[a-f0-9]{64}$/.test(expected) || !equalDigest(actual, expected)) {
+      return denied();
+    }
+  } catch (error) {
+    return denied();
+  }
+
+  delete request.headers.authorization;
+  if (request.uri.endsWith('/')) {
+    request.uri += 'index.html';
+  } else if (!request.uri.split('/').pop().includes('.')) {
+    request.uri += '/index.html';
+  }
+  return request;
+}

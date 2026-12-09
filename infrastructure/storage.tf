@@ -58,6 +58,27 @@ resource "aws_s3_bucket_lifecycle_configuration" "website" {
 }
 
 data "aws_iam_policy_document" "website" {
+  dynamic "statement" {
+    for_each = aws_cloudfront_distribution.preview
+
+    content {
+      sid       = "AllowPreviewCloudFront"
+      actions   = ["s3:GetObject"]
+      resources = ["${aws_s3_bucket.website.arn}/*"]
+
+      principals {
+        type        = "Service"
+        identifiers = ["cloudfront.amazonaws.com"]
+      }
+
+      condition {
+        test     = "StringEquals"
+        variable = "AWS:SourceArn"
+        values   = [statement.value.arn]
+      }
+    }
+  }
+
   statement {
     sid       = "DenyInsecureTransport"
     effect    = "Deny"
