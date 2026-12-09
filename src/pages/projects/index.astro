@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/gallery/ProjectCard.astro';
+import { projects } from '../../data/projects';
+---
+
+<BaseLayout
+  title="Our projects | Ronc Art"
+  description="Completed building and renovation projects in Cambridge."
+>
+  <section class="section">
+    <div class="container">
+      <h1>Our projects</h1>
+      {
+        projects.length === 0 ? (
+          <p>Approved project photographs will be added before launch.</p>
+        ) : (
+          <div class="project-grid">
+            {projects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )
+      }
+      <p><a href="/#contact">Discuss your own project</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .project-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+</style>

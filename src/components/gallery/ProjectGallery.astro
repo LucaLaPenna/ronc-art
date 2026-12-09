@@ -1,0 +1,48 @@
+---
+import type { ProjectPhoto } from '../../data/projects';
+
+interface Props {
+  photos: readonly ProjectPhoto[];
+}
+const { photos } = Astro.props;
+---
+
+<div class="gallery">
+  {
+    photos.map((photo) => (
+      <figure>
+        <a href={photo.src} aria-label={`View full photograph: ${photo.alt}`}>
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <figcaption>{photo.alt}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.5rem;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+</style>
