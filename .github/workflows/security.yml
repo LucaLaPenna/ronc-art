@@ -1,0 +1,109 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Secret scanning
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan Git history and working tree
+        env:
+          GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+        run: |
+          docker pull "$GITLEAKS_IMAGE"
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" -w /repo "$GITLEAKS_IMAGE" \
+            git --redact=100 --no-banner --log-opts="--all" /repo
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" -w /repo "$GITLEAKS_IMAGE" \
+            dir --redact=100 --no-banner /repo
+
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - name: Select npm version
+        run: npm install --global npm@11.19.1
+      - run: npm audit --audit-level=high
+
+  trivy:
+    name: Vulnerabilities and infrastructure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Scan repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy-cache" "$RUNNER_TEMP/security-reports"
+          docker pull "$TRIVY_IMAGE"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" \
+            -v "$RUNNER_TEMP/trivy-cache:/cache" \
+            "$TRIVY_IMAGE" fs --cache-dir /cache \
+            --scanners vuln,misconfig --include-dev-deps \
+            --severity HIGH,CRITICAL --exit-code 1 /repo
+      - name: Generate CycloneDX SBOM
+        if: ${{ !cancelled() }}
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" \
+            -v "$RUNNER_TEMP/trivy-cache:/cache" \
+            -v "$RUNNER_TEMP/security-reports:/reports" \
+            "$TRIVY_IMAGE" fs --cache-dir /cache \
+            --include-dev-deps --format cyclonedx --output /reports/sbom.json /repo
+      - name: Publish SBOM
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dependency-sbom
+          path: ${{ runner.temp }}/security-reports/sbom.json
+          if-no-files-found: error
+          retention-days: 7
+
+  sast:
+    name: Static security analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Semgrep
+        run: |
+          python3 -m venv "$RUNNER_TEMP/semgrep"
+          "$RUNNER_TEMP/semgrep/bin/pip" install semgrep==1.188.0
+      - name: Scan source
+        run: |
+          "$RUNNER_TEMP/semgrep/bin/semgrep" scan \
+            --config p/default --metrics=off --disable-version-check \
+            --error --strict --exclude package-lock.json .

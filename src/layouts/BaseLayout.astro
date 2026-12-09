@@ -10,6 +10,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 ---
+
 <!doctype html>
 <html lang="en-GB">
   <head>
@@ -27,6 +28,16 @@ const { title, description } = Astro.props;
   </body>
 </html>
 <style>
-  .skip { position: absolute; left: 1rem; top: -5rem; padding: 1rem; background: white; color: black; z-index: 10; }
-  .skip:focus { top: 1rem; }
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    padding: 1rem;
+    background: white;
+    color: black;
+    z-index: 10;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
 </style>

@@ -1,6 +1,7 @@
 ---
 import { business } from '../../data/business';
 ---
+
 <header>
   <div class="container header">
     <a class="brand" href="/" aria-label="Ronc Art home">{business.name}</a>
@@ -13,10 +14,33 @@ import { business } from '../../data/business';
   </div>
 </header>
 <style>
-  header { background: var(--color-black); color: var(--color-ivory); }
-  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.4rem; }
-  .brand { font-family: var(--font-heading); font-size: 1.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
-  nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-  a { text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  header {
+    background: var(--color-black);
+    color: var(--color-ivory);
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.4rem;
+  }
+  .brand {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
 </style>
