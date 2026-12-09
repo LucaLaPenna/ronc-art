@@ -1,0 +1,94 @@
+name: Deploy approved preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open pull request number
+        required: true
+        type: string
+      head_sha:
+        description: Reviewed full PR head commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-deployment
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && vars.PREVIEW_DEPLOYMENT_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    outputs:
+      run_id: ${{ steps.verify.outputs.run_id }}
+    steps:
+      - name: Verify reviewed PR and required checks
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" |
+            jq -e --arg sha "$HEAD_SHA" --arg repo "$GITHUB_REPOSITORY" \
+              '.state == "open" and .head.sha == $sha and .head.repo.full_name == $repo' >/dev/null
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100")
+          for file in validate security pipeline-security infrastructure browser; do
+            run_id=$(jq -er --arg path ".github/workflows/$file.yml" \
+              '[.workflow_runs[] | select((.path | split("@")[0]) == $path)] | sort_by(.run_number) | last | select(.conclusion == "success") | .id' <<< "$runs")
+            if [[ "$file" == "validate" ]]; then
+              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && vars.PREVIEW_DEPLOYMENT_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: preview
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - name: Download reviewed static build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: website-build
+          run-id: ${{ needs.verify.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: preview-build
+      - name: Verify artifact and deployment target
+        env:
+          PREVIEW_BUCKET: ${{ vars.PREVIEW_BUCKET }}
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
+          [[ "$PREVIEW_BUCKET" == "ronc-art-preview-$AWS_ACCOUNT_ID" ]]
+          test -f preview-build/index.html
+          test -z "$(find preview-build -type l -print -quit)"
+      - name: Authenticate with short-lived credentials
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ vars.PREVIEW_DEPLOY_ROLE_ARN }}
+          aws-region: eu-west-2
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 900
+      - name: Publish static preview
+        env:
+          PREVIEW_BUCKET: ${{ vars.PREVIEW_BUCKET }}
+        run: aws s3 sync preview-build "s3://$PREVIEW_BUCKET/" --delete --no-follow-symlinks --only-show-errors
