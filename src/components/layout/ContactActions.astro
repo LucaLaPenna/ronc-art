@@ -1,0 +1,47 @@
+---
+import { business } from '../../data/business';
+
+const phone: string = business.contact.phone;
+---
+
+<aside class="contact-actions" aria-label="Quick contact">
+  {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>Call Giuseppe</a>}
+  <a href="/#contact">Discuss your project <span aria-hidden="true">↗</span></a>
+</aside>
+
+<style>
+  .contact-actions {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: var(--color-black);
+    border-top: 1px solid var(--color-stone);
+  }
+  a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.5rem;
+    text-align: center;
+    background: var(--color-bronze);
+    color: var(--color-black);
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 0.9rem;
+  }
+  a:focus-visible {
+    outline-color: var(--color-ivory);
+    outline-offset: 2px;
+  }
+  @media (min-width: 800px) {
+    .contact-actions {
+      display: none;
+    }
+  }
+</style>
