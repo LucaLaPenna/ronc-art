@@ -10,6 +10,8 @@ test('homepage has the essential customer information', async ({ page }) => {
   await expect(page.locator('#services')).toBeVisible();
   await expect(page.locator('#projects')).toBeVisible();
   await expect(page.locator('#contact')).toBeVisible();
+  await expect(page.locator('#service-area')).toContainText('15 miles');
+  await expect(page.locator('#service-area img')).toBeVisible();
 });
 
 test('page fits the viewport and has a visible keyboard skip link', async ({
@@ -30,7 +32,7 @@ test('page fits the viewport and has a visible keyboard skip link', async ({
 
 test('services navigation resolves to a real section', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Explore my services' }).click();
+  await page.getByRole('link', { name: 'Explore our services' }).click();
   await expect(page).toHaveURL(/#services$/);
   await expect(page.locator('#services')).toBeInViewport();
 });

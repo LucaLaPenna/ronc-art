@@ -1,7 +1,8 @@
 export const business = {
   name: 'Ronc Art',
-  owner: 'Giuseppe',
+  owner: 'Giuseppe Antonio Ronca',
   location: 'Cambridge',
+  serviceRadiusMiles: 15,
   domain: 'ronc-art.co.uk',
   description: 'General Building & Property Services',
   logo: '/images/ronc-logo.webp',
@@ -17,7 +18,6 @@ export const business = {
 } as const;
 
 export const about = [
-  "I'm Giuseppe, originally from Italy. I've worked in construction my entire working life and moved to Cambridge in 2019.",
-  'I run Ronc Art as an independent building business, working on residential and commercial projects, both indoors and outdoors.',
-  'My work ranges from general construction to plastering, tiling, decorating and traditional Italian finishes such as Venetian plaster.',
+  'Ronc Art is an independent building business based in Cambridge, working on residential and commercial properties.',
+  'Our experience covers general building, renovations, interior and exterior improvements, and specialist finishes including Venetian plaster.',
 ];

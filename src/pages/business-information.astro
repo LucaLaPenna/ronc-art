@@ -10,13 +10,17 @@ import { business } from '../data/business';
   <article class="container section">
     <h1>Business information</h1>
     <p>
-      {business.name} is an independent building business based in {
-        business.location
-      }.
+      {business.owner} trades as {business.name}, an independent building
+      business based in Cambridge.
     </p>
     <p>
-      <strong>Preview only:</strong> full legal trading identity, service address,
-      contact details and applicable VAT information require confirmation before launch.
+      <strong>Preview only:</strong> the business correspondence address and
+      applicable registration details require confirmation before launch.
+    </p>
+    <p>
+      Email: <a href={`mailto:${business.contact.email}`}
+        >{business.contact.email}</a
+      >
     </p>
   </article>
 </BaseLayout>
