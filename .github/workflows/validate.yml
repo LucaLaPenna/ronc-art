@@ -1,0 +1,45 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Select npm version
+        run: npm install --global npm@11.19.1
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Preserve npm diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-diagnostics
+          path: ~/.npm/_logs/*-debug-0.log
+          retention-days: 3
+          if-no-files-found: ignore
+      - run: npm run validate
+      - run: npm audit --audit-level=high
+      - name: Save static website build
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-build
+          path: dist/
+          retention-days: 7

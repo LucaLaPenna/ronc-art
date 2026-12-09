@@ -1,0 +1,36 @@
+@import './variables.css';
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+h1, h2, h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+}
+h1 { font-size: clamp(2.5rem, 7vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+h3 { font-size: 1.5rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+img { max-width: 100%; height: auto; }
+.container { width: min(var(--content-width), 90%); margin-inline: auto; }
+.section { padding-block: var(--section-space); }
+.button {
+  display: inline-block;
+  background: var(--color-bronze);
+  color: var(--color-black);
+  padding: 0.8rem 1.4rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
