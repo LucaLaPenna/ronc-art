@@ -17,3 +17,5 @@ backend.local.hcl
 crash.log
 crash.*.log
 .DS_Store
+playwright-report/
+test-results/
