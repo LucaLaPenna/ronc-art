@@ -11,4 +11,9 @@ coverage/
 *.tfplan
 *.tfvars
 !*.tfvars.example
+*.tfvars.json
+*.tfbackend
+backend.local.hcl
+crash.log
+crash.*.log
 .DS_Store
