@@ -1,11 +1,100 @@
+---
+const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
+---
+
 <section id="contact" class="section contact">
   <div class="container">
     <h2>Get in touch</h2>
-    <p>Contact details and the enquiry form will be added before launch.</p>
+    {
+      enabled ? (
+        <form id="enquiry-form" method="post" action="/api/enquiries">
+          <label for="enquiry-name">Name</label>
+          <input id="enquiry-name" name="name" autocomplete="name" required maxlength="120" />
+          <label for="enquiry-email">Email</label>
+          <input id="enquiry-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+          <label for="enquiry-message">Tell me about your project</label>
+          <textarea id="enquiry-message" name="message" required minlength="10" maxlength="2000" rows="5" />
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            I agree to be contacted about this enquiry and have read the privacy notice.
+          </label>
+          <button class="button" type="submit" disabled>Send enquiry</button>
+          <p role="status" aria-live="polite" />
+          <noscript>JavaScript is required to submit this form.</noscript>
+        </form>
+      ) : (
+        <p>Contact details and the enquiry form will be added before launch.</p>
+      )
+    }
   </div>
 </section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry-form');
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button');
+    const status = form.querySelector<HTMLElement>('[role="status"]');
+    if (button && status) {
+      button.disabled = false;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        status.textContent = 'Sending…';
+        const fields = new FormData(form);
+        try {
+          const result = await fetch('/api/enquiries', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: fields.get('name'),
+              email: fields.get('email'),
+              message: fields.get('message'),
+              consent: fields.has('consent'),
+            }),
+          });
+          if (!result.ok) throw new Error('Delivery failed');
+          form.reset();
+          status.textContent = 'Thank you. Your enquiry has been received.';
+        } catch {
+          status.textContent = 'Unable to send your enquiry. Please try again later.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  }
+</script>
+
 <style>
   .contact {
     background: var(--color-stone);
+  }
+  form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 36rem;
+  }
+  input:not([type='checkbox']),
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem;
+    font: inherit;
+    border: 1px solid currentColor;
+    background: var(--color-ivory);
+  }
+  .consent {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+  }
+  .consent input {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  button:disabled {
+    opacity: 0.65;
   }
 </style>

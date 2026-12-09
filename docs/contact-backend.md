@@ -1,23 +1,31 @@
-# Contact backend implementation and release gate
+# Contact backend and release gate
 
-This stage begins with a strict, independently tested enquiry payload validator.
-It accepts only name, email, message and explicit consent, rejects unexpected
-fields and enforces a byte limit before parsing. Validation is necessary but not
-sufficient for safe public enquiry handling.
+The contact stage implements a bounded JSON validator, a testable Lambda
+handler, SES delivery adapter, static form and opt-in HTTP API infrastructure.
+The default build contains no enquiry form and the default Terraform
+configuration creates no contact resources.
 
-No public form endpoint is enabled and no actual enquiries are collected by this
-commit. Before enabling an endpoint, implement and verify:
+Use `bash scripts/packageContact.sh` after installing locked dependencies to
+produce the reviewable Lambda zip. No upload or deployment is performed.
+The Lambda relies on the runtime-provided SES v3 SDK; verify the version and
+consider bundling a locked dependency before release.
 
-1. A narrowly scoped AWS Lambda integration with SES SendEmail permissions
-   restricted to verified sender and approved recipient identities.
-2. A request size limit, content type check, abuse throttling, bot controls,
-   origin policy and server side validation using this module.
-3. Generic client errors without reflecting submitted values. Do not log
-   names, addresses, messages or full request bodies.
-4. Explicit consent copy, a final privacy notice, retention policy and
-   deletion process approved by the business owner.
-5. Integration and abuse tests, infrastructure plan review, SES sandbox exit
-   where needed and explicit deployment approval.
+The contact configuration requires a versioned artifact, approved sender,
+recipient and exact website origin. The IAM role restricts SES to that sender
+identity and recipient. No request bodies are logged; Lambda log retention is
+14 days. The API limits aggregate request rates and Lambda concurrency. Origin
+validation is not a bot defence. Direct API abuse, quota/cost alarms and
+additional bot protection must be assessed and tested before activation.
 
-Do not publish an endpoint, collect enquiries or provision AWS resources
-without the required approvals.
+Before enabling the form or provisioning the backend:
+
+1. Verify SES sender, recipient, sandbox status and delivery behaviour.
+2. Approve the data controller, privacy notice, retention/deletion process
+   and acknowledgement copy. No collection in preview.
+3. Review the reviewed artifact and Terraform plan; verify origin routing,
+   throttling, abuse handling and costs.
+4. Test with synthetic details only before authorising live enquiries.
+5. Obtain explicit approval for infrastructure and release.
+
+Do not publish an endpoint, collect enquiries or apply Terraform without
+approval. See the production deployment stage for same-origin API routing.
