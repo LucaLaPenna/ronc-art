@@ -27,13 +27,14 @@ jobs:
           terraform_version: 1.16.4
           terraform_wrapper: false
       - run: terraform fmt -check -recursive infrastructure
+      - run: bash -n scripts/scanTerraformPlan.sh
       - name: Validate state bootstrap
         run: |
-          terraform -chdir=infrastructure/bootstrap init -backend=false -input=false
+          terraform -chdir=infrastructure/bootstrap init -backend=false -input=false -lockfile=readonly
           terraform -chdir=infrastructure/bootstrap validate
       - name: Validate website infrastructure
         run: |
-          terraform -chdir=infrastructure init -backend=false -input=false
+          terraform -chdir=infrastructure init -backend=false -input=false -lockfile=readonly
           terraform -chdir=infrastructure validate
       - name: Preserve provider lockfiles
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
