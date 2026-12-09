@@ -20,7 +20,7 @@
     "validate": "npm run lint && npm run check && npm test && npm run check:lines && npm run build"
   },
   "dependencies": {
-    "astro": "^6.0.0"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
