@@ -4,7 +4,7 @@ test('homepage has the essential customer information', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'General Building',
+    'Spaces made extraordinary.',
   );
   await expect(page.locator('#about')).toBeVisible();
   await expect(page.locator('#services')).toBeVisible();
