@@ -83,7 +83,7 @@ resource "aws_cloudfront_response_headers_policy" "production" {
       override                   = true
     }
     content_security_policy {
-      content_security_policy = "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'"
+      content_security_policy = "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
       override                = true
     }
   }

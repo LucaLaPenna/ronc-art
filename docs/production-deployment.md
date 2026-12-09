@@ -27,3 +27,7 @@ methods before release; no rollback has yet been exercised.
 Review current CloudFront pricing, cache behaviour, HTTPS, API abuse controls,
 CSP compatibility and origin permissions in the restricted test process. No
 resources have been applied, no distribution is live and no DNS has changed.
+
+The launch stage aligns the CloudFront header with Astro's hash-aware CSP to
+avoid blocking legitimate inline build output. Verify headers on actual pages
+before approving a public release.

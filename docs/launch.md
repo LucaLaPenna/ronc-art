@@ -41,3 +41,11 @@ The automated homepage budget is at most 25 local responses and 750 KB
 uncompressed response bytes. Review actual mobile network transfer, LCP,
 INP and CLS with approved photography before launch. The automated local
 budget is not a substitute for real performance measurements.
+
+## Content security policy
+
+Astro generates per-page CSP hashes for bundled scripts and styles. The
+CloudFront header adds non-conflicting frame, object, base and form controls;
+preview additionally prohibits form submissions. Both CSP policies apply.
+Browser checks must pass before preview publication, and the actual edge
+headers and interactive behaviour must be verified after approved deployment.
