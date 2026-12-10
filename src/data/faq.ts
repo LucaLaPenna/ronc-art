@@ -2,6 +2,11 @@ import { business } from './business';
 
 export const questions = [
   {
+    question: 'Can I get a free quote?',
+    answer:
+      'Yes, we offer free quotes. Get in touch to discuss your project and arrange a quotation.',
+  },
+  {
     question: 'What areas do you cover?',
     answer: `We are based in Cambridge and generally work within approximately ${business.serviceRadiusMiles} miles. Contact us to confirm your location.`,
   },

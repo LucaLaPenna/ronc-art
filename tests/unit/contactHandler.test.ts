@@ -8,6 +8,7 @@ const request = {
   body: JSON.stringify({
     name: 'Example Customer',
     email: 'customer@example.com',
+    phone: '+44 7700 900123',
     message: 'Please contact me about a renovation.',
     consent: true,
   }),
@@ -35,6 +36,10 @@ describe('contact handler', () => {
     const result = await handler(request);
     expect(result.statusCode).toBe(202);
     expect(send).toHaveBeenCalledOnce();
+    expect(send).toHaveBeenCalledWith(
+      expect.objectContaining({ phone: '+44 7700 900123' }),
+    );
+    expect(result.body).not.toContain('+44 7700 900123');
     expect(result.body).not.toContain('customer@example.com');
   });
 
