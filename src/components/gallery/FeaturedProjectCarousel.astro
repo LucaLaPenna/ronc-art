@@ -36,9 +36,6 @@ const slides = projects.flatMap((project) => {
               fetchpriority={index === 0 ? 'high' : 'low'}
               decoding="async"
             />
-            <span class="project-caption">
-              {project.title} <span>View project ↗</span>
-            </span>
           </a>
         ))}
       </div>
@@ -208,20 +205,6 @@ const slides = projects.flatMap((project) => {
     height: clamp(300px, 56vw, 660px);
     object-fit: cover;
     object-position: center 65%;
-  }
-  .project-caption {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    position: absolute;
-    inset: auto 0 0;
-    padding: 2rem 1.5rem 1.25rem;
-    background: linear-gradient(transparent, rgb(0 0 0 / 75%));
-    font-size: 1rem;
-  }
-  .project-caption span {
-    text-decoration: underline;
-    text-underline-offset: 0.25rem;
   }
   .featured-controls {
     position: relative;
