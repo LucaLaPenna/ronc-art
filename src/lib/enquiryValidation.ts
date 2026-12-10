@@ -4,6 +4,7 @@ export const MAX_MESSAGE_LENGTH = 2000;
 export interface Enquiry {
   name: string;
   email: string;
+  phone: string;
   message: string;
   consent: true;
 }
@@ -40,11 +41,12 @@ export function validateEnquiry(raw: string): EnquiryResult {
   const fields = parsed as Record<string, unknown>;
   if (
     Object.keys(fields).some(
-      (key) => !['name', 'email', 'message', 'consent'].includes(key),
+      (key) => !['name', 'email', 'phone', 'message', 'consent'].includes(key),
     ) ||
     typeof fields.name !== 'string' ||
     typeof fields.email !== 'string' ||
-    typeof fields.message !== 'string' ||
+    typeof fields.phone !== 'string' ||
+    (fields.message !== undefined && typeof fields.message !== 'string') ||
     fields.consent !== true
   ) {
     return { ok: false, reason: 'invalid' };
@@ -52,14 +54,19 @@ export function validateEnquiry(raw: string): EnquiryResult {
 
   const name = fields.name.trim();
   const email = fields.email.trim();
-  const message = fields.message.trim();
+  const phone = fields.phone.trim();
+  const phoneDigits = phone.replace(/\D/g, '');
+  const message = (fields.message ?? '').trim();
 
   if (
     name.length < 2 ||
     name.length > 120 ||
     email.length > 254 ||
     !emailPattern.test(email) ||
-    message.length < 10 ||
+    phone.length > 32 ||
+    !/^\+?[0-9(). -]+$/.test(phone) ||
+    phoneDigits.length < 7 ||
+    phoneDigits.length > 15 ||
     message.length > MAX_MESSAGE_LENGTH ||
     containsControlCharacters(name + email + message) ||
     name.includes('\n') ||
@@ -68,5 +75,5 @@ export function validateEnquiry(raw: string): EnquiryResult {
     return { ok: false, reason: 'invalid' };
   }
 
-  return { ok: true, value: { name, email, message, consent: true } };
+  return { ok: true, value: { name, email, phone, message, consent: true } };
 }
