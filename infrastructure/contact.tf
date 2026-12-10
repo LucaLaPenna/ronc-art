@@ -57,6 +57,7 @@ resource "aws_iam_role_policy" "contact" {
           "ForAllValues:StringEquals" = {
             "ses:Recipients" = [var.contact.recipient_email]
           }
+          Null = { "ses:Recipients" = "false" }
         }
       }
     ]
@@ -122,12 +123,13 @@ resource "aws_apigatewayv2_stage" "contact" {
 }
 
 resource "aws_lambda_permission" "contact" {
-  count         = local.contact_enabled ? 1 : 0
-  statement_id  = "AllowContactRoute"
-  action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.contact[0].function_name
-  principal     = "apigateway.amazonaws.com"
-  source_arn    = "${aws_apigatewayv2_api.contact[0].execution_arn}/*/POST/api/enquiries"
+  count          = local.contact_enabled ? 1 : 0
+  statement_id   = "AllowContactRoute"
+  action         = "lambda:InvokeFunction"
+  function_name  = aws_lambda_function.contact[0].function_name
+  principal      = "apigateway.amazonaws.com"
+  source_account = var.aws_account_id
+  source_arn     = "${aws_apigatewayv2_api.contact[0].execution_arn}/*/POST/api/enquiries"
 }
 
 output "contact_api_endpoint" {

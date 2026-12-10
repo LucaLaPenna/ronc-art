@@ -1,7 +1,13 @@
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-export function createPlanConfig({ account, oidc, configuration }) {
+export function createPlanConfig({
+  account,
+  oidc,
+  configuration,
+  sender,
+  recipient,
+}) {
   if (!/^[0-9]{12}$/.test(account ?? '')) throw new Error('Invalid account');
   if (
     oidc !==
@@ -14,7 +20,9 @@ export function createPlanConfig({ account, oidc, configuration }) {
     !settings ||
     Array.isArray(settings) ||
     typeof settings !== 'object' ||
-    Object.keys(settings).some((key) => key !== 'production_certificate_arn')
+    Object.keys(settings).some(
+      (key) => !['production_certificate_arn', 'contact'].includes(key),
+    )
   ) {
     throw new Error('Unsupported configuration');
   }
@@ -27,6 +35,34 @@ export function createPlanConfig({ account, oidc, configuration }) {
   ) {
     throw new Error('Invalid certificate');
   }
+  let contact = null;
+  if (settings.contact != null) {
+    const artifact = settings.contact;
+    const fields = ['artifact_bucket', 'artifact_key', 'artifact_version'];
+    if (
+      typeof artifact !== 'object' ||
+      Array.isArray(artifact) ||
+      Object.keys(artifact).some((key) => !fields.includes(key)) ||
+      fields.some(
+        (key) => typeof artifact[key] !== 'string' || !artifact[key].trim(),
+      ) ||
+      artifact.artifact_bucket !== `ronc-art-artifacts-${account}` ||
+      artifact.artifact_version === 'null' ||
+      !artifact.artifact_key.startsWith('contact/') ||
+      ![sender, recipient].every(
+        (email) =>
+          typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+      )
+    ) {
+      throw new Error('Invalid contact configuration');
+    }
+    contact = {
+      ...artifact,
+      sender_email: sender,
+      recipient_email: recipient,
+      website_origin: 'https://ronc-art.co.uk',
+    };
+  }
   return {
     ...settings,
     aws_account_id: account,
@@ -34,7 +70,7 @@ export function createPlanConfig({ account, oidc, configuration }) {
     environment: 'production',
     github_oidc_provider_arn: oidc,
     production_enabled: false,
-    contact: null,
+    contact,
   };
 }
 
@@ -47,6 +83,8 @@ if (
       account: process.env.AWS_ACCOUNT_ID,
       oidc: process.env.GITHUB_OIDC_PROVIDER_ARN,
       configuration: process.env.TF_PRODUCTION_CONFIG_JSON,
+      sender: process.env.SES_SENDER_EMAIL,
+      recipient: process.env.SES_RECIPIENT_EMAIL,
     });
     await writeFile(process.argv[2], JSON.stringify(config), { mode: 0o600 });
   } catch {
