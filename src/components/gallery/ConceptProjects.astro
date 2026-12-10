@@ -1,7 +1,4 @@
 ---
-import BeforeAfter from './BeforeAfter.astro';
-import before from '../../assets/concepts/concept-before.webp';
-import after from '../../assets/concepts/concept-after.webp';
 import interior from '../../assets/concepts/concept-interior.webp';
 import exterior from '../../assets/concepts/concept-exterior.webp';
 
@@ -19,25 +16,6 @@ const photos = [
 ];
 ---
 
-<article class="concept">
-  <h3>From before to after</h3>
-  <BeforeAfter
-    id="concept-comparison"
-    before={{
-      src: before.src,
-      alt: 'Illustrative room before renovation',
-      width: before.width,
-      height: before.height,
-    }}
-    after={{
-      src: after.src,
-      alt: 'Illustrative room after renovation',
-      width: after.width,
-      height: after.height,
-    }}
-  />
-  <p>Illustrative comparison · not completed work</p>
-</article>
 {
   photos.map(({ image, title, alt }) => (
     <article class="concept">

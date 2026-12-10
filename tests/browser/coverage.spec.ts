@@ -12,5 +12,9 @@ test('postcode checker and disclosure show indicative coverage', async ({
     .locator('summary')
     .filter({ hasText: 'View postcode districts' })
     .click();
+  await expect(coverage.locator('img')).toHaveAttribute(
+    'src',
+    '/images/service-area.webp',
+  );
   await expect(coverage.getByText('CB24', { exact: true })).toBeVisible();
 });
