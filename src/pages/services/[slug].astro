@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { services } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  title={`${service.name} | Ronc Art`}
+  description={service.description}
+>
+  <section class="section">
+    <div class="container">
+      <p><a href="/#services">All services</a></p>
+      <p class="eyebrow">Our expertise · Cambridge</p>
+      <h1>{service.name}</h1>
+      <p class="lead">{service.description}</p>
+      <p>
+        Tell us about your property, plans and the finish you have in mind. We
+        can discuss your requirements and whether the work is within our scope.
+      </p>
+      <a class="button" href="/#contact">Request a quote</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 760px;
+  }
+  .lead {
+    font-size: 1.35rem;
+  }
+</style>

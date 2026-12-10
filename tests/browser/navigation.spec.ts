@@ -5,14 +5,14 @@ test('navigation adapts to viewport and remains keyboard accessible', async ({
 }) => {
   await page.goto('/');
   if ((page.viewportSize()?.width ?? 0) < 800) {
-    await expect(page.locator('summary')).toBeVisible();
-    await page.locator('summary').click();
+    await expect(page.locator('header summary')).toBeVisible();
+    await page.locator('header summary').click();
     const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
     await expect(nav).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(nav).not.toBeVisible();
-    await expect(page.locator('summary')).toBeFocused();
-    await page.locator('summary').click();
+    await expect(page.locator('header summary')).toBeFocused();
+    await page.locator('header summary').click();
     await nav.getByRole('link', { name: 'Services' }).click();
     await expect(page).toHaveURL(/#services$/);
     await expect(nav).not.toBeVisible();

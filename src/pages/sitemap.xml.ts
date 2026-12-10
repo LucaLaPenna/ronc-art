@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { services } from '../data/services';
 import { projects } from '../data/projects';
 import { release } from '../data/release';
 
@@ -6,6 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/',
     '/projects/',
+    ...services.map(({ slug }) => `/services/${slug}/`),
     '/privacy/',
     '/cookies/',
     '/business-information/',
