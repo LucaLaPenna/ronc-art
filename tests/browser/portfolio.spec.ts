@@ -18,7 +18,12 @@ test('comparison and portfolio controls work independently', async ({
 }) => {
   await page.goto('/');
   const track = page.locator('#project-track');
-  const comparison = page.locator('#concept-comparison');
+  const section = page.locator('#transformations');
+  await expect(
+    section.getByRole('heading', { name: 'From before to after.' }),
+  ).toBeVisible();
+  await expect(track.locator('input[type=range]')).toHaveCount(0);
+  const comparison = section.locator('#concept-comparison');
   await comparison.focus();
   const initialScroll = await track.evaluate((element) => element.scrollLeft);
   await comparison.press('End');

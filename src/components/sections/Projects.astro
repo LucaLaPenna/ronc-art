@@ -4,7 +4,6 @@ import { release } from '../../data/release';
 import ProjectCard from '../gallery/ProjectCard.astro';
 import Carousel from '../gallery/Carousel.astro';
 import ConceptProjects from '../gallery/ConceptProjects.astro';
-import BeforeAfter from '../gallery/BeforeAfter.astro';
 ---
 
 <section id="projects" class="section" data-reveal>
@@ -17,13 +16,6 @@ import BeforeAfter from '../gallery/BeforeAfter.astro';
           {projects.map((project) => (
             <article class="project">
               <ProjectCard project={project} />
-              {project.comparison && (
-                <BeforeAfter
-                  id={`comparison-${project.slug}`}
-                  before={project.comparison.before}
-                  after={project.comparison.after}
-                />
-              )}
             </article>
           ))}
         </Carousel>
