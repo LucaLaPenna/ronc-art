@@ -1,0 +1,58 @@
+import { writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+export function createPlanConfig({ account, oidc, configuration }) {
+  if (!/^[0-9]{12}$/.test(account ?? '')) throw new Error('Invalid account');
+  if (
+    oidc !==
+    `arn:aws:iam::${account}:oidc-provider/token.actions.githubusercontent.com`
+  ) {
+    throw new Error('Invalid OIDC provider');
+  }
+  const settings = JSON.parse(configuration);
+  if (
+    !settings ||
+    Array.isArray(settings) ||
+    typeof settings !== 'object' ||
+    Object.keys(settings).some((key) => key !== 'production_certificate_arn')
+  ) {
+    throw new Error('Unsupported configuration');
+  }
+  const certificate = settings.production_certificate_arn;
+  if (
+    certificate != null &&
+    !new RegExp(
+      `^arn:aws:acm:us-east-1:${account}:certificate/[0-9a-f-]{36}$`,
+    ).test(certificate)
+  ) {
+    throw new Error('Invalid certificate');
+  }
+  return {
+    ...settings,
+    aws_account_id: account,
+    aws_region: 'eu-west-2',
+    environment: 'production',
+    github_oidc_provider_arn: oidc,
+    production_enabled: false,
+    contact: null,
+  };
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  try {
+    const config = createPlanConfig({
+      account: process.env.AWS_ACCOUNT_ID,
+      oidc: process.env.GITHUB_OIDC_PROVIDER_ARN,
+      configuration: process.env.TF_PRODUCTION_CONFIG_JSON,
+    });
+    await writeFile(process.argv[2], JSON.stringify(config), { mode: 0o600 });
+  } catch {
+    console.error(
+      'Invalid protected Terraform configuration. Review it privately.',
+    );
+    process.exitCode = 1;
+  }
+}
