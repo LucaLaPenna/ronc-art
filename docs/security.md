@@ -28,6 +28,8 @@ Required checks should be enabled on main when the repository's GitHub plan supp
 - Static security analysis
 - Workflow lint
 - Workflow security
+- Terraform validation
+- Responsive browser tests
 
 Until protection is verified, manually check the exact PR head before merging. Do not assume checks are enforced just because workflows run.
 
