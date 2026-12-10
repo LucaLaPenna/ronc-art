@@ -8,3 +8,8 @@ Replace it with approved business photographs before public release.
 
 Motion is progressively enhanced, respects reduced motion preferences and
 does not hide content when JavaScript is unavailable.
+
+The production build removes emitted `concept-*.webp` assets and rejects
+HTML containing concept references or preview labels. The existing approval
+file and gated AWS preview and production workflows are unchanged.
+No AWS resources or DNS changes are necessary for local review.
