@@ -45,7 +45,20 @@ const slides = projects.flatMap((project) => {
       <div class="featured-controls" hidden>
         <div class="featured-dots" role="group" aria-label="Choose project photo">
           {slides.map(({ project }, index) => (
-          </div>
+            <button
+              type="button"
+              class="featured-dot"
+              data-featured-dot
+              aria-label={`Show ${project.title}, photo ${index + 1}`}
+              aria-current={index === 0 ? 'true' : undefined}
+              aria-controls="featured-projects"
+            />
+          ))}
+        </div>
+        <span class="sr-only" data-featured-position aria-live="off">
+          1 of {slides.length}
+        </span>
+      </div>
     </section>
   )
 }
