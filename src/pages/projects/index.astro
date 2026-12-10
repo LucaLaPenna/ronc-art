@@ -3,9 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/gallery/ProjectCard.astro';
 const indoor = projects.filter((project) => /interior|indoor/i.test(project.category));
 const outdoor = projects.filter((project) => !/interior|indoor/i.test(project.category));
-import Carousel from '../../components/gallery/Carousel.astro';
-import ConceptProjects from '../../components/gallery/ConceptProjects.astro';
-import { release } from '../../data/release';
 import { projects } from '../../data/projects';
 ---
 
@@ -18,18 +15,7 @@ import { projects } from '../../data/projects';
       <h1>Our projects</h1>
       {
         projects.length === 0 ? (
-          <>
-            {!release.publicSite ? (
-              <Carousel
-                id="portfolio-track"
-                label="Illustrative project concepts"
-              >
-                <ConceptProjects />
-              </Carousel>
-            ) : (
-              <p>Contact us to discuss examples of our work.</p>
-            )}
-          </>
+          <p>Contact us to discuss examples of our work.</p>
         ) : (
           <div class="project-groups">
             <section id="indoor" class="project-group" aria-labelledby="indoor-heading">
