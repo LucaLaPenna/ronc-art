@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   missingApprovals,
+  removePreviewAssets,
   requiredApprovals,
   verifyPublicBuild,
   verifyReleaseApproval,
@@ -31,6 +32,25 @@ test('preview markers in generated HTML block a public build', async () => {
     await assert.rejects(verifyPublicBuild(dir), /Preview content/);
     await writeFile(join(dir, 'index.html'), '<h1>Approved content</h1>');
     await verifyPublicBuild(dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('illustrative assets are removed and preview references block publication', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'ronc-concept-'));
+  try {
+    await writeFile(join(dir, 'concept-hero.ABC123.webp'), 'preview');
+    await assert.rejects(verifyPublicBuild(dir), /Preview asset/);
+    await removePreviewAssets(dir);
+    await verifyPublicBuild(dir);
+    await writeFile(
+      join(dir, 'index.html'),
+      '<img src="/_astro/concept-hero.ABC123.webp">',
+    );
+    await assert.rejects(verifyPublicBuild(dir), /Preview content/);
+    await writeFile(join(dir, 'index.html'), '<p>Illustrative comparison</p>');
+    await assert.rejects(verifyPublicBuild(dir), /Preview content/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

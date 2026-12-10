@@ -1,6 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import { verifyPublicBuild, verifyReleaseApproval } from './releaseChecks.mjs';
+import {
+  removePreviewAssets,
+  verifyPublicBuild,
+  verifyReleaseApproval,
+} from './releaseChecks.mjs';
 import { business } from '../src/data/business.ts';
 import { projects } from '../src/data/projects.ts';
 
@@ -17,6 +21,7 @@ try {
     },
   });
   if (result.status !== 0) throw new Error('Production build failed.');
+  await removePreviewAssets('dist');
   await verifyPublicBuild('dist');
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Release blocked.');

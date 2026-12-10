@@ -1,4 +1,4 @@
-import { access, readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const requiredApprovals = [
@@ -48,13 +48,29 @@ export async function verifyReleaseApproval(approval, business, projects) {
 }
 
 const placeholder =
-  /development preview|draft for review|preview only|to be supplied|will be added before launch|not an approved public privacy notice|review before publication|portrait pending|photograph pending|require confirmation before launch|contact details and the date of this notice/i;
+  /development preview|draft for review|preview only|to be supplied|will be added before launch|not an approved public privacy notice|review before publication|portrait pending|photograph pending|require confirmation before launch|contact details and the date of this notice|illustrative design concept|illustrative project preview|illustrative comparison|not completed work|concept-[a-z]+\.[a-z0-9_-]+\.webp/i;
+
+const conceptAsset = /^concept-[a-z]+\.[a-z0-9_-]+\.webp$/i;
+
+// Astro emits statically imported assets even when their markup is not rendered.
+export async function removePreviewAssets(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await removePreviewAssets(path);
+    } else if (entry.isFile() && conceptAsset.test(entry.name)) {
+      await rm(path);
+    }
+  }
+}
 
 export async function verifyPublicBuild(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) {
       await verifyPublicBuild(path);
+    } else if (entry.isFile() && conceptAsset.test(entry.name)) {
+      throw new Error('Preview asset in ' + path);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');
       if (
