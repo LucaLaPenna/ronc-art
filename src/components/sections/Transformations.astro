@@ -9,7 +9,8 @@ const comparisons = projects.filter((project) => project.comparison);
 ---
 
 {
-  (comparisons.length > 0 || !release.publicSite) && (
+  (comparisons.length > 0 ||
+    (!release.publicSite && projects.length === 0)) && (
     <section id="transformations" class="section transformations" data-reveal>
       <div class="container">
         <p class="eyebrow">A fresh perspective</p>

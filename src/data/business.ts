@@ -19,5 +19,5 @@ export const business = {
 
 export const about = [
   'Ronc Art is an independent building business based in Cambridge, working on residential and commercial properties.',
-  'Our experience covers general building, renovations, interior and exterior improvements, and specialist finishes including Venetian plaster.',
+  'We carry out general building, renovations and improvements to interiors and outdoor areas.',
 ];

@@ -9,9 +9,13 @@ import ConceptProjects from '../gallery/ConceptProjects.astro';
 <section id="projects" class="section" data-reveal>
   <div class="container">
     <p class="eyebrow">Our projects</p>
-    <h2>See what’s possible.</h2>
+    <h2>Our work</h2>
     {
-      projects.length > 0 ? (
+      projects.length === 1 ? (
+        <div class="featured-project">
+          <ProjectCard project={projects[0]} />
+        </div>
+      ) : projects.length > 1 ? (
         <Carousel id="project-track" label="Completed projects">
           {projects.map((project) => (
             <article class="project">
@@ -38,6 +42,10 @@ import ConceptProjects from '../gallery/ConceptProjects.astro';
 </section>
 
 <style>
+  .featured-project {
+    max-width: 960px;
+    margin-inline: auto;
+  }
   .project {
     padding: 1rem;
     background: #fffdf8;

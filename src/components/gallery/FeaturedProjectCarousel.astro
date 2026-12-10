@@ -1,0 +1,271 @@
+---
+import { projects } from '../../data/projects';
+
+const slides = projects.flatMap((project) => {
+  const featured = project.photos.filter((photo) => photo.featured);
+  return (featured.length ? featured : project.photos.slice(0, 1)).map(
+    (photo) => ({ project, photo }),
+  );
+});
+---
+
+{
+  slides.length > 0 && (
+    <section
+      class="featured-gallery"
+      data-featured-gallery
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Completed work"
+    >
+      <div class="featured-track" data-featured-track id="featured-projects">
+        {slides.map(({ project, photo }, index) => (
+          <a
+            class="featured-slide"
+            href={`/projects/${project.slug}/`}
+            aria-label={`${project.title}: ${photo.alt}. View project photos and videos.`}
+            aria-roledescription="slide"
+            data-featured-slide
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'low'}
+              decoding="async"
+            />
+            <span class="project-caption">
+              {project.title} <span>View project ↗</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <div class="featured-controls" hidden>
+        <button
+          type="button"
+          data-featured-previous
+          aria-label="Previous project photo"
+          aria-controls="featured-projects"
+        >
+          ←
+        </button>
+        <span data-featured-position aria-live="off">
+          1 of {slides.length}
+        </span>
+        <button
+          type="button"
+          data-featured-next
+          aria-label="Next project photo"
+          aria-controls="featured-projects"
+        >
+          →
+        </button>
+        <button type="button" class="playback" data-featured-playback>
+          Pause slideshow
+        </button>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const gallery = document.querySelector<HTMLElement>(
+    '[data-featured-gallery]',
+  );
+  if (gallery) {
+    const track = gallery.querySelector<HTMLElement>('[data-featured-track]');
+    const slides = Array.from(
+      gallery.querySelectorAll<HTMLAnchorElement>('[data-featured-slide]'),
+    );
+    const previous = gallery.querySelector<HTMLButtonElement>(
+      '[data-featured-previous]',
+    );
+    const next = gallery.querySelector<HTMLButtonElement>(
+      '[data-featured-next]',
+    );
+    const playback = gallery.querySelector<HTMLButtonElement>(
+      '[data-featured-playback]',
+    );
+    const position = gallery.querySelector<HTMLElement>(
+      '[data-featured-position]',
+    );
+    const controls = gallery.querySelector<HTMLElement>('.featured-controls');
+    if (
+      track &&
+      previous &&
+      next &&
+      playback &&
+      position &&
+      controls &&
+      slides.length > 1
+    ) {
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      );
+      let selected = 0;
+      let playing = !reducedMotion.matches;
+      let hovered = false;
+      let focused = false;
+      let timer: ReturnType<typeof setInterval> | undefined;
+      const stopTimer = () => {
+        if (timer) clearInterval(timer);
+        timer = undefined;
+      };
+      const schedule = () => {
+        stopTimer();
+        playback.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
+        if (playing && !hovered && !focused && !document.hidden) {
+          timer = setInterval(() => goTo(selected + 1), 6000);
+        }
+      };
+      const goTo = (index: number) => {
+        const target = (index + slides.length) % slides.length;
+        track.scrollTo({
+          left: target * track.clientWidth,
+          behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        });
+      };
+      const pause = () => {
+        playing = false;
+        schedule();
+      };
+      const update = () => {
+        selected = Math.max(
+          0,
+          Math.min(
+            slides.length - 1,
+            Math.round(track.scrollLeft / track.clientWidth),
+          ),
+        );
+        position.textContent = `${selected + 1} of ${slides.length}`;
+        slides.forEach((slide, index) => {
+          slide.tabIndex = index === selected ? 0 : -1;
+        });
+      };
+      previous.addEventListener('click', () => {
+        pause();
+        goTo(selected - 1);
+      });
+      next.addEventListener('click', () => {
+        pause();
+        goTo(selected + 1);
+      });
+      playback.addEventListener('click', () => {
+        playing = !playing;
+        schedule();
+      });
+      track.addEventListener('pointerdown', pause);
+      track.addEventListener('wheel', pause, { passive: true });
+      track.addEventListener('scroll', update, { passive: true });
+      gallery.addEventListener('mouseenter', () => {
+        hovered = true;
+        schedule();
+      });
+      gallery.addEventListener('mouseleave', () => {
+        hovered = false;
+        schedule();
+      });
+      gallery.addEventListener('focusin', () => {
+        focused = true;
+        schedule();
+      });
+      gallery.addEventListener('focusout', (event) => {
+        if (!gallery.contains(event.relatedTarget as Node | null)) {
+          focused = false;
+          schedule();
+        }
+      });
+      gallery.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          pause();
+          goTo(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+      });
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) pause();
+      });
+      new ResizeObserver(() => {
+        track.scrollTo({
+          left: selected * track.clientWidth,
+          behavior: 'instant',
+        });
+        update();
+      }).observe(track);
+      controls.hidden = false;
+      update();
+      schedule();
+    }
+  }
+</script>
+
+<style>
+  .featured-gallery {
+    max-width: 1440px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .featured-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .featured-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    position: relative;
+    scroll-snap-align: start;
+    color: var(--color-ivory);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 56vw, 660px);
+    object-fit: cover;
+    object-position: center 65%;
+  }
+  .project-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2rem 1.5rem 1.25rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / 75%));
+    font-size: 1rem;
+  }
+  .project-caption span {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  .featured-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+  }
+  .featured-controls[hidden] {
+    display: none;
+  }
+  button {
+    min-width: 48px;
+    min-height: 48px;
+    border: 1px solid var(--color-olive);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .playback {
+    border-radius: 0.4rem;
+    padding-inline: 0.75rem;
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import type { Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const total = project.photos.length + (project.videos?.length ?? 0);
+const trackId = `media-${project.slug}`;
+---
+
+<section class="media-gallery" data-media-gallery aria-label="Project gallery">
+  <div class="gallery-heading">
+    <h2>Photos and videos</h2>
+    <p>
+      Finished work and before photographs. Swipe or use the arrows to browse.
+    </p>
+  </div>
+  <div class="media-controls" hidden>
+    <button
+      type="button"
+      aria-label="Previous photo or video"
+      aria-controls={trackId}
+      data-media-previous>←</button
+    >
+    <p role="status" aria-live="polite" aria-atomic="true" data-media-position>
+      1 of {total}
+    </p>
+    <button
+      type="button"
+      aria-label="Next photo or video"
+      aria-controls={trackId}
+      data-media-next>→</button
+    >
+  </div>
+  <div
+    id={trackId}
+    class="media-track"
+    data-media-track
+    role="region"
+    aria-label="Project photos and videos"
+    tabindex="0"
+  >
+    {
+      project.photos.map((photo, index) => (
+        <figure
+          class="media-slide"
+          role="group"
+          aria-label={`${index + 1} of ${total}: photograph`}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+          <figcaption>{photo.alt}</figcaption>
+        </figure>
+      ))
+    }
+    {
+      project.videos?.map((video, index) => (
+        <figure
+          class="media-slide"
+          role="group"
+          aria-label={`${project.photos.length + index + 1} of ${total}: video`}
+        >
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster={video.poster}
+            aria-label={video.description}
+          >
+            <source src={video.src} type="video/mp4" />
+            Your browser cannot play this video.{' '}
+            <a href={video.src}>Download the video</a>.
+          </video>
+          <figcaption>{video.description}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-media-gallery]')
+    .forEach((gallery) => {
+      const track = gallery.querySelector<HTMLElement>('[data-media-track]');
+      const previous = gallery.querySelector<HTMLButtonElement>(
+        '[data-media-previous]',
+      );
+      const next =
+        gallery.querySelector<HTMLButtonElement>('[data-media-next]');
+      const status = gallery.querySelector<HTMLElement>(
+        '[data-media-position]',
+      );
+      const controls = gallery.querySelector<HTMLElement>('.media-controls');
+      if (!track || !previous || !next || !status || !controls) return;
+      const slides = Array.from(track.children);
+      let selected = 0;
+      const update = () => {
+        selected = Math.max(
+          0,
+          Math.min(
+            slides.length - 1,
+            Math.round(track.scrollLeft / track.clientWidth),
+          ),
+        );
+        previous.disabled = selected === 0;
+        next.disabled = selected === slides.length - 1;
+        const position = `${selected + 1} of ${slides.length}`;
+        if (status.textContent !== position) status.textContent = position;
+        slides.forEach((slide, index) => {
+          if (index !== selected) slide.querySelector('video')?.pause();
+        });
+      };
+      const goTo = (index: number) =>
+        track.scrollTo({
+          left:
+            Math.max(0, Math.min(slides.length - 1, index)) * track.clientWidth,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+            .matches
+            ? 'instant'
+            : 'smooth',
+        });
+      previous.addEventListener('click', () => goTo(selected - 1));
+      next.addEventListener('click', () => goTo(selected + 1));
+      track.addEventListener('scroll', update, { passive: true });
+      track.addEventListener('keydown', (event) => {
+        if (event.target !== track) return;
+        const destinations: Record<string, number> = {
+          ArrowLeft: selected - 1,
+          ArrowRight: selected + 1,
+          Home: 0,
+          End: slides.length - 1,
+        };
+        if (event.key in destinations) {
+          event.preventDefault();
+          goTo(destinations[event.key]);
+        }
+      });
+      new ResizeObserver(() => {
+        goTo(selected);
+        update();
+      }).observe(track);
+      controls.hidden = slides.length < 2;
+      update();
+    });
+</script>
+
+<style>
+  .media-gallery {
+    margin-block: 2rem;
+  }
+  .media-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .media-controls[hidden] {
+    display: none;
+  }
+  .media-controls p {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  button {
+    min-width: 48px;
+    min-height: 48px;
+    border: 1px solid var(--color-olive);
+    border-radius: 50%;
+    background: var(--color-ivory);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .media-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: 1rem;
+    background: var(--color-stone);
+  }
+  .media-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: min(65vh, 740px);
+    object-fit: contain;
+    background: #e8e6da;
+  }
+  figcaption {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 600px) {
+    img,
+    video {
+      height: 54vh;
+    }
+  }
+</style>

@@ -13,7 +13,7 @@ export const questions = [
   {
     question: 'What type of work do you undertake?',
     answer:
-      'General building, plastering, tiling, painting and decorating, exterior improvements and specialist Venetian plaster. We work on residential and commercial properties.',
+      'General building, plastering, flooring, painting and decorating, and exterior improvements. We work on residential and commercial properties.',
   },
   {
     question: 'How do I request a quote?',

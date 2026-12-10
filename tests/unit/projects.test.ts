@@ -2,6 +2,26 @@ import { describe, expect, it } from 'vitest';
 import { projects } from '../../src/data/projects';
 
 describe('approved portfolio content', () => {
+  it('includes the patio cover, before photographs and playable local videos', () => {
+    const patio = projects.find(
+      (project) => project.slug === 'patio-and-paths',
+    );
+    expect(patio).toBeDefined();
+    expect(patio?.photos[0].src).toBe(
+      '/images/projects/patio/patio-finished.webp',
+    );
+    expect(
+      patio?.photos.filter((photo) => photo.alt.includes('before')).length,
+    ).toBe(3);
+    expect(patio?.videos).toHaveLength(2);
+    for (const video of patio?.videos ?? []) {
+      expect(video.src).toMatch(/^\/videos\/projects\/patio\/[a-z-]+\.mp4$/);
+      expect(video.poster).toMatch(
+        /^\/images\/projects\/patio\/[a-z-]+\.webp$/,
+      );
+      expect(video.description.length).toBeGreaterThan(0);
+    }
+  });
   it('uses unique URL-safe project slugs', () => {
     const slugs = projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

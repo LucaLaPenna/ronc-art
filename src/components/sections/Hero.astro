@@ -1,38 +1,21 @@
 ---
 import { business } from '../../data/business';
-import { release } from '../../data/release';
-import concept from '../../assets/concepts/concept-hero.webp';
+import FeaturedProjectCarousel from '../gallery/FeaturedProjectCarousel.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
   <div class="container hero-copy">
     <p class="eyebrow">Ronc Art · Cambridge</p>
-    <h1 id="hero-heading">Spaces made extraordinary.</h1>
+    <h1 id="hero-heading">{business.description}</h1>
     <p class="intro">
-      Thoughtful renovations, refined finishes and beautifully crafted spaces.
+      For homes and business premises in Cambridge and the surrounding area.
     </p>
-    <p>{business.description} for homes and commercial properties.</p>
     <div class="hero-actions">
       <a class="button" href="#contact">Request a quote</a>
       <a class="work-link" href="#services">Explore our services</a>
     </div>
   </div>
-  {
-    !release.publicSite && (
-      <figure class="hero-image">
-        <img
-          src={concept.src}
-          alt="Illustrative concept of a sunlit stone and glass extension"
-          width={concept.width}
-          height={concept.height}
-          fetchpriority="high"
-        />
-        <figcaption>
-          Illustrative design concept · not completed work
-        </figcaption>
-      </figure>
-    )
-  }
+  <FeaturedProjectCarousel />
 </section>
 
 <style>
@@ -47,7 +30,7 @@ import concept from '../../assets/concepts/concept-hero.webp';
     padding-bottom: 1.5rem;
   }
   h1 {
-    max-width: 12ch;
+    max-width: 22ch;
     margin-inline: auto;
   }
   .intro {
@@ -68,21 +51,5 @@ import concept from '../../assets/concepts/concept-hero.webp';
     align-items: center;
     min-height: 48px;
     text-underline-offset: 0.25rem;
-  }
-  .hero-image {
-    position: relative;
-    margin: 0;
-  }
-  .hero-image img {
-    display: block;
-    width: 100%;
-    height: clamp(280px, 58vw, 660px);
-    object-fit: cover;
-    object-position: center;
-    mask-image: linear-gradient(to bottom, black 85%, transparent);
-  }
-  figcaption {
-    padding: 0.5rem 1rem;
-    font-size: 0.75rem;
   }
 </style>
