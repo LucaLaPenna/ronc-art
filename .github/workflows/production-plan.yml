@@ -1,0 +1,96 @@
+name: Plan production infrastructure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with static delivery: never plan against a simultaneous release.
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'LucaLaPenna/ronc-art' && github.ref == 'refs/heads/main' && vars.INFRASTRUCTURE_PLANNING_ENABLED == 'true'
+    environment: production-plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      PLAN_ROLE: ${{ secrets.AWS_TERRAFORM_PLAN_ROLE_ARN }}
+      TF_IN_AUTOMATION: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify main checks and protected target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
+          [[ "$TF_STATE_BUCKET" == "ronc-art-terraform-state-$AWS_ACCOUNT_ID" ]]
+          [[ "$PLAN_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-production-plan" ]]
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=push&per_page=100")
+          for file in validate security pipeline-security infrastructure browser; do
+            jq -e --arg path ".github/workflows/$file.yml" \
+              '[.workflow_runs[] | select((.path | split("@")[0]) == $path and .head_branch == "main")] | sort_by(.run_number) | last | .conclusion == "success"' <<< "$runs" >/dev/null
+          done
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.4
+          terraform_wrapper: false
+      - name: Prepare private configuration
+        env:
+          GITHUB_OIDC_PROVIDER_ARN: ${{ secrets.GITHUB_OIDC_PROVIDER_ARN }}
+          TF_PRODUCTION_CONFIG_JSON: ${{ secrets.TF_PRODUCTION_CONFIG_JSON }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/production-plan"
+          node scripts/preparePlanConfig.mjs "$RUNNER_TEMP/production-plan/production.tfvars.json"
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_PLAN_ROLE_ARN }}
+          aws-region: eu-west-2
+          allowed-account-ids: ${{ secrets.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 1800
+          mask-aws-account-id: true
+      - name: Validate and scan private plan
+        run: |
+          set -euo pipefail
+          umask 077
+          private="$RUNNER_TEMP/production-plan"
+          if ! terraform -chdir=infrastructure init -input=false -lockfile=readonly \
+            -backend-config="bucket=$TF_STATE_BUCKET" \
+            -backend-config='key=production/terraform.tfstate' \
+            -backend-config='region=eu-west-2' \
+            -backend-config="allowed_account_ids=[\"$AWS_ACCOUNT_ID\"]" > "$private/init.log" 2>&1; then
+            echo '::error::Backend initialisation failed. Review configuration privately.'
+            exit 1
+          fi
+          if ! terraform -chdir=infrastructure plan -input=false -lock-timeout=60s \
+            -var-file="$private/production.tfvars.json" -out="$private/production.tfplan" > "$private/plan.log" 2>&1; then
+            echo '::error::Planning failed. Reproduce in an approved private workspace.'
+            exit 1
+          fi
+          terraform -chdir=infrastructure show -json "$private/production.tfplan" > "$private/production.tfplan.json" 2> "$private/show.log"
+          if ! bash scripts/scanTerraformPlan.sh "$private/production.tfplan.json" "$private/reports" > "$private/scan.log" 2>&1; then
+            echo '::error::Plan scan failed. Review findings in an approved private workspace.'
+            exit 1
+          fi
+          echo 'Plan and critical scan completed. This is not approval to apply; review all findings privately.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove private plan material
+        if: ${{ always() }}
+        run: |
+          rm -rf -- "$RUNNER_TEMP/production-plan" infrastructure/.terraform
