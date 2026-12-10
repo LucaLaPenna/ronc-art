@@ -1,56 +1,32 @@
 ---
-import { projects } from '../../data/projects';
-import { release } from '../../data/release';
-import ProjectCard from '../gallery/ProjectCard.astro';
-import Carousel from '../gallery/Carousel.astro';
-import ConceptProjects from '../gallery/ConceptProjects.astro';
 ---
 
 <section id="projects" class="section" data-reveal>
   <div class="container">
     <p class="eyebrow">Our projects</p>
     <h2>Our work</h2>
-    {
-      projects.length === 1 ? (
-        <div class="featured-project">
-          <ProjectCard project={projects[0]} />
-        </div>
-      ) : projects.length > 1 ? (
-        <Carousel id="project-track" label="Completed projects">
-          {projects.map((project) => (
-            <article class="project">
-              <ProjectCard project={project} />
-            </article>
-          ))}
-        </Carousel>
-      ) : !release.publicSite ? (
-        <>
-          <p>
-            Preview concepts while approved project photographs are prepared.
-            Swipe to explore.
-          </p>
-          <Carousel id="project-track" label="Illustrative project concepts">
-            <ConceptProjects />
-          </Carousel>
-        </>
-      ) : (
-        <p>Contact us to discuss examples of our work.</p>
-      )
-    }
+    <div class="project-categories">
+      <a class="category" href="/projects/#indoor">
+        <span class="category-title">Indoor projects</span>
+        <span>Renovations, interiors and finishing work <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="category" href="/projects/#outdoor">
+        <span class="category-title">Outdoor projects</span>
+        <span>Patios, exteriors and property improvements <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
     <a class="button" href="/projects/">View portfolio</a>
   </div>
 </section>
 
 <style>
-  .featured-project {
-    max-width: 960px;
-    margin-inline: auto;
-  }
-  .project {
-    padding: 1rem;
-    background: #fffdf8;
-    border-radius: 1.2rem;
-  }
+  .project-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .category { display: flex; flex-direction: column; justify-content: space-between; min-height: 210px; padding: clamp(1.25rem, 3vw, 2rem); background: var(--color-stone); border-radius: 1rem; color: var(--color-text); text-decoration: none; transition: transform 180ms ease; }
+  .category:hover { transform: translateY(-3px); }
+  .category:focus-visible { outline: 3px solid var(--color-olive); outline-offset: 3px; }
+  .category-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; }
+  @media (max-width: 600px) { .project-categories { grid-template-columns: 1fr; } .category { min-height: 160px; } }
+  @media (prefers-reduced-motion: reduce) { .category { transition: none; } }
   .button {
     margin-top: 1.5rem;
   }
