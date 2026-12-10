@@ -30,6 +30,7 @@ const { before, after, id } = Astro.props;
         decoding="async"
       />
     </div>
+    <div class="divider" aria-hidden="true"><span>↔</span></div>
     <span class="before-label" aria-hidden="true">Before</span>
     <span class="after-label" aria-hidden="true">After</span>
   </div>
@@ -42,7 +43,9 @@ const { before, after, id } = Astro.props;
     value="50"
     aria-valuetext="50% before"
   />
-  <figcaption>Move the slider to compare both photographs.</figcaption>
+  <figcaption>
+    Drag the slider below the image to compare both photographs.
+  </figcaption>
 </figure>
 
 <script>
@@ -65,11 +68,12 @@ const { before, after, id } = Astro.props;
 <style>
   .comparison {
     --reveal: 50%;
-    margin: 2rem 0;
+    margin: 0;
   }
   .images {
     position: relative;
     aspect-ratio: 4 / 3;
+    border-radius: 0.9rem;
     overflow: hidden;
     background: var(--color-stone);
   }
@@ -83,6 +87,26 @@ const { before, after, id } = Astro.props;
     position: absolute;
     inset: 0;
     clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+  }
+  .divider {
+    position: absolute;
+    left: var(--reveal);
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid white;
+    pointer-events: none;
+  }
+  .divider span {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: var(--color-black);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
   }
   .before-label,
   .after-label {
@@ -106,6 +130,8 @@ const { before, after, id } = Astro.props;
     width: 100%;
     min-height: 44px;
     accent-color: var(--color-olive);
+    touch-action: pan-y;
+    display: block;
   }
   figcaption {
     font-size: 0.9rem;

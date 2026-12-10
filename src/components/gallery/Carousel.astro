@@ -1,0 +1,127 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<div class="carousel" data-carousel>
+  <div class="controls" hidden>
+    <button
+      type="button"
+      aria-label="Previous project"
+      aria-controls={id}
+      data-previous>←</button
+    >
+    <button type="button" aria-label="Next project" aria-controls={id} data-next
+      >→</button
+    >
+  </div>
+  <div
+    id={id}
+    class="track"
+    tabindex="0"
+    role="region"
+    aria-label={label}
+    data-track
+  >
+    <slot />
+  </div>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-carousel]')
+    .forEach((carousel) => {
+      const track = carousel.querySelector<HTMLElement>('[data-track]');
+      const previous =
+        carousel.querySelector<HTMLButtonElement>('[data-previous]');
+      const next = carousel.querySelector<HTMLButtonElement>('[data-next]');
+      const controls = carousel.querySelector<HTMLElement>('.controls');
+      if (!track || !previous || !next || !controls) return;
+
+      const update = () => {
+        const end = track.scrollWidth - track.clientWidth;
+        previous.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= end - 2;
+        controls.hidden = track.children.length <= 1;
+      };
+      const scroll = (direction: number) => {
+        const card = track.firstElementChild;
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        track.scrollBy({
+          left: direction * (card.getBoundingClientRect().width + gap),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+            .matches
+            ? 'instant'
+            : 'smooth',
+        });
+      };
+      previous.addEventListener('click', () => scroll(-1));
+      next.addEventListener('click', () => scroll(1));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(update);
+        observer.observe(track);
+        Array.from(track.children).forEach((card) => observer.observe(card));
+      }
+      window.addEventListener('load', update, { once: true });
+      requestAnimationFrame(update);
+      update();
+    });
+</script>
+
+<style>
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-olive);
+    border-radius: 50%;
+    color: var(--color-text);
+    background: transparent;
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .track {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.4rem;
+    padding: 0.4rem 0.4rem 1rem;
+    scrollbar-color: var(--color-olive) transparent;
+  }
+  .track > :global(*) {
+    flex: 0 0 86%;
+    max-width: 34rem;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 800px) {
+    .track > :global(*) {
+      flex-basis: 62%;
+      max-width: 40rem;
+    }
+  }
+</style>

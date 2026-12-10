@@ -1,20 +1,44 @@
 ---
 import { projects } from '../../data/projects';
+import { release } from '../../data/release';
 import ProjectCard from '../gallery/ProjectCard.astro';
+import Carousel from '../gallery/Carousel.astro';
+import ConceptProjects from '../gallery/ConceptProjects.astro';
+import BeforeAfter from '../gallery/BeforeAfter.astro';
 ---
 
-<section id="projects" class="section">
+<section id="projects" class="section" data-reveal>
   <div class="container">
-    <h2>Our projects</h2>
+    <p class="eyebrow">Our projects</p>
+    <h2>See what’s possible.</h2>
     {
-      projects.length === 0 ? (
-        <p>Approved project photographs will be added before launch.</p>
-      ) : (
-        <div class="project-grid">
-          {projects.slice(0, 3).map((project) => (
-            <ProjectCard project={project} />
+      projects.length > 0 ? (
+        <Carousel id="project-track" label="Completed projects">
+          {projects.map((project) => (
+            <article class="project">
+              <ProjectCard project={project} />
+              {project.comparison && (
+                <BeforeAfter
+                  id={`comparison-${project.slug}`}
+                  before={project.comparison.before}
+                  after={project.comparison.after}
+                />
+              )}
+            </article>
           ))}
-        </div>
+        </Carousel>
+      ) : !release.publicSite ? (
+        <>
+          <p>
+            Preview concepts while approved project photographs are prepared.
+            Swipe to explore.
+          </p>
+          <Carousel id="project-track" label="Illustrative project concepts">
+            <ConceptProjects />
+          </Carousel>
+        </>
+      ) : (
+        <p>Contact us to discuss examples of our work.</p>
       )
     }
     <a class="button" href="/projects/">View portfolio</a>
@@ -22,10 +46,12 @@ import ProjectCard from '../gallery/ProjectCard.astro';
 </section>
 
 <style>
-  .project-grid {
-    display: grid;
-    gap: 2rem;
-    margin-bottom: 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  .project {
+    padding: 1rem;
+    background: #fffdf8;
+    border-radius: 1.2rem;
+  }
+  .button {
+    margin-top: 1.5rem;
   }
 </style>
