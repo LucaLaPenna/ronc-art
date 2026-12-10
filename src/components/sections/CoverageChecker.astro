@@ -1,0 +1,129 @@
+---
+import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
+---
+
+<div class="checker">
+  <form data-coverage hidden>
+    <label for="coverage-postcode">Check your postcode</label>
+    <div class="input-row">
+      <input
+        id="coverage-postcode"
+        name="postcode"
+        placeholder="e.g. CB2 1AA"
+        maxlength="12"
+        autocomplete="postal-code"
+        required
+      />
+      <button type="submit">Check</button>
+    </div>
+    <p class="result" role="status" data-result></p>
+  </form>
+  <details>
+    <summary>View postcode districts</summary>
+    <p><strong>Cambridge and surrounding districts</strong></p>
+    <ul class="districts">
+      {nearbyDistricts.map((district) => <li>{district}</li>)}
+    </ul>
+    <p><strong>Nearby or boundary districts</strong></p>
+    <ul class="districts">
+      {boundaryDistricts.map((district) => <li>{district}</li>)}
+    </ul>
+    <p>
+      Indicative districts only. Some addresses may be outside the radius; other
+      nearby districts may also be considered.
+    </p>
+  </details>
+</div>
+
+<script>
+  import { checkCoverage } from '../../lib/coverage';
+
+  const messages = {
+    nearby:
+      'Your district is within or near our usual service area. Contact us to confirm your address.',
+    boundary:
+      'Your district may be near the edge of our service area. Please contact us to confirm.',
+    unknown:
+      'Your district is not on our indicative list. Please contact us to check availability.',
+    invalid: 'Enter a UK postcode or district, such as CB2 or CB2 1AA.',
+  };
+  document
+    .querySelectorAll<HTMLFormElement>('[data-coverage]')
+    .forEach((form) => {
+      const input = form.querySelector<HTMLInputElement>('input');
+      const result = form.querySelector<HTMLElement>('[data-result]');
+      if (!input || !result) return;
+      form.hidden = false;
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        result.textContent = messages[checkCoverage(input.value)];
+      });
+      input.addEventListener('input', () => {
+        result.textContent = '';
+      });
+    });
+</script>
+
+<style>
+  .checker {
+    margin-block: 1.5rem;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--color-olive);
+    border-radius: 0.6rem;
+    font: inherit;
+    background: white;
+    color: var(--color-text);
+  }
+  button {
+    flex: 1 0 auto;
+    min-height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-olive);
+    color: white;
+    padding: 0.6rem 1.25rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .result:empty {
+    display: none;
+  }
+  details {
+    border-block: 1px solid var(--color-stone);
+    margin-top: 1rem;
+  }
+  summary {
+    display: list-item;
+    padding-block: 0.8rem;
+    min-height: 48px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .districts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .districts li {
+    border-radius: 0.4rem;
+    background: #fffdf8;
+    padding: 0.2rem 0.6rem;
+  }
+</style>
