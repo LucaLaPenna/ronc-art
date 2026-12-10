@@ -67,6 +67,8 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
 <style>
   .checker {
     margin-block: 1.5rem;
+    width: 100%;
+    min-width: 0;
   }
   label {
     display: block;
@@ -74,12 +76,14 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
     margin-bottom: 0.5rem;
   }
   .input-row {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
   }
   input {
-    flex: 1 1 10rem;
+    width: 100%;
     min-width: 0;
     padding: 0.75rem;
     border: 1px solid var(--color-olive);
@@ -89,7 +93,7 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
     color: var(--color-text);
   }
   button {
-    flex: 1 0 auto;
+    min-width: 0;
     min-height: 48px;
     border: 0;
     border-radius: 999px;
@@ -102,6 +106,11 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
   }
   .result:empty {
     display: none;
+  }
+  @media (max-width: 350px) {
+    .input-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   details {
     border-block: 1px solid var(--color-stone);
