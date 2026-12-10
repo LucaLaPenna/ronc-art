@@ -12,8 +12,7 @@ const comparisons = projects.filter((project) => project.comparison);
         <p class="eyebrow">A fresh perspective</p>
         <h2>From before to after.</h2>
         <p>Slide to see the difference.</p>
-        {comparisons.length > 0 ? (
-          comparisons.map(
+        {comparisons.map(
             (project) =>
               project.comparison && (
                 <article>
@@ -25,9 +24,7 @@ const comparisons = projects.filter((project) => project.comparison);
                   />
                 </article>
               ),
-          )
-
-        )}
+          )}
       </div>
     </section>
   )
