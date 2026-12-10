@@ -1,0 +1,73 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import before from '../../assets/concepts/before.webp';
+import after from '../../assets/concepts/after.webp';
+import interior from '../../assets/concepts/interior.webp';
+import exterior from '../../assets/concepts/exterior.webp';
+
+const photos = [
+  {
+    image: interior,
+    title: 'Interior transformations',
+    alt: 'Illustrative dining room with natural timber and garden views',
+  },
+  {
+    image: exterior,
+    title: 'Exterior improvements',
+    alt: 'Illustrative stone house exterior',
+  },
+];
+---
+
+<article class="concept">
+  <h3>From before to after</h3>
+  <BeforeAfter
+    id="concept-comparison"
+    before={{
+      src: before.src,
+      alt: 'Illustrative room before renovation',
+      width: before.width,
+      height: before.height,
+    }}
+    after={{
+      src: after.src,
+      alt: 'Illustrative room after renovation',
+      width: after.width,
+      height: after.height,
+    }}
+  />
+  <p>Illustrative comparison · not completed work</p>
+</article>
+{
+  photos.map(({ image, title, alt }) => (
+    <article class="concept">
+      <h3>{title}</h3>
+      <img
+        src={image.src}
+        alt={alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+      />
+      <p>Illustrative project preview · not completed work</p>
+    </article>
+  ))
+}
+
+<style>
+  .concept {
+    background: #fffdf8;
+    padding: 1rem;
+    border-radius: 1.2rem;
+  }
+  .concept img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.9rem;
+  }
+  .concept p {
+    font-size: 0.8rem;
+  }
+</style>
