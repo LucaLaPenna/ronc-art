@@ -29,7 +29,7 @@ Use the pinned Terraform version in CI and the committed provider lockfiles.
    preview and production keys separate. Never initialise production with the
    preview key or use a workspace to compensate for the wrong backend.
 7. Run `terraform -chdir=infrastructure init -input=false -lockfile=readonly
-   -backend-config=backend.production.hcl` from the repository root. The file
+-backend-config=backend.production.hcl` from the repository root. The file
    path is relative to `infrastructure`. Supply approved private variables;
    keep `production_enabled=false` and `contact=null` for the first plan.
    Scan/review the saved website plan and obtain a separate apply approval.
