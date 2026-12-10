@@ -37,3 +37,63 @@ test('missing, cross-account or arbitrary Terraform settings are rejected', () =
     assert.throws(() => createPlanConfig({ ...input, ...change }));
   }
 });
+
+const contact = {
+  artifact_bucket: 'ronc-art-artifacts-123456789012',
+  artifact_key: 'contact/reviewed.zip',
+  artifact_version: 'reviewed-version',
+};
+
+test('contact planning requires explicit artifact configuration and protected SES addresses', () => {
+  const config = createPlanConfig({
+    ...input,
+    configuration: JSON.stringify({ contact }),
+    sender: 'sender@example.com',
+    recipient: 'recipient@example.com',
+  });
+  assert.deepEqual(config.contact, {
+    ...contact,
+    sender_email: 'sender@example.com',
+    recipient_email: 'recipient@example.com',
+    website_origin: 'https://ronc-art.co.uk',
+  });
+});
+
+test('contact rejects absent secrets, injected addresses and unversioned or foreign artifacts', () => {
+  const enabled = {
+    ...input,
+    configuration: JSON.stringify({ contact }),
+    sender: 'sender@example.com',
+    recipient: 'recipient@example.com',
+  };
+  for (const change of [
+    { sender: '' },
+    {
+      configuration: JSON.stringify({
+        contact: { ...contact, artifact_version: 'null' },
+      }),
+    },
+    { recipient: 'recipient@example.com\r\nBcc: other@example.com' },
+    {
+      configuration: JSON.stringify({
+        contact: { ...contact, artifact_version: '' },
+      }),
+    },
+    {
+      configuration: JSON.stringify({
+        contact: { ...contact, artifact_bucket: 'another-account' },
+      }),
+    },
+    {
+      configuration: JSON.stringify({
+        contact: { ...contact, recipient_email: 'override@example.com' },
+      }),
+    },
+  ]) {
+    assert.throws(() => createPlanConfig({ ...enabled, ...change }));
+  }
+  assert.equal(
+    createPlanConfig({ ...input, sender: enabled.sender }).contact,
+    null,
+  );
+});
