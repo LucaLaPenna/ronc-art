@@ -15,6 +15,9 @@ build/
 *.tfvars.json
 *.tfbackend
 backend.local.hcl
+backend.*.hcl
+*.tfplan.json
+*.plan.json
 crash.log
 crash.*.log
 .DS_Store
