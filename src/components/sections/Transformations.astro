@@ -1,16 +1,12 @@
 ---
 import { projects } from '../../data/projects';
-import { release } from '../../data/release';
 import BeforeAfter from '../gallery/BeforeAfter.astro';
-import before from '../../assets/concepts/concept-before.webp';
-import after from '../../assets/concepts/concept-after.webp';
 
 const comparisons = projects.filter((project) => project.comparison);
 ---
 
 {
-  (comparisons.length > 0 ||
-    (!release.publicSite && projects.length === 0)) && (
+  comparisons.length > 0 && (
     <section id="transformations" class="section transformations" data-reveal>
       <div class="container">
         <p class="eyebrow">A fresh perspective</p>
@@ -30,25 +26,7 @@ const comparisons = projects.filter((project) => project.comparison);
                 </article>
               ),
           )
-        ) : (
-          <article>
-            <BeforeAfter
-              id="concept-comparison"
-              before={{
-                src: before.src,
-                alt: 'Illustrative room before renovation',
-                width: before.width,
-                height: before.height,
-              }}
-              after={{
-                src: after.src,
-                alt: 'Illustrative room after renovation',
-                width: after.width,
-                height: after.height,
-              }}
-            />
-            <p class="caption">Illustrative comparison · not completed work</p>
-          </article>
+
         )}
       </div>
     </section>
@@ -61,8 +39,5 @@ const comparisons = projects.filter((project) => project.comparison);
   }
   article {
     margin-top: 1.5rem;
-  }
-  .caption {
-    font-size: 0.875rem;
   }
 </style>
