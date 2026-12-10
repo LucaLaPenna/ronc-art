@@ -43,32 +43,9 @@ const slides = projects.flatMap((project) => {
         ))}
       </div>
       <div class="featured-controls" hidden>
-        <button
-          type="button"
-          data-featured-previous
-          aria-label="Previous project photo"
-          aria-controls="featured-projects"
-        >
-          ←
-        </button>
         <div class="featured-dots" role="group" aria-label="Choose project photo">
           {slides.map(({ project }, index) => (
-            <button type="button" class="featured-dot" data-featured-dot aria-label={`Show ${project.title}, photo ${index + 1}`} aria-current={index === 0 ? "true" : undefined} aria-controls="featured-projects" />
-          ))}
-        </div>
-        <span class="sr-only" data-featured-position aria-live="off">1 of {slides.length}</span>
-        <button
-          type="button"
-          data-featured-next
-          aria-label="Next project photo"
-          aria-controls="featured-projects"
-        >
-          →
-        </button>
-        <button type="button" class="playback" data-featured-playback>
-          Pause slideshow
-        </button>
-      </div>
+          </div>
     </section>
   )
 }
@@ -82,15 +59,6 @@ const slides = projects.flatMap((project) => {
     const slides = Array.from(
       gallery.querySelectorAll<HTMLAnchorElement>('[data-featured-slide]'),
     );
-    const previous = gallery.querySelector<HTMLButtonElement>(
-      '[data-featured-previous]',
-    );
-    const next = gallery.querySelector<HTMLButtonElement>(
-      '[data-featured-next]',
-    );
-    const playback = gallery.querySelector<HTMLButtonElement>(
-      '[data-featured-playback]',
-    );
     const dots = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-featured-dot]'));
     const position = gallery.querySelector<HTMLElement>(
       '[data-featured-position]',
@@ -98,9 +66,6 @@ const slides = projects.flatMap((project) => {
     const controls = gallery.querySelector<HTMLElement>('.featured-controls');
     if (
       track &&
-      previous &&
-      next &&
-      playback &&
       position &&
       controls &&
       slides.length > 1
@@ -119,7 +84,6 @@ const slides = projects.flatMap((project) => {
       };
       const schedule = () => {
         stopTimer();
-        playback.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
         if (playing && !hovered && !focused && !document.hidden) {
           timer = setInterval(() => goTo(selected + 1), 6000);
         }
@@ -156,18 +120,6 @@ const slides = projects.flatMap((project) => {
         pause();
         goTo(index);
       }));
-      previous.addEventListener('click', () => {
-        pause();
-        goTo(selected - 1);
-      });
-      next.addEventListener('click', () => {
-        pause();
-        goTo(selected + 1);
-      });
-      playback.addEventListener('click', () => {
-        playing = !playing;
-        schedule();
-      });
       track.addEventListener('pointerdown', pause);
       track.addEventListener('wheel', pause, { passive: true });
       track.addEventListener('scroll', update, { passive: true });
@@ -264,6 +216,7 @@ const slides = projects.flatMap((project) => {
     margin-top: -3.5rem;
     min-height: 3.5rem;
     padding: 0 1rem 0.65rem;
+    pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -274,6 +227,7 @@ const slides = projects.flatMap((project) => {
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
+    pointer-events: auto;
   }
   .featured-dots .featured-dot {
     min-width: 0;
@@ -300,21 +254,5 @@ const slides = projects.flatMap((project) => {
   }
   .featured-controls[hidden] {
     display: none;
-  }
-  .featured-controls > button {
-    min-width: 48px;
-    min-height: 48px;
-    border: 1px solid var(--color-olive);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--color-ivory);
-    background: rgb(0 0 0 / 35%);
-    font: inherit;
-    cursor: pointer;
-  }
-  .playback {
-    border-radius: 0.4rem;
-    padding-inline: 0.75rem;
-    font-size: 0.85rem;
   }
 </style>
