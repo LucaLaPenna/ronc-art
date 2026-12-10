@@ -9,7 +9,7 @@ load but do not replace an abuse response plan.
 
 ## Private configuration
 
-In `production-plan`, add environment secrets `SES_SENDER_EMAIL` and
+In `production`, add environment secrets `SES_SENDER_EMAIL` and
 `SES_RECIPIENT_EMAIL`. Do not put real addresses in Terraform examples. Set
 `TF_PRODUCTION_CONFIG_JSON` to `{}` for no contact backend, or privately add:
 

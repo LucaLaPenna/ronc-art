@@ -42,7 +42,7 @@ mail addresses or Terraform outputs in this public checklist.
       validation, failure recovery and abuse response before enabling real enquiries.
 - [ ] Budget/quota/error alerts, bounce/complaint ownership, mailbox retention,
       operational contacts and emergency stop steps confirmed privately.
-- [ ] Static rollback rehearsed with a known good approved SHA; S3 recovery,
+- [ ] Static rollback rehearsed with a retained immutable artifact from a successful release run; S3 recovery,
       infrastructure rollback and DNS restoration ownership agreed separately.
 
 ## Open launch blockers and decisions
@@ -50,7 +50,7 @@ mail addresses or Terraform outputs in this public checklist.
 1. Target AWS account and operator access have not been confirmed in this task.
 2. Branch/environment protections cannot be verified through this integration;
    owner evidence is required. Environment secrets and switches are not configured.
-3. State bucket, OIDC provider, dedicated planning role, artifact storage,
+3. State bucket, OIDC provider, dedicated planning role, GitHub artifact retention,
    certificates and website resources have not been provisioned or inspected.
 4. Private plan review and apply approval, budget/monitoring and recovery evidence
    remain outstanding. CI planning intentionally discards sensitive results.

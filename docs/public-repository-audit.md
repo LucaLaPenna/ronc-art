@@ -37,9 +37,12 @@ disabled setting or as evidence that protection exists.
 
 Before enabling either deployment switch, verify main rules require PRs, all
 mandatory checks and resolved conversations; prevent force pushes and deletion.
-Protect `production`, `preview` and any infrastructure environment with main-only
-deployment branches, required reviewers and prevention of self-review/bypass
-where supported. If enforceable approval is unavailable, leave delivery disabled.
+For current production settings, follow [protected configuration](github-environments.md):
+one `production` environment, selected **branch** `main` and selected **tag** `v*`,
+required reviewers and prevention of self-review/bypass where supported. The
+release workflow additionally verifies ancestry and CI. Optional AWS preview stays
+disabled; if separately authorised, restrict its environment to main. If enforceable
+approval is unavailable, leave delivery disabled.
 Require approval for workflows from outside collaborators and restrict who can
 change workflows, environments and their secrets. Never approve an untrusted
 workflow merely because its application tests passed.

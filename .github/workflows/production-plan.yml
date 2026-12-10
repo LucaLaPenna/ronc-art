@@ -14,7 +14,7 @@ concurrency:
 jobs:
   plan:
     if: github.repository == 'LucaLaPenna/ronc-art' && github.ref == 'refs/heads/main' && vars.INFRASTRUCTURE_PLANNING_ENABLED == 'true'
-    environment: production-plan
+    environment: production
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -53,6 +53,7 @@ jobs:
       - name: Prepare private configuration
         env:
           GITHUB_OIDC_PROVIDER_ARN: ${{ secrets.GITHUB_OIDC_PROVIDER_ARN }}
+          GITHUB_PRODUCTION_OIDC_SUBJECT: ${{ secrets.GITHUB_PRODUCTION_OIDC_SUBJECT }}
           TF_PRODUCTION_CONFIG_JSON: ${{ secrets.TF_PRODUCTION_CONFIG_JSON }}
           SES_SENDER_EMAIL: ${{ secrets.SES_SENDER_EMAIL }}
           SES_RECIPIENT_EMAIL: ${{ secrets.SES_RECIPIENT_EMAIL }}
