@@ -37,3 +37,29 @@ test('preview enquiry accepts an optional message without sending personal data'
   );
   expect(requests).toBe(0);
 });
+
+test('message field only resizes vertically and stays inside the contact form', async ({
+  page,
+}) => {
+  for (const width of [320, 375, 390, 430, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/');
+    const textarea = page.locator('#enquiry-message');
+    await expect(textarea).toHaveCSS('resize', 'vertical');
+    const bounds = await textarea.evaluate((element) => {
+      const field = element.getBoundingClientRect();
+      const form = element.closest('form')!.getBoundingClientRect();
+      return {
+        fieldLeft: field.left,
+        fieldRight: field.right,
+        formLeft: form.left,
+        formRight: form.right,
+      };
+    });
+    expect(bounds.fieldLeft).toBeGreaterThanOrEqual(bounds.formLeft);
+    expect(bounds.fieldRight).toBeLessThanOrEqual(bounds.formRight);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width + 1);
+  }
+});
