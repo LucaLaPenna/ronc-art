@@ -1,41 +1,70 @@
 # Protected GitHub configuration
 
-Create environments and configure protections before adding secrets. Names are
-case-sensitive. Restrict `production` and `preview` to main, require an independent
-reviewer and prevent self-review/bypass where supported. Leave deployment switches
-unset until these controls are verified. This PR does not change GitHub settings.
+Use one GitHub environment named **production**. No `production-plan`, staging,
+or AWS preview environment is needed. Leave `PREVIEW_DEPLOYMENT_ENABLED=false`;
+optional preview source remains available but creates no resources by itself.
+This change does not modify GitHub settings.
 
-| Environment | Secret                       | Source                              |
-| ----------- | ---------------------------- | ----------------------------------- |
-| production  | `AWS_ACCOUNT_ID`             | Approved target account             |
-| production  | `AWS_DEPLOY_ROLE_ARN`        | `production_deploy_role_arn` output |
-| production  | `WEBSITE_BUCKET`             | `website_bucket` output             |
-| production  | `CLOUDFRONT_DISTRIBUTION_ID` | `production_distribution_id` output |
-| preview     | `AWS_ACCOUNT_ID`             | Approved target account             |
-| preview     | `PREVIEW_DEPLOY_ROLE_ARN`    | `preview_deploy_role_arn` output    |
-| preview     | `PREVIEW_BUCKET`             | `website_bucket` output for preview |
+## Environment protections
 
-Set these through repository Settings → Environments → the named environment →
-Environment secrets. Do not paste values into PRs, issues or workflow inputs.
-Do not add `AWS_ACCESS_KEY_ID` or `AWS_SECRET_ACCESS_KEY`. OIDC supplies temporary
-credentials; the secrets hold configuration, not permanent AWS authentication.
+Under Settings → Environments → production:
 
-Repository **variables** `PRODUCTION_DEPLOYMENT_ENABLED` and
-`PREVIEW_DEPLOYMENT_ENABLED` remain explicit, non-sensitive kill switches because
-the jobs evaluate them before entering an environment. Default is off. The
-workflow only runs from this repository's main branch. Environment restrictions
-and exact IAM `aud`/`sub` conditions remain mandatory even with those guards.
+- Deployment branches and tags: **Selected branches and tags**.
+- Add a **Branch** rule named `main` and a separate **Tag** rule named `v*`.
+- Do not choose “Protected branches only” or only a branch rule for `main`.
+  Release events run on `refs/tags/v…`, even when the commit is on main.
+- Require a trusted reviewer, disable administrator bypass, and prevent self
+  review where an independent reviewer is available. If the sole maintainer
+  cannot satisfy independent review, arrange another reviewer before enabling
+  delivery; do not leave an impossible approval rule unnoticed.
 
-Migration: create protected environment secrets from reviewed outputs, verify
-names and account matches privately, then remove obsolete repository variables
-`AWS_ACCOUNT_ID`, `PRODUCTION_BUCKET`, `PRODUCTION_DISTRIBUTION_ID`,
-`PRODUCTION_DEPLOY_ROLE_ARN`, `PREVIEW_BUCKET` and `PREVIEW_DEPLOY_ROLE_ARN`.
-Existing delivery fails closed until the new secrets exist. Do not toggle delivery
-on to test the migration during PR review.
+The tag glob is deliberately broader than SemVer. The workflow additionally
+checks stable SemVer, resolved tag ancestry and successful main push CI.
+Protect `main` with PRs and all required checks. Create an active **tag ruleset**
+`Protect release tags`, target `v*`, restricting updates and deletions. Restrict
+creation to trusted release maintainers with an appropriate creation bypass;
+verify that the maintainer can create a new tag while ordinary writers cannot
+move/delete existing release tags. Never create a branch named like a release.
+A tag runs workflow code from that tagged commit: tag permissions are a security
+boundary, even though the current workflow validates ancestry.
 
-Secrets are not copied to forks. Authorised code in this repository can still
-disclose them; masking cannot protect derived values or entire Terraform plans.
-Account IDs, hostnames and email headers can also become observable after launch.
-Keep state and deployment results private independently of GitHub masking.
+## Protected environment secrets
 
-See [GitHub's AWS OIDC guidance](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws).
+| Secret                                    | Source                                                     |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `AWS_ACCOUNT_ID`                          | Approved 12-digit target account                           |
+| `AWS_DEPLOY_ROLE_ARN`                     | Website `production_deploy_role_arn` output                |
+| `WEBSITE_BUCKET`                          | Website `website_bucket` output                            |
+| `CLOUDFRONT_DISTRIBUTION_ID`              | Website `production_distribution_id` output                |
+| `TF_STATE_BUCKET`                         | Bootstrap `state_bucket` output                            |
+| `AWS_TERRAFORM_PLAN_ROLE_ARN`             | Bootstrap `production_plan_role_arn` output                |
+| `GITHUB_OIDC_PROVIDER_ARN`                | Approved existing provider ARN                             |
+| `GITHUB_PRODUCTION_OIDC_SUBJECT`          | Verified exact production subject; see bootstrap           |
+| `TF_PRODUCTION_CONFIG_JSON`               | Initially `{}`; approved certificate/contact settings only |
+| `SES_SENDER_EMAIL`, `SES_RECIPIENT_EMAIL` | Only for separately approved contact planning              |
+
+Set these under Environment secrets, not repository variables or workflow inputs.
+No static AWS keys. Separate plan and deploy roles share the exact production
+subject and audience `sts.amazonaws.com`. A single environment does not isolate
+roles by workflow: approved production jobs could request either role. Plan has
+resource reads and state-lock writes only; deploy has website writes and scoped
+invalidation only. Infrastructure apply credentials are never available in Actions.
+Review every workflow change accordingly. Stronger workflow-specific trust would
+require a reviewed OIDC subject customisation and migration of every consumer.
+
+Repository variables (not environment variables, because job guards run first):
+`INFRASTRUCTURE_PLANNING_ENABLED=false`, `PRODUCTION_DEPLOYMENT_ENABLED=false`,
+`PREVIEW_DEPLOYMENT_ENABLED=false`. Enable planning after bootstrap/protection
+verification; enable production delivery only after explicit launch approval.
+Keep Actions artifact retention at **90 days**. Record release run ID, artifact
+ID/digest and expiry privately after each successful release; deleting a run or
+artifact removes rollback availability. Public artifacts contain public website
+files only, never Terraform plans, state, credentials or private configuration.
+
+After migration verification, remove obsolete `production-plan` environment and
+repository deployment configuration variables. Do not enable delivery as a
+migration test. Record protection settings and reviewer availability privately.
+
+Sources: [environment branch/tag rules](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments),
+[release event refs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release),
+[AWS OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws).

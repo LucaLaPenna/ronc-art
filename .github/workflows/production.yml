@@ -1,10 +1,16 @@
-name: Deploy approved production
+name: Deploy production release
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
-      release_sha:
-        description: Reviewed full main commit SHA (also used for rollback)
+      release_tag:
+        description: Previously deployed stable release tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+      release_run_id:
+        description: Successful original release run ID (artifact must be retained)
         required: true
         type: string
 
@@ -16,74 +22,115 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.repository == 'LucaLaPenna/ronc-art' && github.ref == 'refs/heads/main' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true'
+  prepare:
+    if: github.repository == 'LucaLaPenna/ronc-art' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true' && ((github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
       actions: read
+    outputs:
+      sha: ${{ steps.validate.outputs.sha }}
+      tag: ${{ steps.validate.outputs.tag }}
+      artifact_id: ${{ steps.archive.outputs.artifact-id || steps.validate.outputs.artifact_id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: main
           persist-credentials: false
           fetch-depth: 0
-      - name: Verify main ancestry and successful exact-head checks
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ inputs.release_sha }}
-        run: |
-          set -euo pipefail
-          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git merge-base --is-ancestor "$RELEASE_SHA" HEAD
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$RELEASE_SHA&event=push&per_page=100")
-          for file in validate security pipeline-security infrastructure browser; do
-            jq -e --arg path ".github/workflows/$file.yml" \
-              '[.workflow_runs[] | select((.path | split("@")[0]) == $path and .head_branch == "main")] | sort_by(.run_number) | last | .conclusion == "success"' <<< "$runs" >/dev/null
-          done
-          git checkout --detach "$RELEASE_SHA"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
-      - run: npm install --global npm@11.19.1
-      - run: npm ci
-      - name: Build approved public content
-        run: npm run build:production
+      - name: Validate release, trusted main ancestry, CI and rollback provenance
+        id: validate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+        run: node scripts/releaseDelivery.mjs
+      - name: Build approved release without AWS credentials
+        if: github.event_name == 'release'
+        env:
+          RELEASE_SHA: ${{ steps.validate.outputs.sha }}
+          RELEASE_TAG: ${{ steps.validate.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git checkout --detach "$RELEASE_SHA"
+          npm install --global npm@11.19.1
+          npm ci
+          npm run build:production
+          jq -n --arg sha "$RELEASE_SHA" --arg tag "$RELEASE_TAG" '{sha:$sha,tag:$tag}' > dist/release.json
+          mkdir release-artifact
+          tar -czf release-artifact/site.tar.gz -C dist .
+          (cd release-artifact && sha256sum site.tar.gz > site.sha256)
+          cp dist/release.json release-artifact/manifest.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'release'
+        id: archive
         with:
-          name: production-build
-          path: dist/
+          name: production-release
+          path: release-artifact/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
+          overwrite: false
 
   deploy:
-    needs: build
-    if: github.repository == 'LucaLaPenna/ronc-art' && github.ref == 'refs/heads/main' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true'
+    needs: prepare
+    if: github.repository == 'LucaLaPenna/ronc-art' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true' && ((github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     environment: production
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
+      actions: read
       id-token: write
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - name: Recheck release after environment approval
+        id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+        run: node scripts/releaseDelivery.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: production-build
-          path: production-build
-      - name: Check target and static files
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          run-id: ${{ inputs.release_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: release-artifact
+      - name: Check target, release identity and static artifact
         env:
           BUCKET: ${{ secrets.WEBSITE_BUCKET }}
           DEPLOY_ROLE: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           ACCOUNT: ${{ secrets.AWS_ACCOUNT_ID }}
           DISTRIBUTION: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+          RELEASE_SHA: ${{ needs.prepare.outputs.sha }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          RECHECK_SHA: ${{ steps.recheck.outputs.sha }}
         run: |
           set -euo pipefail
+          [[ "$RECHECK_SHA" == "$RELEASE_SHA" ]]
           [[ "$ACCOUNT" =~ ^[0-9]{12}$ ]]
           [[ "$DEPLOY_ROLE" == "arn:aws:iam::$ACCOUNT:role/ronc-art-production-deploy" ]]
           [[ "$BUCKET" == "ronc-art-production-$ACCOUNT" ]]
           [[ "$DISTRIBUTION" =~ ^[A-Z0-9]+$ ]]
+          jq -e --arg sha "$RELEASE_SHA" --arg tag "$RELEASE_TAG" '.sha == $sha and .tag == $tag' release-artifact/manifest.json >/dev/null
+          (cd release-artifact && sha256sum --check site.sha256)
+          mkdir production-build
+          tar -xzf release-artifact/site.tar.gz -C production-build
           test -f production-build/index.html
           test -z "$(find production-build -type l -print -quit)"
+          node --input-type=module -e "import {verifyPublicBuild} from './scripts/releaseChecks.mjs'; await verifyPublicBuild('production-build');"
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
@@ -99,10 +146,19 @@ jobs:
           if [[ -d production-build/_astro ]]; then
             aws s3 sync production-build/_astro "s3://$BUCKET/_astro/" --cache-control 'public,max-age=31536000,immutable' --no-follow-symlinks --only-show-errors
           fi
+          # Always replace page bytes: rollback archives have older mtimes and
+          # equal-sized pages must not be skipped by sync's timestamp heuristic.
+          aws s3 cp production-build "s3://$BUCKET/" --recursive --exclude '_astro/*' --cache-control 'public,max-age=60' --no-follow-symlinks --only-show-errors
           aws s3 sync production-build "s3://$BUCKET/" --exclude '_astro/*' --cache-control 'public,max-age=60' --delete --no-follow-symlinks --only-show-errors
-      - name: Invalidate cached pages
+      - name: Wait for invalidation and verify the deployed release
         env:
           DISTRIBUTION: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+          RELEASE_SHA: ${{ needs.prepare.outputs.sha }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
         run: |
+          set -euo pipefail
           id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths '/*' --query 'Invalidation.Id' --output text)
           aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$id"
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors --max-time 30 https://ronc-art.co.uk/release.json -o live-release.json
+          jq -e --arg sha "$RELEASE_SHA" --arg tag "$RELEASE_TAG" '.sha == $sha and .tag == $tag' live-release.json >/dev/null
+          echo 'Release published; invalidation and HTTPS release identity check passed.' >> "$GITHUB_STEP_SUMMARY"
