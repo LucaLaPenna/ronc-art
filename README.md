@@ -1,5 +1,10 @@
 # Ronc Art
 
+AWS deployment preparation: [readiness plan](docs/aws-readiness-plan.md),
+[protected configuration](docs/github-environments.md),
+[bootstrap](docs/aws-bootstrap.md), [planning](docs/infrastructure-planning.md)
+and [launch blockers](docs/production-launch-evidence.md). Delivery remains gated.
+
 General building and property services in Cambridge, UK.
 
 Production domain: `ronc-art.co.uk`. The website is not yet ready for public release.

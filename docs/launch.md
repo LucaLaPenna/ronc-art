@@ -1,6 +1,6 @@
 # Launch and rollback checklist
 
-All ten staged PRs must be reviewed in dependency order. Confirm exact-head
+Review implementation PRs in dependency order. Confirm exact-head
 checks and resolved comments. Do not merge or apply anything without approval.
 
 ## Content and compliance
@@ -21,6 +21,10 @@ checks and resolved comments. Do not merge or apply anything without approval.
 - [ ] For contact: verify sender, recipient, test mail, abuse controls, privacy and retention before enabling enquiries.
 
 ## DNS and release
+
+Use the [domain and launch evidence record](production-launch-evidence.md) and
+[production delivery runbook](production-deployment.md). Every live check needs
+new evidence; CI success alone does not satisfy launch approval.
 
 Export current zone records and lower TTL only with approval. Preserve MX,
 SPF, DKIM, DMARC, verification and other unrelated records. Confirm the
