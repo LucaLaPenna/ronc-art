@@ -1,3 +1,4 @@
 bucket = "ronc-art-terraform-state-REPLACE_ACCOUNT_ID"
 key    = "production/terraform.tfstate"
 region = "eu-west-2"
+allowed_account_ids = ["REPLACE_ACCOUNT_ID"]
