@@ -1,0 +1,6 @@
+# Review ownership; branch rules must enforce review separately.
+/.github/ @LucaLaPenna
+/infrastructure/ @LucaLaPenna
+/scripts/ @LucaLaPenna
+/release-approval.json @LucaLaPenna
+/AGENTS.md @LucaLaPenna
