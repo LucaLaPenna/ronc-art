@@ -1,0 +1,62 @@
+---
+import { reviews } from '../../data/reviews';
+import { release } from '../../data/release';
+---
+
+{
+  (reviews.length > 0 || !release.publicSite) && (
+    <section id="reviews" class="section" data-reveal>
+      <div class="container">
+        <p class="eyebrow">Customer experiences</p>
+        <h2>What our customers say.</h2>
+        {reviews.length ? (
+          <div class="reviews">
+            {reviews.map((review) => (
+              <figure>
+                <blockquote>{review.quote}</blockquote>
+                <figcaption>
+                  {review.customer}
+                  {review.sourceUrl && (
+                    <a href={review.sourceUrl}>Read original review</a>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <p class="placeholder">
+            Verified customer reviews will be added before launch. No example
+            ratings or testimonials are displayed.
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .reviews {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+  figure,
+  .placeholder {
+    border-radius: 1.2rem;
+    background: #fffdf8;
+    padding: 1.5rem;
+    margin: 0;
+  }
+  blockquote {
+    margin: 0 0 1.25rem;
+    font-size: 1.2rem;
+  }
+  figcaption {
+    font-weight: 700;
+  }
+  figcaption a {
+    display: block;
+    min-height: 48px;
+    font-weight: 500;
+  }
+</style>
