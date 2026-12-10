@@ -1,0 +1,51 @@
+---
+import interior from '../../assets/concepts/concept-interior.webp';
+import exterior from '../../assets/concepts/concept-exterior.webp';
+
+const photos = [
+  {
+    image: interior,
+    title: 'Interior transformations',
+    alt: 'Illustrative dining room with natural timber and garden views',
+  },
+  {
+    image: exterior,
+    title: 'Exterior improvements',
+    alt: 'Illustrative stone house exterior',
+  },
+];
+---
+
+{
+  photos.map(({ image, title, alt }) => (
+    <article class="concept">
+      <h3>{title}</h3>
+      <img
+        src={image.src}
+        alt={alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+      />
+      <p>Illustrative project preview · not completed work</p>
+    </article>
+  ))
+}
+
+<style>
+  .concept {
+    background: #fffdf8;
+    padding: 1rem;
+    border-radius: 1.2rem;
+  }
+  .concept img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.9rem;
+  }
+  .concept p {
+    font-size: 0.8rem;
+  }
+</style>

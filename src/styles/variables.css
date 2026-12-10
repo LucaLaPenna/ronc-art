@@ -1,11 +1,12 @@
 :root {
-  --color-black: #111111;
+  --color-black: #000000;
   --color-olive: #626b53;
+  --color-olive-ink: #4f5942;
   --color-bronze: #ad8960;
   --color-stone: #d4c9b8;
   --color-ivory: #f5f3ee;
   --color-text: #242722;
-  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-heading: system-ui, sans-serif;
   --font-body: system-ui, sans-serif;
   --content-width: 1200px;
   --section-space: clamp(3rem, 7vw, 6rem);

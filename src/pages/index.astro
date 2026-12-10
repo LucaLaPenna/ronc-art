@@ -4,7 +4,10 @@ import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
 import Services from '../components/sections/Services.astro';
 import Projects from '../components/sections/Projects.astro';
+import Transformations from '../components/sections/Transformations.astro';
 import ServiceArea from '../components/sections/ServiceArea.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import FAQ from '../components/sections/FAQ.astro';
 import Contact from '../components/sections/Contact.astro';
 import SocialMedia from '../components/sections/SocialMedia.astro';
 import { business } from '../data/business';
@@ -15,10 +18,13 @@ import { business } from '../data/business';
   description="Building, renovation and specialist finishes within approximately 15 miles of Cambridge."
 >
   <Hero />
-  <Services />
   <Projects />
+  <Transformations />
+  <Services />
   <About />
   <ServiceArea />
+  <Reviews />
+  <FAQ />
   <SocialMedia />
   <Contact />
 </BaseLayout>

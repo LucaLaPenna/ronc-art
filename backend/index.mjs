@@ -20,7 +20,7 @@ export const handler = createContactHandler({
             Subject: { Data: 'New Ronc Art enquiry', Charset: 'UTF-8' },
             Body: {
               Text: {
-                Data: `Name: ${enquiry.name}\nEmail: ${enquiry.email}\n\n${enquiry.message}`,
+                Data: `Name: ${enquiry.name}\nEmail: ${enquiry.email}\nPhone: ${enquiry.phone}\n\n${enquiry.message || 'No message provided'}`,
                 Charset: 'UTF-8',
               },
             },

@@ -1,16 +1,29 @@
 ---
 import ContactDetails from './ContactDetails.astro';
+import { release } from '../../data/release';
 
-const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
+const enabled = release.publicSite && release.enquiries;
 ---
 
 <section id="contact" class="section contact">
   <div class="container">
+    <p class="eyebrow">Talk to us</p>
     <h2>Get in touch</h2>
     <ContactDetails />
     {
-      enabled ? (
-        <form id="enquiry-form" method="post" action="/api/enquiries">
+      enabled || !release.publicSite ? (
+        <form
+          id="enquiry-form"
+          method="post"
+          action="/api/enquiries"
+          data-enabled={String(enabled)}
+        >
+          <h3>Request a free quote</h3>
+          {!enabled && (
+            <p class="preview-note">
+              Preview only. This form will not send an enquiry.
+            </p>
+          )}
           <label for="enquiry-name">Name</label>
           <input
             id="enquiry-name"
@@ -28,12 +41,21 @@ const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
             required
             maxlength="254"
           />
-          <label for="enquiry-message">Tell me about your project</label>
+          <label for="enquiry-phone">Phone number</label>
+          <input
+            id="enquiry-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            maxlength="32"
+          />
+          <label for="enquiry-message">
+            Tell me about your project (optional)
+          </label>
           <textarea
             id="enquiry-message"
             name="message"
-            required
-            minlength="10"
             maxlength="2000"
             rows="5"
           />
@@ -41,6 +63,7 @@ const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
             <input type="checkbox" name="consent" required />I agree to be
             contacted about this enquiry and have read the privacy notice.
           </label>
+          <a href="/privacy/">Read the privacy notice</a>
           <button class="button" type="submit" disabled>
             Send enquiry
           </button>
@@ -55,6 +78,7 @@ const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
 </section>
 
 <script>
+  import { validateEnquiry } from '../../lib/enquiryValidation';
   const form = document.querySelector<HTMLFormElement>('#enquiry-form');
   if (form) {
     const button = form.querySelector<HTMLButtonElement>('button');
@@ -63,19 +87,30 @@ const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
       button.disabled = false;
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        const fields = new FormData(form);
+        const body = JSON.stringify({
+          name: fields.get('name'),
+          email: fields.get('email'),
+          phone: fields.get('phone'),
+          message: fields.get('message'),
+          consent: fields.has('consent'),
+        });
+        if (!validateEnquiry(body).ok) {
+          status.textContent =
+            'Please enter valid contact details and a shorter message if needed.';
+          return;
+        }
+        if (form.dataset.enabled !== 'true') {
+          status.textContent = 'Preview only: no enquiry was sent.';
+          return;
+        }
         button.disabled = true;
         status.textContent = 'Sending…';
-        const fields = new FormData(form);
         try {
           const result = await fetch('/api/enquiries', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: fields.get('name'),
-              email: fields.get('email'),
-              message: fields.get('message'),
-              consent: fields.has('consent'),
-            }),
+            body,
           });
           if (!result.ok) throw new Error('Delivery failed');
           form.reset();
@@ -98,16 +133,32 @@ const enabled = import.meta.env.PUBLIC_ENQUIRIES_ENABLED === 'true';
   form {
     display: grid;
     gap: 0.75rem;
-    max-width: 36rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 42rem;
+    margin-top: 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--color-ivory);
+    border-radius: 1.2rem;
   }
   input:not([type='checkbox']),
   textarea {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 48px;
     padding: 0.75rem;
     font: inherit;
     border: 1px solid currentColor;
     background: var(--color-ivory);
+    border-radius: 0.65rem;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .preview-note {
+    margin-top: 0;
+    font-size: 0.875rem;
   }
   .consent {
     display: flex;

@@ -1,11 +1,17 @@
 ---
 import { services } from '../../data/services';
+import { release } from '../../data/release';
+import kitchen from '../../assets/concepts/concept-kitchen.webp';
+import finish from '../../assets/concepts/concept-finish.webp';
+import exterior from '../../assets/concepts/concept-exterior.webp';
+
+const images = [kitchen, finish, kitchen, finish, finish, exterior];
 ---
 
-<section id="services" class="section services">
+<section id="services" class="section services" data-reveal>
   <div class="container">
     <p class="eyebrow">Our expertise</p>
-    <h2>Our services</h2>
+    <h2>Every detail matters.</h2>
     <p class="introduction">
       General building and specialist finishes for homes and commercial spaces.
     </p>
@@ -13,31 +19,44 @@ import { services } from '../../data/services';
       {
         services.map((service, index) => (
           <li>
-            <span class="number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <h3>{service.name}</h3>
-            <p>{service.description}</p>
+            <a href={`/services/${service.slug}/`}>
+              {!release.publicSite && (
+                <img
+                  src={images[index].src}
+                  alt=""
+                  width={images[index].width}
+                  height={images[index].height}
+                  loading="lazy"
+                />
+              )}
+              <div class="copy">
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+                <span class="link">
+                  Explore service <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
           </li>
         ))
       }
     </ul>
-    <a href="#contact">Discuss your project <span aria-hidden="true">→</span></a
-    >
+    {
+      !release.publicSite && (
+        <p class="note">Illustrative design concepts · not completed work</p>
+      )
+    }
+    <a class="button" href="#contact">Discuss your project</a>
   </div>
 </section>
 
 <style>
   .services {
-    background: var(--color-olive);
-    color: white;
-  }
-  .eyebrow,
-  .number {
-    display: block;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    background: linear-gradient(
+      var(--color-ivory),
+      #e8e6da 45%,
+      var(--color-ivory)
+    );
   }
   .introduction {
     max-width: 36rem;
@@ -46,27 +65,62 @@ import { services } from '../../data/services';
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 1rem 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    margin-block: 2rem;
+    gap: 0.8rem;
+    margin-block: 2rem 1rem;
   }
   li {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-stone);
+    min-width: 0;
   }
-  .number {
-    margin-bottom: 0.8rem;
-  }
-  a {
-    display: inline-flex;
+  li a {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    text-underline-offset: 0.3rem;
+    border-radius: 1rem;
+    padding: 0.8rem;
+    background: #fffdf8;
+    text-decoration: none;
   }
-  @media (min-width: 900px) {
+  img {
+    width: 30%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.65rem;
+    flex-shrink: 0;
+  }
+  .copy {
+    min-width: 0;
+  }
+  h3 {
+    font-size: clamp(1.1rem, 4.7vw, 1.6rem);
+    margin-bottom: 0.4rem;
+  }
+  .copy p {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+  }
+  .link {
+    color: var(--color-olive);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  a:hover .link {
+    text-decoration: underline;
+  }
+  .note {
+    font-size: 0.8rem;
+  }
+  @media (min-width: 800px) {
     ul {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    li a {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
     }
   }
 </style>

@@ -4,7 +4,7 @@ test('homepage has the essential customer information', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'General Building',
+    'Spaces made extraordinary.',
   );
   await expect(page.locator('#about')).toBeVisible();
   await expect(page.locator('#services')).toBeVisible();
@@ -35,4 +35,25 @@ test('services navigation resolves to a real section', async ({ page }) => {
   await page.getByRole('link', { name: 'Explore our services' }).click();
   await expect(page).toHaveURL(/#services$/);
   await expect(page.locator('#services')).toBeInViewport();
+});
+
+test('page is centred and still scrolls without a scrollbar gutter', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const geometry = await page.evaluate(() => {
+    const rect = document
+      .querySelector('header .container')!
+      .getBoundingClientRect();
+    return {
+      gutter: window.innerWidth - document.documentElement.clientWidth,
+      balance: Math.abs(rect.left - (window.innerWidth - rect.right)),
+    };
+  });
+  expect(geometry.gutter).toBeLessThanOrEqual(1);
+  expect(geometry.balance).toBeLessThanOrEqual(1);
+  await page.keyboard.press('End');
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0);
 });
