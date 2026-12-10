@@ -51,9 +51,12 @@ const slides = projects.flatMap((project) => {
         >
           ←
         </button>
-        <span data-featured-position aria-live="off">
-          1 of {slides.length}
-        </span>
+        <div class="featured-dots" role="group" aria-label="Choose project photo">
+          {slides.map(({ project }, index) => (
+            <button type="button" class="featured-dot" data-featured-dot aria-label={`Show ${project.title}, photo ${index + 1}`} aria-current={index === 0 ? "true" : undefined} aria-controls="featured-projects" />
+          ))}
+        </div>
+        <span class="sr-only" data-featured-position aria-live="off">1 of {slides.length}</span>
         <button
           type="button"
           data-featured-next
@@ -88,6 +91,7 @@ const slides = projects.flatMap((project) => {
     const playback = gallery.querySelector<HTMLButtonElement>(
       '[data-featured-playback]',
     );
+    const dots = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-featured-dot]'));
     const position = gallery.querySelector<HTMLElement>(
       '[data-featured-position]',
     );
@@ -140,10 +144,18 @@ const slides = projects.flatMap((project) => {
           ),
         );
         position.textContent = `${selected + 1} of ${slides.length}`;
+        dots.forEach((dot, index) => {
+          if (index === selected) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
         slides.forEach((slide, index) => {
           slide.tabIndex = index === selected ? 0 : -1;
         });
       };
+      dots.forEach((dot, index) => dot.addEventListener('click', () => {
+        pause();
+        goTo(index);
+      }));
       previous.addEventListener('click', () => {
         pause();
         goTo(selected - 1);
@@ -213,7 +225,10 @@ const slides = projects.flatMap((project) => {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+  }
+  .featured-track::-webkit-scrollbar {
+    display: none;
   }
   .featured-slide {
     flex: 0 0 100%;
@@ -244,22 +259,56 @@ const slides = projects.flatMap((project) => {
     text-underline-offset: 0.25rem;
   }
   .featured-controls {
+    position: relative;
+    z-index: 2;
+    margin-top: -3.5rem;
+    min-height: 3.5rem;
+    padding: 0 1rem 0.65rem;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    padding: 0.5rem;
+  }
+  .featured-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+  .featured-dots .featured-dot {
+    min-width: 0;
+    min-height: 0;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 65%);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 25%);
+  }
+  .featured-dots .featured-dot[aria-current="true"] {
+    background: var(--color-bronze, #ad8960);
+    transform: scale(1.2);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .featured-controls[hidden] {
     display: none;
   }
-  button {
+  .featured-controls > button {
     min-width: 48px;
     min-height: 48px;
     border: 1px solid var(--color-olive);
     border-radius: 50%;
     background: transparent;
-    color: var(--color-text);
+    color: var(--color-ivory);
+    background: rgb(0 0 0 / 35%);
     font: inherit;
     cursor: pointer;
   }
