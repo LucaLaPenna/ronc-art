@@ -1,10 +1,12 @@
 ---
+import CoverageChecker from './CoverageChecker.astro';
 import { business } from '../../data/business';
 ---
 
-<section id="service-area" class="section coverage">
+<section id="service-area" class="section coverage" data-reveal>
   <div class="container coverage-grid">
     <div>
+      <p class="eyebrow">Local expertise</p>
       <h2>Areas we cover</h2>
       <p>
         Based in Cambridge, we cover surrounding areas within approximately {
@@ -15,6 +17,7 @@ import { business } from '../../data/business';
         Tell us where your project is located and what you need. Contact us to
         discuss availability and request a quote.
       </p>
+      <CoverageChecker />
       <a class="button" href="#contact">Request a quote</a>
     </div>
     <figure>
