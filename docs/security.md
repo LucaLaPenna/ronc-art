@@ -19,7 +19,7 @@ Third-party actions are pinned to full commit SHAs. Gitleaks and Trivy CLI image
 
 ## Repository merge enforcement
 
-Required checks should be enabled on main when the repository's GitHub plan supports private branch protection. Require a pull request, up-to-date branches, passing checks and resolved conversations; prevent force pushes and deletion, including administrator bypass where supported. Do not require independent human approval if there is only one maintainer. Require these job names:
+Required checks should be enabled on main when the repository's GitHub plan supports branch protection. Require a pull request, up-to-date branches, passing checks and resolved conversations; prevent force pushes and deletion, including administrator bypass where supported. Do not require independent human approval if there is only one maintainer. Require these job names:
 
 - validate
 - Secret scanning
@@ -28,6 +28,8 @@ Required checks should be enabled on main when the repository's GitHub plan supp
 - Static security analysis
 - Workflow lint
 - Workflow security
+- Terraform validation
+- Responsive browser tests
 
 Until protection is verified, manually check the exact PR head before merging. Do not assume checks are enforced just because workflows run.
 
@@ -35,4 +37,4 @@ GitHub Actions minutes count towards the account allowance, including scheduled 
 
 ## Future scope
 
-Add Terraform fmt, validate, TFLint and plan scanning once Terraform files exist. Add Playwright, axe and Lighthouse once the website is ready for browser tests. Do not add blanket scanner suppressions or automatic forced dependency upgrades; document individual exceptions with rationale, expiry and review.
+Terraform fmt/validate and Playwright/axe already run in CI. Production planning is separately gated; see [infrastructure planning](infrastructure-planning.md). TFLint and Lighthouse remain possible follow-up work. Do not add blanket scanner suppressions or automatic forced dependency upgrades; document individual exceptions with rationale, expiry and review.
