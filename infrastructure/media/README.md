@@ -1,23 +1,29 @@
-# Ronc Art media storage
+# Persistent Ronc Art media
 
-This Terraform configuration owns the permanent S3 media bucket. Keep its state separate from the website deployment state. Configure a durable remote backend before applying. Do not run Terraform destroy on this configuration.
+This is a separate Terraform root from the website and bootstrap roots. It creates a private, encrypted, versioned S3 media bucket, CloudFront distribution and Origin Access Control. The bucket cannot be destroyed through ordinary Terraform destroy because prevent_destroy is enabled.
 
-The bucket is private, versioned and encrypted. Its lifecycle protection and force_destroy setting prevent ordinary accidental destruction, but do not replace backups or AWS IAM safeguards.
+## Naming
 
-## Object key convention
+Use `outdoor/001-patio/before/` and `outdoor/001-patio/after/`. Photos and videos may coexist. Other types use independent numbering, such as `indoor/001-kitchen/` and `indoor/001-flooring/`. These are S3 key prefixes, not directories that need provisioning.
 
-Use `outdoor/001-patio/before/` and `outdoor/001-patio/after/` for the first completed patio project. Other examples are `indoor/001-kitchen/before/`, `indoor/001-kitchen/after/` and `indoor/001-flooring/after/`.
+Never overwrite a published object when reviewing a new design. Upload a uniquely named replacement and change the reference in the pull request. Preserve original media separately as a protected backup. S3 versioning alone is not an independent backup.
 
-Numbering restarts independently for each project type. Each before or after prefix may contain both photos and videos. S3 prefixes are not physical directories and do not need to be created in advance.
+## Before first deployment
 
-## Provisioning
+1. Bootstrap `infrastructure/bootstrap` with a reviewed private plan. Preserve its local bootstrap state securely.
+2. Configure the AWS GitHub OIDC provider and the restricted `ronc-art-media-terraform` IAM role, allowing access only from the protected `media-infrastructure` GitHub environment on `main`.
+3. Create the protected GitHub environment `media-infrastructure` with required reviewers. Restrict deployment branches to `main`.
+4. Set repository variables `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `TF_MEDIA_BUCKET`, `AWS_MEDIA_TERRAFORM_ROLE_ARN` and `MEDIA_INFRASTRUCTURE_ENABLED=true`. Use the expected bucket names `ronc-art-terraform-state-ACCOUNT_ID` and `ronc-art-media-ACCOUNT_ID`.
+5. Merge reviewed changes to main after CI passes. Run the `Media infrastructure` GitHub Actions workflow with `plan`. Review the plan privately before separately selecting `apply`. The workflow does not upload Terraform plans or state as public artifacts.
+6. Retrieve the CloudFront domain from Terraform output, and set `PUBLIC_MEDIA_BASE_URL=https://CLOUDFRONT_DOMAIN` in Netlify preview environment settings. It is not a secret.
+7. Upload optimised media to the private S3 bucket using the before/after paths. Verify URLs and performance in a preview pull request.
 
-1. Configure a dedicated, persistent Terraform state backend.
-2. Choose a globally unique bucket name and run `terraform init`.
-3. Run `terraform plan -var="bucket_name=YOUR_UNIQUE_BUCKET_NAME"` and review it.
-4. Run `terraform apply` with the same variable.
-5. Set up CloudFront with Origin Access Control and a narrowly scoped S3 bucket policy before serving public media. Do not make the S3 bucket public.
-6. Configure the website's `PUBLIC_MEDIA_BASE_URL` to the CloudFront origin URL in Netlify previews and production.
-7. Upload optimised media using the project prefixes. Retain source quality media in a separate protected backup.
+The Terraform root must use `media/terraform.tfstate` in the persistent state bucket. Do not reuse the website production state key. The state backend and OIDC role are prerequisites and are not created by this media root.
 
-CloudFront, backup storage and remote Terraform backend are not provisioned by this module. The media URLs will not resolve until those steps and media uploads are complete.
+## Release boundaries
+
+Deploying media infrastructure does not publish the website. The public website release remains independently gated. No live content is uploaded by this Terraform configuration. CloudFront will return missing object errors until media files are uploaded.
+
+## Costs and safeguards
+
+CloudFront and S3 are usage billed. Monitor the account budget and enable cost alerts before apply. Keep the origin private and verify the OAC bucket policy. Set up an independently protected media backup before relying on the bucket as the only copy.
