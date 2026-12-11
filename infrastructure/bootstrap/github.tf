@@ -6,9 +6,9 @@ variable "create_github_oidc_provider" {
 }
 
 resource "aws_iam_openid_connect_provider" "github" {
-  count           = var.create_github_oidc_provider ? 1 : 0
-  url             = "https://token.actions.githubusercontent.com"
-  client_id_list  = ["sts.amazonaws.com"]
+  count          = var.create_github_oidc_provider ? 1 : 0
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
 }
 
 locals {
@@ -53,7 +53,7 @@ data "aws_iam_policy_document" "deploy" {
     actions   = ["s3:GetObject", "s3:PutObject"]
     resources = [
       "${aws_s3_bucket.state.arn}/media/terraform.tfstate",
-      "${aws_s3_bucket.state.arn}/media/terraform.tfstate.tflock"
+      "${aws_s3_bucket.state.arn}/media/terraform.tfstate.tflock",
     ]
   }
   statement {
@@ -62,7 +62,7 @@ data "aws_iam_policy_document" "deploy" {
     resources = ["${aws_s3_bucket.state.arn}/media/terraform.tfstate.tflock"]
   }
   statement {
-    sid = "ManageMediaBucket"
+    sid     = "ManageMediaBucket"
     actions = [
       "s3:CreateBucket", "s3:ListBucket", "s3:GetBucketLocation",
       "s3:GetBucketPolicy", "s3:PutBucketPolicy",
@@ -70,12 +70,12 @@ data "aws_iam_policy_document" "deploy" {
       "s3:GetBucketVersioning", "s3:PutBucketVersioning",
       "s3:GetEncryptionConfiguration", "s3:PutEncryptionConfiguration",
       "s3:GetBucketOwnershipControls", "s3:PutBucketOwnershipControls",
-      "s3:GetBucketTagging", "s3:PutBucketTagging"
+      "s3:GetBucketTagging", "s3:PutBucketTagging",
     ]
     resources = ["arn:aws:s3:::ronc-art-media"]
   }
   statement {
-    sid = "ManageMediaCloudFront"
+    sid     = "ManageMediaCloudFront"
     actions = [
       "cloudfront:CreateDistribution", "cloudfront:GetDistribution",
       "cloudfront:GetDistributionConfig", "cloudfront:UpdateDistribution",
@@ -84,7 +84,7 @@ data "aws_iam_policy_document" "deploy" {
       "cloudfront:GetOriginAccessControlConfig",
       "cloudfront:UpdateOriginAccessControl", "cloudfront:ListOriginAccessControls",
       "cloudfront:ListDistributions", "cloudfront:ListCachePolicies",
-      "cloudfront:GetCachePolicy"
+      "cloudfront:GetCachePolicy",
     ]
     resources = ["*"]
   }
