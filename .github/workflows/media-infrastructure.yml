@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - name: Verify deployment settings
         env:
-          DEPLOY_ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          DEPLOY_ROLE: ${{ vars.MEDIA_DEPLOY_ROLE_ARN }}
         run: |
           set -euo pipefail
           [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
@@ -51,7 +51,7 @@ jobs:
           terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ vars.MEDIA_DEPLOY_ROLE_ARN }}
           aws-region: eu-west-2
           allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
           role-duration-seconds: 1800
