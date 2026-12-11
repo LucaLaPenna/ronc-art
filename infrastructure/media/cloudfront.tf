@@ -11,7 +11,6 @@ resource "aws_cloudfront_distribution" "media" {
   is_ipv6_enabled     = true
   comment             = "Ronc Art project photographs and videos"
   price_class         = "PriceClass_100"
-  default_root_object = ""
 
   origin {
     domain_name              = aws_s3_bucket.media.bucket_regional_domain_name
