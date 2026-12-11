@@ -4,12 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Plan or apply permanent media infrastructure
+        description: Validate and scan media infrastructure plan only
         required: true
         type: choice
         options:
           - plan
-          - apply
 
 permissions:
   contents: read
@@ -75,12 +74,7 @@ jobs:
             -out="$private/media.tfplan" > "$private/plan.log" 2>&1
           terraform -chdir=infrastructure/media show -json "$private/media.tfplan" > "$private/plan.json"
           bash scripts/scanTerraformPlan.sh "$private/plan.json" "$private/reports" > "$private/scan.log" 2>&1
-          if [[ "${{ inputs.operation }}" == "apply" ]]; then
-            terraform -chdir=infrastructure/media apply -input=false "$private/media.tfplan" > "$private/apply.log" 2>&1
-            echo 'Deploy infrastructure applied. Verify resources in AWS.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo 'Media plan and scan passed. No AWS resources changed.' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo 'Media plan and scan passed. No AWS resources changed.' >> "$GITHUB_STEP_SUMMARY"
       - name: Delete private plan material
         if: always()
         run: rm -rf -- "$RUNNER_TEMP/media-terraform" infrastructure/media/.terraform
