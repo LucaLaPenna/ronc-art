@@ -13,7 +13,7 @@ Never overwrite a published object when reviewing a new design. Upload a uniquel
 1. Bootstrap `infrastructure/bootstrap` with a reviewed private plan. Preserve its local bootstrap state securely.
 2. Configure the AWS GitHub OIDC provider and the restricted `ronc-art-deploy` IAM role, allowing access only from the protected `infrastructure` GitHub environment on `main`.
 3. Create the protected GitHub environment `infrastructure` with required reviewers. Restrict deployment branches to `main`.
-4. Set repository variables `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `MEDIA_BUCKET_NAME`, `AWS_DEPLOY_ROLE_ARN` and `MEDIA_INFRASTRUCTURE_ENABLED=true`. Use the expected bucket names `ronc-art-state` and `ronc-art-media`.
+4. Set repository variables `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `MEDIA_BUCKET_NAME`, `MEDIA_DEPLOY_ROLE_ARN` and `MEDIA_INFRASTRUCTURE_ENABLED=true`. Use the expected bucket names `ronc-art-state` and `ronc-art-media`.
 5. Merge reviewed changes to main after CI passes. Run the `Deploy infrastructure` GitHub Actions workflow with `plan`. Review the plan privately before separately selecting `apply`. The workflow does not upload Terraform plans or state as public artifacts.
 6. Retrieve the CloudFront domain from Terraform output, and set `PUBLIC_MEDIA_BASE_URL=https://CLOUDFRONT_DOMAIN` in Netlify preview environment settings. It is not a secret.
 7. Upload optimised media to the private S3 bucket using the before/after paths. Verify URLs and performance in a preview pull request.
