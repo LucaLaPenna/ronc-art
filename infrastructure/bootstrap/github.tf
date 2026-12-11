@@ -78,11 +78,11 @@ data "aws_iam_policy_document" "deploy" {
     sid = "ManageMediaCloudFront"
     actions = [
       "cloudfront:CreateDistribution", "cloudfront:GetDistribution",
-      "cloudfront:GetDistributionConfig", "cloudfront:UpdateDistribution",
+      "cloudfront:GetDistributionConfig",
       "cloudfront:TagResource", "cloudfront:ListTagsForResource",
       "cloudfront:CreateOriginAccessControl", "cloudfront:GetOriginAccessControl",
       "cloudfront:GetOriginAccessControlConfig",
-      "cloudfront:UpdateOriginAccessControl", "cloudfront:ListOriginAccessControls",
+      "cloudfront:ListOriginAccessControls",
       "cloudfront:ListDistributions", "cloudfront:ListCachePolicies",
       "cloudfront:GetCachePolicy",
     ]
