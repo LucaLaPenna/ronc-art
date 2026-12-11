@@ -1,0 +1,11 @@
+# Copy to backend.tf and configure an existing, separately protected S3 state bucket.
+# Bootstrap that state bucket independently. Never use the media bucket for its own state.
+terraform {
+  backend "s3" {
+    bucket       = "REPLACE_WITH_PERSISTENT_STATE_BUCKET"
+    key          = "ronc-art/media/terraform.tfstate"
+    region       = "eu-west-2"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
