@@ -26,7 +26,7 @@ jobs:
         with:
           terraform_version: 1.16.4
           terraform_wrapper: false
-      - run: terraform fmt -check -recursive infrastructure
+      - run: terraform fmt -diff -check -recursive infrastructure
       - run: bash -n scripts/scanTerraformPlan.sh
       - name: Validate state bootstrap
         run: |
