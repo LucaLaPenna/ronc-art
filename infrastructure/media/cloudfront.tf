@@ -7,10 +7,10 @@ resource "aws_cloudfront_origin_access_control" "media" {
 }
 
 resource "aws_cloudfront_distribution" "media" {
-  enabled             = true
-  is_ipv6_enabled     = true
-  comment             = "Ronc Art project photographs and videos"
-  price_class         = "PriceClass_100"
+  enabled         = true
+  is_ipv6_enabled = true
+  comment         = "Ronc Art project photographs and videos"
+  price_class     = "PriceClass_100"
 
   origin {
     domain_name              = aws_s3_bucket.media.bucket_regional_domain_name
@@ -70,8 +70,8 @@ data "aws_iam_policy_document" "media_read" {
 }
 
 resource "aws_s3_bucket_policy" "media" {
-  bucket = aws_s3_bucket.media.id
-  policy = data.aws_iam_policy_document.media_read.json
+  bucket     = aws_s3_bucket.media.id
+  policy     = data.aws_iam_policy_document.media_read.json
   depends_on = [aws_s3_bucket_public_access_block.media]
 }
 
