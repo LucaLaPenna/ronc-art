@@ -49,11 +49,11 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
 
 data "aws_iam_policy_document" "media_read" {
   statement {
-    sid = "AllowCloudFrontRead"
+    sid     = "AllowCloudFrontRead"
     actions = ["s3:GetObject"]
     resources = [
       "${aws_s3_bucket.media.arn}/outdoor/*",
-      "${aws_s3_bucket.media.arn}/indoor/*"
+      "${aws_s3_bucket.media.arn}/indoor/*",
     ]
 
     principals {
