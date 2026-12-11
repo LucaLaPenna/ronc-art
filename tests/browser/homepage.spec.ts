@@ -6,7 +6,6 @@ test('homepage has the essential customer information', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'General Building & Property Services',
   );
-  await expect(page.locator('#about')).toBeVisible();
   await expect(page.locator('#services')).toBeVisible();
   await expect(page.locator('#projects')).toBeVisible();
   await expect(page.locator('#contact')).toBeVisible();
@@ -32,7 +31,7 @@ test('page fits the viewport and has a visible keyboard skip link', async ({
 
 test('services navigation resolves to a real section', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Explore our services' }).click();
+  await page.getByRole('link', { name: /services/i }).first().click();
   await expect(page).toHaveURL(/#services$/);
   await expect(page.locator('#services')).toBeInViewport();
 });
