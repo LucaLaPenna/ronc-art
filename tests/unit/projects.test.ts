@@ -8,16 +8,16 @@ describe('approved portfolio content', () => {
     );
     expect(patio).toBeDefined();
     expect(patio?.photos[0].src).toBe(
-      '/images/projects/patio/patio-finished.webp',
+      '/outdoor/001-patio/after/patio-finished.webp',
     );
     expect(
       patio?.photos.filter((photo) => photo.alt.includes('before')).length,
     ).toBe(3);
     expect(patio?.videos).toHaveLength(2);
     for (const video of patio?.videos ?? []) {
-      expect(video.src).toMatch(/^\/videos\/projects\/patio\/[a-z-]+\.mp4$/);
+      expect(video.src).toMatch(/^\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/);
       expect(video.poster).toMatch(
-        /^\/images\/projects\/patio\/[a-z-]+\.webp$/,
+        /^\/outdoor\/001-patio\/after\/[a-z-]+\.webp$/,
       );
       expect(video.description.length).toBeGreaterThan(0);
     }
@@ -39,7 +39,7 @@ describe('approved portfolio content', () => {
       }
       for (const photo of photos) {
         expect(photo.src).toMatch(
-          /^\/images\/projects\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/,
+          /^\/(?:indoor|outdoor)\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/,
         );
         expect(photo.alt.trim()).not.toBe('');
         expect(photo.width).toBeGreaterThan(0);
