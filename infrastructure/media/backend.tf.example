@@ -1,11 +1,4 @@
-# Copy to backend.tf and configure an existing, separately protected S3 state bucket.
-# Bootstrap that state bucket independently. Never use the media bucket for its own state.
-terraform {
-  backend "s3" {
-    bucket       = "REPLACE_WITH_PERSISTENT_STATE_BUCKET"
-    key          = "ronc-art/media/terraform.tfstate"
-    region       = "eu-west-2"
-    encrypt      = true
-    use_lockfile = true
-  }
-}
+# The media root already declares its S3 backend in main.tf.
+# Configure the existing protected state bucket at terraform init time:
+# terraform -chdir=infrastructure/media init -backend-config="bucket=ronc-art-terraform-state-ACCOUNT_ID" -backend-config="key=media/terraform.tfstate" -backend-config="region=eu-west-2" -backend-config='allowed_account_ids=["ACCOUNT_ID"]'
+# Do not put credentials in backend configuration.
