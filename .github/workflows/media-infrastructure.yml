@@ -1,4 +1,4 @@
-name: Media infrastructure
+name: Deploy infrastructure
 
 on:
   workflow_dispatch:
@@ -15,13 +15,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: media-infrastructure
+  group: infrastructure
   cancel-in-progress: false
 
 jobs:
   terraform:
     if: github.repository == 'LucaLaPenna/ronc-art' && github.ref == 'refs/heads/main' && vars.MEDIA_INFRASTRUCTURE_ENABLED == 'true'
-    environment: media-infrastructure
+    environment: infrastructure
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -30,7 +30,7 @@ jobs:
     env:
       AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
       TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
-      TF_MEDIA_BUCKET: ${{ vars.TF_MEDIA_BUCKET }}
+      MEDIA_BUCKET_NAME: ${{ vars.MEDIA_BUCKET_NAME }}
       TF_IN_AUTOMATION: 'true'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -38,20 +38,20 @@ jobs:
           persist-credentials: false
       - name: Verify deployment settings
         env:
-          DEPLOY_ROLE: ${{ vars.AWS_MEDIA_TERRAFORM_ROLE_ARN }}
+          DEPLOY_ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
         run: |
           set -euo pipefail
           [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
-          [[ "$TF_STATE_BUCKET" == "ronc-art-terraform-state-$AWS_ACCOUNT_ID" ]]
-          [[ "$TF_MEDIA_BUCKET" == "ronc-art-media-$AWS_ACCOUNT_ID" ]]
-          [[ "$DEPLOY_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-media-terraform" ]]
+          [[ "$TF_STATE_BUCKET" == "ronc-art-state" ]]
+          [[ "$MEDIA_BUCKET_NAME" == "ronc-art-media" ]]
+          [[ "$DEPLOY_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-deploy" ]]
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: 1.16.4
           terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
-          role-to-assume: ${{ vars.AWS_MEDIA_TERRAFORM_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: eu-west-2
           allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
           role-duration-seconds: 1800
@@ -71,13 +71,13 @@ jobs:
           terraform -chdir=infrastructure/media validate > "$private/validate.log" 2>&1
           terraform -chdir=infrastructure/media plan -input=false -lock-timeout=60s \
             -var="aws_account_id=$AWS_ACCOUNT_ID" \
-            -var="bucket_name=$TF_MEDIA_BUCKET" \
+            -var="bucket_name=$MEDIA_BUCKET_NAME" \
             -out="$private/media.tfplan" > "$private/plan.log" 2>&1
           terraform -chdir=infrastructure/media show -json "$private/media.tfplan" > "$private/plan.json"
           bash scripts/scanTerraformPlan.sh "$private/plan.json" "$private/reports" > "$private/scan.log" 2>&1
           if [[ "${{ inputs.operation }}" == "apply" ]]; then
             terraform -chdir=infrastructure/media apply -input=false "$private/media.tfplan" > "$private/apply.log" 2>&1
-            echo 'Media infrastructure applied. Verify resources in AWS.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Deploy infrastructure applied. Verify resources in AWS.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'Media plan and scan passed. No AWS resources changed.' >> "$GITHUB_STEP_SUMMARY"
           fi
