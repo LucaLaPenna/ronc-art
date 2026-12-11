@@ -49,8 +49,8 @@ data "aws_iam_policy_document" "deploy" {
     resources = [aws_s3_bucket.state.arn]
   }
   statement {
-    sid       = "ManageMediaStateAndLock"
-    actions   = ["s3:GetObject", "s3:PutObject"]
+    sid     = "ManageMediaStateAndLock"
+    actions = ["s3:GetObject", "s3:PutObject"]
     resources = [
       "${aws_s3_bucket.state.arn}/media/terraform.tfstate",
       "${aws_s3_bucket.state.arn}/media/terraform.tfstate.tflock",
@@ -62,7 +62,7 @@ data "aws_iam_policy_document" "deploy" {
     resources = ["${aws_s3_bucket.state.arn}/media/terraform.tfstate.tflock"]
   }
   statement {
-    sid     = "ManageMediaBucket"
+    sid = "ManageMediaBucket"
     actions = [
       "s3:CreateBucket", "s3:ListBucket", "s3:GetBucketLocation",
       "s3:GetBucketPolicy", "s3:PutBucketPolicy",
@@ -75,7 +75,7 @@ data "aws_iam_policy_document" "deploy" {
     resources = ["arn:aws:s3:::ronc-art-media"]
   }
   statement {
-    sid     = "ManageMediaCloudFront"
+    sid = "ManageMediaCloudFront"
     actions = [
       "cloudfront:CreateDistribution", "cloudfront:GetDistribution",
       "cloudfront:GetDistributionConfig", "cloudfront:UpdateDistribution",
