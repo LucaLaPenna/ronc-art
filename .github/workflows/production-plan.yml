@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
-          [[ "$TF_STATE_BUCKET" == "ronc-art-terraform-state-$AWS_ACCOUNT_ID" ]]
+          [[ "$TF_STATE_BUCKET" == "ronc-art-state" ]]
           [[ "$PLAN_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-production-plan" ]]
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=push&per_page=100")
           for file in validate security pipeline-security infrastructure browser; do
