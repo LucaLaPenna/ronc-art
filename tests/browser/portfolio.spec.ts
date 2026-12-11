@@ -39,7 +39,7 @@ test('project photos and silent videos are browsable without downloading video o
   const video = gallery.locator('video').first();
   await expect(video).toHaveAttribute('preload', 'none');
   await expect(video).not.toHaveAttribute('autoplay');
-  await expect(video).toHaveAttribute('src', /\.mp4$/);
+  await expect(video.locator('source')).toHaveAttribute('src', /\.mp4$/);
   await expect.poll(() => video.evaluate((element) => (element as HTMLVideoElement).paused)).toBe(true);
   await next.click();
   await expect(gallery.getByRole('status')).toHaveText('7 of 7');
