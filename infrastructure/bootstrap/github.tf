@@ -36,10 +36,10 @@ data "aws_iam_policy_document" "github_trust" {
 }
 
 resource "aws_iam_role" "deploy" {
-  name               = "ronc-art-deploy"
-  assume_role_policy = data.aws_iam_policy_document.github_trust.json
+  name                 = "ronc-art-deploy"
+  assume_role_policy   = data.aws_iam_policy_document.github_trust.json
   max_session_duration = 3600
-  depends_on = [aws_iam_openid_connect_provider.github]
+  depends_on           = [aws_iam_openid_connect_provider.github]
 }
 
 data "aws_iam_policy_document" "deploy" {
