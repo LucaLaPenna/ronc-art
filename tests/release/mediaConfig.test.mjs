@@ -52,3 +52,28 @@ test('local environment files configure the same media host for browser security
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test('without a media address the policy allows only the site itself', async () => {
+  const original = process.env.PUBLIC_MEDIA_BASE_URL;
+  try {
+    process.env.PUBLIC_MEDIA_BASE_URL = '';
+    const { default: config } = await import('../../astro.config.mjs?no-media');
+    const directives = config.security.csp.directives;
+    assert.ok(directives.includes("img-src 'self' data:"));
+    assert.ok(directives.includes("media-src 'self'"));
+  } finally {
+    if (original === undefined) delete process.env.PUBLIC_MEDIA_BASE_URL;
+    else process.env.PUBLIC_MEDIA_BASE_URL = original;
+  }
+});
+
+test('a non-HTTPS media address is rejected', async () => {
+  const original = process.env.PUBLIC_MEDIA_BASE_URL;
+  try {
+    process.env.PUBLIC_MEDIA_BASE_URL = 'http://media.example.com';
+    await assert.rejects(import('../../astro.config.mjs?insecure-media'));
+  } finally {
+    if (original === undefined) delete process.env.PUBLIC_MEDIA_BASE_URL;
+    else process.env.PUBLIC_MEDIA_BASE_URL = original;
+  }
+});

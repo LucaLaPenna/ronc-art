@@ -1,14 +1,19 @@
 resource "aws_cloudfront_origin_access_control" "media" {
-  name                              = "${var.bucket_name}-oac"
-  description                       = "Private access to Ronc Art project media"
+  name                              = "ronc-art-media"
+  description                       = "Private CloudFront access to Ronc Art project media"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
 }
 
+data "aws_cloudfront_cache_policy" "caching_optimized" {
+  name = "Managed-CachingOptimized"
+}
+
 resource "aws_cloudfront_distribution" "media" {
   enabled         = true
   is_ipv6_enabled = true
+  http_version    = "http2and3"
   comment         = "Ronc Art project photographs and videos"
   price_class     = "PriceClass_100"
 
@@ -36,45 +41,4 @@ resource "aws_cloudfront_distribution" "media" {
   viewer_certificate {
     cloudfront_default_certificate = true
   }
-
-  tags = {
-    Project = "ronc-art"
-    Purpose = "project-media"
-  }
-}
-
-data "aws_cloudfront_cache_policy" "caching_optimized" {
-  name = "Managed-CachingOptimized"
-}
-
-data "aws_iam_policy_document" "media_read" {
-  statement {
-    sid     = "AllowCloudFrontRead"
-    actions = ["s3:GetObject"]
-    resources = [
-      "${aws_s3_bucket.media.arn}/outdoor/*",
-      "${aws_s3_bucket.media.arn}/indoor/*",
-    ]
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceArn"
-      values   = [aws_cloudfront_distribution.media.arn]
-    }
-  }
-}
-
-resource "aws_s3_bucket_policy" "media" {
-  bucket     = aws_s3_bucket.media.id
-  policy     = data.aws_iam_policy_document.media_read.json
-  depends_on = [aws_s3_bucket_public_access_block.media]
-}
-
-output "media_base_url" {
-  value = "https://${aws_cloudfront_distribution.media.domain_name}"
 }

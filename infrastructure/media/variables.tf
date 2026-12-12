@@ -1,19 +1,26 @@
-variable "aws_region" {
-  description = "AWS region for persistent media storage."
+variable "aws_account_id" {
   type        = string
-  default     = "eu-west-2"
+  description = "Approved AWS account for persistent project media."
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.aws_account_id))
+    error_message = "Provide the approved 12-digit AWS account ID."
+  }
+}
+
+variable "aws_region" {
+  type    = string
+  default = "eu-west-2"
+}
+
+variable "noncurrent_version_retention_days" {
+  type        = number
+  default     = 90
+  description = "Days to keep overwritten or deleted media versions for recovery."
 }
 
 variable "bucket_name" {
-  description = "Globally unique name for the permanent media bucket."
   type        = string
-}
-
-variable "aws_account_id" {
-  description = "Approved AWS account ID for media infrastructure."
-  type        = string
-  validation {
-    condition     = can(regex("^[0-9]{12}$", var.aws_account_id))
-    error_message = "Provide a valid 12 digit AWS account ID."
-  }
+  default     = "ronc-art-media"
+  description = "Globally unique name of the persistent media bucket. The GitHub deploy role is scoped to the default."
 }

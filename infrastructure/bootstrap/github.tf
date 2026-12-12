@@ -71,6 +71,7 @@ data "aws_iam_policy_document" "deploy" {
       "s3:GetEncryptionConfiguration", "s3:PutEncryptionConfiguration",
       "s3:GetBucketOwnershipControls", "s3:PutBucketOwnershipControls",
       "s3:GetBucketTagging", "s3:PutBucketTagging",
+      "s3:GetLifecycleConfiguration", "s3:PutLifecycleConfiguration",
     ]
     resources = ["arn:aws:s3:::ronc-art-media"]
   }
