@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { projects } from '../../src/data/projects';
 
 describe('approved portfolio content', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
   it('includes the patio cover, before photographs and playable local videos', () => {
     const patio = projects.find(
       (project) => project.slug === 'patio-and-paths',
@@ -20,6 +24,22 @@ describe('approved portfolio content', () => {
         /^\/outdoor\/001-patio\/after\/[a-z-]+\.webp$/,
       );
       expect(video.description.length).toBeGreaterThan(0);
+    }
+  });
+  it('prefixes media with the configured CDN base URL', async () => {
+    vi.stubEnv('PUBLIC_MEDIA_BASE_URL', 'https://media.example.net/');
+    vi.resetModules();
+    const { projects: cdnProjects } = await import('../../src/data/projects');
+    const patio = cdnProjects.find(
+      (project) => project.slug === 'patio-and-paths',
+    );
+    expect(patio?.photos[0].src).toBe(
+      'https://media.example.net/outdoor/001-patio/after/patio-finished.webp',
+    );
+    for (const video of patio?.videos ?? []) {
+      expect(video.src).toMatch(
+        /^https:\/\/media\.example\.net\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/,
+      );
     }
   });
   it('uses unique URL-safe project slugs', () => {
