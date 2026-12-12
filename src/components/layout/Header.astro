@@ -47,8 +47,9 @@ import { navigation } from '../../data/navigation';
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 1rem;
-    padding-block: 0.45rem;
+    /* No row gap: the closed mobile menu still takes an empty grid row. */
+    gap: 0 1rem;
+    padding-block: 0.3rem;
   }
   .brand {
     display: flex;
@@ -60,7 +61,7 @@ import { navigation } from '../../data/navigation';
     text-transform: uppercase;
   }
   .brand img {
-    width: 76px;
+    width: 58px;
     height: auto;
     display: block;
   }
@@ -88,6 +89,7 @@ import { navigation } from '../../data/navigation';
   }
   .mobile-menu[open] nav {
     display: grid;
+    padding-block: 0.5rem;
   }
   .desktop-menu {
     display: none;
