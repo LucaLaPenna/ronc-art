@@ -47,13 +47,24 @@ test('project photos and silent videos are browsable without downloading video o
       video.evaluate((element) => (element as HTMLVideoElement).paused),
     )
     .toBe(true);
-  await gallery
-    .getByRole('group', { name: '6 of 7: video', exact: true })
-    .getByRole('button', { name: 'Play video', exact: true })
-    .click();
+  // With reduced motion the video waits for the visitor to press Play.
+  const slide = gallery.getByRole('group', {
+    name: '6 of 7: video',
+    exact: true,
+  });
+  await slide.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(video.locator('source')).toHaveAttribute('src', /\.mp4$/);
   await expect(gallery.locator('video source[src]')).toHaveCount(1);
-  await expect(video).toHaveAttribute('controls');
+  await expect(slide.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await expect(
+    slide.getByRole('button', { name: 'Back 10 seconds' }),
+  ).toBeVisible();
+  await expect(
+    slide.getByRole('button', { name: 'Forward 10 seconds' }),
+  ).toBeVisible();
+  await expect(
+    slide.getByRole('slider', { name: 'Video position' }),
+  ).toBeVisible();
   await next.click();
   await expect(gallery.getByRole('status')).toHaveText('7 of 7');
   await expect
@@ -68,6 +79,44 @@ test('project photos and silent videos are browsable without downloading video o
   await track.focus();
   await track.press('Home');
   await expect(gallery.getByRole('status')).toHaveText('1 of 7');
+});
+
+test('project videos start when shown and pause when tapped', async ({
+  page,
+}) => {
+  const videoRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('.mp4')) videoRequests.push(request.url());
+  });
+  await page.goto('/projects/patio-and-paths/');
+  const gallery = page.getByRole('region', {
+    name: 'Project gallery',
+    exact: true,
+  });
+  await expect(gallery.getByRole('status')).toHaveText('1 of 7');
+  expect(videoRequests).toHaveLength(0);
+  await gallery.getByRole('button', { name: /^6 of 7: Video/ }).click();
+  await expect(gallery.getByRole('status')).toHaveText('6 of 7');
+  const slide = gallery.getByRole('group', {
+    name: '6 of 7: video',
+    exact: true,
+  });
+  const video = slide.locator('video');
+  // Shown without a Play button: the source is attached and playback starts.
+  await expect(video.locator('source')).toHaveAttribute('src', /\.mp4$/);
+  await expect(slide.locator('[data-project-video]')).toHaveAttribute(
+    'data-state',
+    /playing|paused/,
+  );
+  await slide.locator('[data-project-video]').evaluate((player) => {
+    player.dataset.state = 'playing';
+  });
+  await video.click();
+  await expect(slide.locator('[data-project-video]')).toHaveAttribute(
+    'data-state',
+    'paused',
+  );
+  await expect(slide.getByRole('button', { name: 'Play' })).toBeVisible();
 });
 
 test('homepage photo carousel respects reduced motion and manual overrides', async ({

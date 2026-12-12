@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../../data/projects';
 import ProjectVideoPlayer from './ProjectVideoPlayer.astro';
+import ProjectMediaThumbnails from './ProjectMediaThumbnails.astro';
 
 interface Props {
   project: Project;
@@ -14,7 +15,8 @@ const trackId = `media-${project.slug}`;
   <div class="gallery-heading">
     <h2>Photos and videos</h2>
     <p>
-      Finished work and before photographs. Swipe or use the arrows to browse.
+      Finished work and before photographs. Swipe, use the arrows or pick a
+      thumbnail.
     </p>
   </div>
   <div class="media-controls" hidden>
@@ -74,6 +76,7 @@ const trackId = `media-${project.slug}`;
       ))
     }
   </div>
+  <ProjectMediaThumbnails project={project} />
 </section>
 
 <script>
@@ -91,8 +94,14 @@ const trackId = `media-${project.slug}`;
       );
       const controls = gallery.querySelector<HTMLElement>('.media-controls');
       if (!track || !previous || !next || !status || !controls) return;
+      const thumbnailList =
+        gallery.querySelector<HTMLElement>('.media-thumbnails');
+      const thumbnails = Array.from(
+        gallery.querySelectorAll<HTMLButtonElement>('[data-media-goto]'),
+      );
       const slides = Array.from(track.children);
       let selected = 0;
+      let shown = -1;
       const update = () => {
         selected = Math.max(
           0,
@@ -105,8 +114,19 @@ const trackId = `media-${project.slug}`;
         next.disabled = selected === slides.length - 1;
         const position = `${selected + 1} of ${slides.length}`;
         if (status.textContent !== position) status.textContent = position;
+        if (selected === shown) return;
+        shown = selected;
         slides.forEach((slide, index) => {
-          if (index !== selected) slide.querySelector('video')?.pause();
+          slide
+            .querySelector('[data-project-video]')
+            ?.dispatchEvent(
+              new Event(index === selected ? 'media:show' : 'media:hide'),
+            );
+        });
+        thumbnails.forEach((thumbnail, index) => {
+          if (index === selected)
+            thumbnail.setAttribute('aria-current', 'true');
+          else thumbnail.removeAttribute('aria-current');
         });
       };
       const goTo = (index: number) =>
@@ -120,6 +140,11 @@ const trackId = `media-${project.slug}`;
         });
       previous.addEventListener('click', () => goTo(selected - 1));
       next.addEventListener('click', () => goTo(selected + 1));
+      thumbnails.forEach((thumbnail) =>
+        thumbnail.addEventListener('click', () =>
+          goTo(Number(thumbnail.dataset.mediaGoto)),
+        ),
+      );
       track.addEventListener('scroll', update, { passive: true });
       track.addEventListener('keydown', (event) => {
         if (event.target !== track) return;
@@ -139,13 +164,17 @@ const trackId = `media-${project.slug}`;
         update();
       }).observe(track);
       controls.hidden = slides.length < 2;
+      if (thumbnailList) thumbnailList.hidden = slides.length < 2;
       update();
     });
 </script>
 
 <style>
   .media-gallery {
-    margin-block: 2rem;
+    margin-block: 2.5rem;
+  }
+  .gallery-heading p {
+    max-width: 60ch;
   }
   .media-controls {
     display: flex;
@@ -161,28 +190,35 @@ const trackId = `media-${project.slug}`;
     margin: 0;
     font-variant-numeric: tabular-nums;
   }
-  button {
+  .media-controls button {
     min-width: 48px;
     min-height: 48px;
     border: 1px solid var(--color-olive);
-    border-radius: 50%;
-    background: var(--color-ivory);
+    border-radius: var(--button-radius);
+    background: transparent;
     color: var(--color-text);
-    font: inherit;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     cursor: pointer;
+    transition: background-color 160ms ease;
   }
-  button:disabled {
+  .media-controls button:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-olive) 12%, transparent);
+  }
+  .media-controls button:disabled {
     opacity: 0.4;
     cursor: default;
   }
+  /* A dark stage lets portrait and landscape shots sit side by side without
+     pale bars around them. */
   .media-track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
-    border-radius: 1rem;
-    background: var(--color-stone);
+    scrollbar-width: none;
+  }
+  .media-track::-webkit-scrollbar {
+    display: none;
   }
   .media-slide {
     flex: 0 0 100%;
@@ -190,19 +226,26 @@ const trackId = `media-${project.slug}`;
     margin: 0;
     scroll-snap-align: start;
   }
-  img {
+  .media-slide > img,
+  .media-slide > :global(.video-player) {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .media-slide > img {
     display: block;
     width: 100%;
     height: min(65vh, 740px);
     object-fit: contain;
-    background: #e8e6da;
+    background: var(--color-black);
   }
   figcaption {
-    padding: 1rem;
-    font-size: 0.95rem;
+    max-width: 65ch;
+    padding: 0.9rem 0.25rem 0;
+    font-size: var(--text-sm);
+    color: color-mix(in oklab, var(--color-text) 80%, transparent);
   }
   @media (max-width: 600px) {
-    img {
+    .media-slide > img {
       height: 54vh;
     }
   }
