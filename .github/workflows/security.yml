@@ -32,7 +32,7 @@ jobs:
           docker pull "$GITLEAKS_IMAGE"
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             -v "$PWD:/repo:ro" -w /repo "$GITLEAKS_IMAGE" \
-            git --redact=100 --no-banner --log-opts="--all" /repo
+            git --redact=100 --no-banner --log-opts="--all --full-history -m" /repo
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             -v "$PWD:/repo:ro" -w /repo "$GITLEAKS_IMAGE" \
             dir --redact=100 --no-banner /repo

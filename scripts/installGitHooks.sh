@@ -6,16 +6,22 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 
 existing=$(git config --get core.hooksPath || true)
-if [ -n "$existing" ] && [ "$existing" != '.githooks' ]; then
-  echo "Hooks not changed: an existing hooks directory is configured: $existing" >&2
+conflict() {
+  echo "Hooks not changed: $1" >&2
+  if [ "$automatic" = true ]; then exit 0; fi
   exit 1
+}
+automatic=false
+if [ "${1:-}" = '--hooks-only' ]; then automatic=true; fi
+if [ -n "$existing" ] && [ "$existing" != '.githooks' ]; then
+  conflict "an existing hooks directory is configured: $existing"
 fi
 if [ -z "$existing" ]; then
-  for hook in pre-commit pre-push; do
-    old_hook=$(git rev-parse --git-path "hooks/$hook")
-    if [ -f "$old_hook" ]; then
-      echo "Hooks not changed: review existing $old_hook before installing." >&2
-      exit 1
+  hooks_directory=$(git rev-parse --git-path hooks)
+  for old_hook in "$hooks_directory"/*; do
+    case "$old_hook" in *.sample) continue ;; esac
+    if [ -f "$old_hook" ] && [ -x "$old_hook" ]; then
+      conflict "review existing $old_hook before installing."
     fi
   done
 fi

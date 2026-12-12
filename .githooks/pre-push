@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 root=$(git rev-parse --show-toplevel)
-exec sh "$root/scripts/scanSecrets.sh" history
+exec sh "$root/scripts/scanSecrets.sh" push

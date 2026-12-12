@@ -32,6 +32,10 @@ jobs:
         run: npm run format:check
       - run: npm run validate
       - run: npm run test:release
+      - name: Test local secret-scanning hooks
+        run: |
+          CI='' npm run hooks:install
+          npm run test:hooks
       - name: Package contact Lambda for review
         run: bash scripts/packageContact.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

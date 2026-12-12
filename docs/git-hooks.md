@@ -2,7 +2,8 @@
 
 Git uses the versioned `.githooks` directory. Before a commit, Gitleaks scans
 only staged changes. Before a push, it scans all reachable local history,
-including secrets that were committed and subsequently deleted. Findings are
+including merge resolutions and every commit supplied to a push, even when no
+local branch references it. This includes secrets subsequently deleted. Findings are
 redacted. Missing scanners and scan errors block the operation.
 
 ## Setup
@@ -22,7 +23,9 @@ updating the version. No administrator access or global installation is needed.
 
 `npm ci` and `npm install` register the hooks automatically in developer
 checkouts through `prepare`; the scanner installation is explicit. Existing
-custom hooks are never overwritten. CI skips local hook setup. Every new clone
+custom hooks are never overwritten or disabled. Automatic registration warns and
+leaves conflicting hook configurations untouched; explicit `hooks:install` fails
+until the conflict is addressed. CI skips automatic local hook setup. Every new clone
 needs setup because Git does not automatically activate cloned hooks.
 
 ## Checks

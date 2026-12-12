@@ -85,8 +85,66 @@ class SecretHooks(unittest.TestCase):
             cwd=self.repo, text=True, capture_output=True,
             env={**os.environ, "CI": ""},
         )
-        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git("config", "--get", "core.hooksPath").stdout.strip(), "existing-hooks")
+        explicit = subprocess.run(
+            ["sh", str(PROJECT / "scripts/installGitHooks.sh")],
+            cwd=self.repo, text=True, capture_output=True,
+            env={**os.environ, "CI": ""},
+        )
+        self.assertNotEqual(explicit.returncode, 0)
+
+    def test_installer_preserves_other_active_hooks(self):
+        self.git("config", "--unset", "core.hooksPath")
+        hook = self.repo / ".git/hooks/commit-msg"
+        hook.write_text("#!/bin/sh\nexit 0\n")
+        hook.chmod(0o755)
+        result = subprocess.run(
+            ["sh", str(PROJECT / "scripts/installGitHooks.sh"), "--hooks-only"],
+            cwd=self.repo, text=True, capture_output=True,
+            env={**os.environ, "CI": ""},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("commit-msg", result.stderr)
+        self.assertNotEqual(self.git("config", "--get", "core.hooksPath").returncode, 0)
+
+    def push(self, revision):
+        remote = self.repo / "remote.git"
+        subprocess.run(["git", "init", "--bare", "--quiet", str(remote)], check=True)
+        return self.git("push", str(remote), revision + ":refs/heads/review")
+
+    def commit_fixture(self, content, message):
+        self.stage(content)
+        result = self.git("-c", "core.hooksPath=/dev/null", "commit", "-qm", message)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return self.git("rev-parse", "HEAD").stdout.strip()
+
+    def test_push_blocks_unreferenced_commit(self):
+        clean = self.commit_fixture("Clean base.\n", "Base")
+        secret = self.commit_fixture("token=" + TOKEN + "\n", "Synthetic secret")
+        self.assertEqual(self.git("reset", "--hard", clean).returncode, 0)
+        result = self.push(secret)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("leaks found", result.stderr)
+        self.assertNotIn(TOKEN, result.stdout + result.stderr)
+
+    def test_push_blocks_secret_created_in_merge_then_deleted(self):
+        self.commit_fixture("Base.\n", "Base")
+        base_branch = self.git("branch", "--show-current").stdout.strip()
+        self.git("checkout", "-qb", "side")
+        self.commit_fixture("Side version.\n", "Side")
+        self.git("checkout", base_branch)
+        self.commit_fixture("Main version.\n", "Main")
+        result = self.git("merge", "--no-commit", "side")
+        self.assertNotEqual(result.returncode, 0)
+        self.commit_fixture("token=" + TOKEN + "\n", "Resolve merge with synthetic secret")
+        parents = self.git("rev-list", "--parents", "-n", "1", "HEAD").stdout.split()
+        self.assertEqual(len(parents), 3)
+        self.commit_fixture("Secret removed.\n", "Remove secret")
+        result = self.push("HEAD")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("leaks found", result.stderr)
+        self.assertNotIn(TOKEN, result.stdout + result.stderr)
 
     def test_push_blocks_secret_even_after_it_was_deleted(self):
         self.stage("token=" + TOKEN + "\n")
