@@ -1,16 +1,31 @@
 ---
 import { business } from '../../data/business';
-import { release } from '../../data/release';
+import SocialIcon from '../icons/SocialIcon.astro';
+
+const socialLinks = [
+  { name: 'Instagram' as const, url: business.social.instagram },
+  { name: 'TikTok' as const, url: business.social.tiktok },
+].filter(({ url }) => url.length > 0);
 ---
 
 <footer>
   <div class="container">
-    <p><strong>{business.name}</strong> · {business.location}</p>
-    {
-      !release.publicSite && (
-        <p>Development preview. Not yet open for enquiries.</p>
-      )
-    }
+    <div class="footer-top">
+      <p><strong>{business.name}</strong> · {business.location}</p>
+      {
+        socialLinks.length > 0 && (
+          <ul class="social" aria-label="Follow us">
+            {socialLinks.map(({ name, url }) => (
+              <li>
+                <a href={url} aria-label={`${business.name} on ${name}`}>
+                  <SocialIcon name={name} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
     <nav aria-label="Legal information">
       <a href="/privacy/">Privacy notice</a>
       <a href="/cookies/">Cookies</a>
@@ -23,6 +38,36 @@ import { release } from '../../data/release';
     background: var(--color-black);
     color: var(--color-ivory);
     padding-block: 2rem;
+  }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+  .social {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .social a {
+    justify-content: center;
+    width: 48px;
+    border: 1px solid color-mix(in oklab, var(--color-ivory) 30%, transparent);
+    border-radius: 50%;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+  .social a:hover {
+    background: color-mix(in oklab, var(--color-ivory) 12%, transparent);
+    border-color: var(--color-ivory);
+  }
+  .social a:focus-visible {
+    outline-color: var(--color-ivory);
   }
   nav {
     display: flex;

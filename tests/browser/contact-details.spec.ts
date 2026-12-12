@@ -13,12 +13,19 @@ test('supplied logo and contact links render locally', async ({ page }) => {
   await expect(contact.locator('a[href="tel:+447935809176"]')).toBeVisible();
   const email = contact.locator('a[href="mailto:Info@ronc-art.co.uk"]');
   await expect(email).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
-    'href',
-    'https://www.instagram.com/ronc_art2/',
-  );
-  await expect(page.getByRole('link', { name: 'TikTok' })).toHaveAttribute(
-    'href',
-    'https://www.tiktok.com/@giusepperonca7',
-  );
+  const profiles = [
+    ['Instagram', 'https://www.instagram.com/ronc_art2/'],
+    ['TikTok', 'https://www.tiktok.com/@giusepperonca7'],
+  ];
+  const social = page.getByRole('region', { name: 'Follow our work.' });
+  const footer = page.getByRole('contentinfo');
+  for (const [name, href] of profiles) {
+    await expect(
+      social.getByRole('link', { name: new RegExp(`^${name}`) }),
+    ).toHaveAttribute('href', href);
+    await expect(
+      footer.getByRole('link', { name: `Ronc Art on ${name}` }),
+    ).toHaveAttribute('href', href);
+  }
+  await expect(footer).not.toContainText('Development preview');
 });
