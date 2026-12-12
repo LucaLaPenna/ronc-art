@@ -25,18 +25,9 @@
     border-color 200ms var(--ease-out),
     transform 200ms var(--ease-out);
 }
-/* A small arrow that slides forward on hover gives every call to action
-   the same quiet affordance. */
-.button::after {
-  content: '→';
-  transition: transform 200ms var(--ease-out);
-}
 .button:hover {
   background: var(--button-hover-bg);
   color: var(--button-hover-fg, var(--button-fg));
-}
-.button:hover::after {
-  transform: translateX(3px);
 }
 .button:active {
   transform: translateY(1px);
@@ -48,9 +39,6 @@
 .button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
-}
-.button:disabled::after {
-  transform: none;
 }
 .button-secondary {
   background: transparent;
@@ -64,9 +52,6 @@
     var(--button-secondary-border) 12%,
     transparent
   );
-}
-.button-plain::after {
-  content: none;
 }
 
 .field {
@@ -128,7 +113,6 @@ input[type='checkbox'] {
 }
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .button::after,
   .disclosure > summary::after {
     transition: none;
   }
