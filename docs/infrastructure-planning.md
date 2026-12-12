@@ -7,10 +7,21 @@ account/role/configuration, assumes the **planning** role through OIDC, locks
 state and scans a saved Terraform plan. It never applies or uploads plans, state,
 configuration or scan reports. Temporary material is deleted even on failure.
 
-The plan always sets `production_enabled=false`. It prepares disabled readiness
-infrastructure; enabling CloudFront requires a separately reviewed private launch
-plan. Do not run this readiness workflow against an enabled live distribution:
-it would propose disabling it (it still cannot apply). Both planning and delivery
+Plans set `production_enabled` from the repository variable
+`PRODUCTION_DEPLOYMENT_ENABLED`, so once delivery is switched on no plan proposes
+disabling the live distribution. Before launch it stays `false`.
+
+## Release pipeline apply
+
+Every published release plans infrastructure in `production.yml` and, only when
+the plan has changes, pauses for approval in the `production-infrastructure`
+environment before applying that exact encrypted plan with the bootstrap
+`ronc-art-production-apply` role. The repository is public, so Terraform output
+is written only to deleted runner files, plans are AES-256 encrypted before upload
+(3-day retention), and the summary shows resource addresses and actions only.
+Review the change in the pull request diff; reproduce detailed attribute values
+privately with the commands below when needed. The manual private apply below
+remains the route for bootstrap, recovery and first launch. Both planning and delivery
 share `production-deployment` concurrency; external operators must coordinate.
 
 ## Bootstrap and role boundary

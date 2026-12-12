@@ -8,6 +8,7 @@ export function createPlanConfig({
   configuration,
   sender,
   recipient,
+  enabled = false,
 }) {
   if (!/^[0-9]{12}$/.test(account ?? '')) throw new Error('Invalid account');
   if (
@@ -78,7 +79,8 @@ export function createPlanConfig({
     environment: 'production',
     github_oidc_provider_arn: oidc,
     github_production_oidc_subject: subject,
-    production_enabled: false,
+    // Follows the delivery switch so plans never propose disabling a live site.
+    production_enabled: enabled === true,
     contact,
   };
 }
@@ -95,6 +97,7 @@ if (
       configuration: process.env.TF_PRODUCTION_CONFIG_JSON,
       sender: process.env.SES_SENDER_EMAIL,
       recipient: process.env.SES_RECIPIENT_EMAIL,
+      enabled: process.env.PRODUCTION_ENABLED === 'true',
     });
     await writeFile(process.argv[2], JSON.stringify(config), { mode: 0o600 });
   } catch {
