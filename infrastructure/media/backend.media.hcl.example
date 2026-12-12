@@ -1,0 +1,5 @@
+# Copy to backend.media.hcl (ignored by Git) and replace REPLACE_ACCOUNT_ID.
+bucket              = "ronc-art-state"
+key                 = "media/terraform.tfstate"
+region              = "eu-west-2"
+allowed_account_ids = ["REPLACE_ACCOUNT_ID"]
