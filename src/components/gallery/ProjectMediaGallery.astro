@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../../data/projects';
+import ProjectVideoPlayer from './ProjectVideoPlayer.astro';
 
 interface Props {
   project: Project;
@@ -67,17 +68,7 @@ const trackId = `media-${project.slug}`;
           role="group"
           aria-label={`${project.photos.length + index + 1} of ${total}: video`}
         >
-          <video
-            controls
-            playsinline
-            preload="none"
-            poster={video.poster}
-            aria-label={video.description}
-          >
-            <source src={video.src} type="video/mp4" />
-            Your browser cannot play this video.{' '}
-            <a href={video.src}>Download the video</a>.
-          </video>
+          <ProjectVideoPlayer video={video} />
           <figcaption>{video.description}</figcaption>
         </figure>
       ))
@@ -199,8 +190,7 @@ const trackId = `media-${project.slug}`;
     margin: 0;
     scroll-snap-align: start;
   }
-  img,
-  video {
+  img {
     display: block;
     width: 100%;
     height: min(65vh, 740px);
@@ -212,8 +202,7 @@ const trackId = `media-${project.slug}`;
     font-size: 0.95rem;
   }
   @media (max-width: 600px) {
-    img,
-    video {
+    img {
       height: 54vh;
     }
   }

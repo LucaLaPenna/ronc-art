@@ -30,6 +30,7 @@ test('project photos and silent videos are browsable without downloading video o
     exact: true,
   });
   await expect(gallery.getByRole('status')).toHaveText('1 of 7');
+  await expect(gallery.locator('video source[src]')).toHaveCount(0);
   expect(videoRequests).toHaveLength(0);
   const next = gallery.getByRole('button', { name: 'Next photo or video' });
   for (let slide = 2; slide <= 6; slide++) {
@@ -39,12 +40,20 @@ test('project photos and silent videos are browsable without downloading video o
   const video = gallery.locator('video').first();
   await expect(video).toHaveAttribute('preload', 'none');
   await expect(video).not.toHaveAttribute('autoplay');
-  await expect(video.locator('source')).toHaveAttribute('src', /\.mp4$/);
+  await expect(video.locator('source')).toHaveAttribute('data-src', /\.mp4$/);
+  expect(videoRequests).toHaveLength(0);
   await expect
     .poll(() =>
       video.evaluate((element) => (element as HTMLVideoElement).paused),
     )
     .toBe(true);
+  await gallery
+    .getByRole('group', { name: '6 of 7: video', exact: true })
+    .getByRole('button', { name: 'Play video', exact: true })
+    .click();
+  await expect(video.locator('source')).toHaveAttribute('src', /\.mp4$/);
+  await expect(gallery.locator('video source[src]')).toHaveCount(1);
+  await expect(video).toHaveAttribute('controls');
   await next.click();
   await expect(gallery.getByRole('status')).toHaveText('7 of 7');
   await expect

@@ -13,7 +13,8 @@ tab suspend rotation. Reduced-motion preferences disable it initially.
 The project page contains five photographs and two silent, user-controlled
 videos. Arrow buttons, horizontal swiping and keyboard arrows/Home/End browse
 the gallery. Moving away from a playing video pauses it. Videos have posters,
-no autoplay and `preload="none"`; the homepage does not include video sources.
+no autoplay and `preload="none"`. Video source URLs are attached only when the
+visitor selects Play video; the homepage does not include video sources.
 
 Website copies are local WebP photographs and H.264 MP4 videos with original
 audio and source metadata omitted. The supplied originals remain outside the
