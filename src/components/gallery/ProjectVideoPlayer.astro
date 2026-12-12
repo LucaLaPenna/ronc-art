@@ -111,9 +111,12 @@ const { video } = Astro.props;
       player.addEventListener('media:show', () => {
         if (!pausedByVisitor && !reducedMotion.matches) play();
       });
+      // Leaving a video rewinds it, so coming back starts from the beginning.
       player.addEventListener('media:hide', () => {
         pausedByVisitor = false;
         pause();
+        if (video.readyState > 0) video.currentTime = 0;
+        progress.style.transform = 'scaleX(0)';
       });
     });
 </script>
