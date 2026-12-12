@@ -126,8 +126,26 @@ resource "aws_iam_role_policy" "production_apply" {
       {
         # Creation and discovery APIs have no project ARN before the resource exists.
         Effect   = "Allow"
-        Action   = ["cloudfront:Create*", "cloudfront:Get*", "cloudfront:List*", "cloudfront:Describe*", "cloudfront:TagResource"]
+        Action   = ["cloudfront:Create*", "cloudfront:Get*", "cloudfront:List*", "cloudfront:Describe*"]
         Resource = "*"
+      },
+      {
+        # Retag only distributions already owned by this project.
+        Effect    = "Allow"
+        Action    = ["cloudfront:TagResource"]
+        Resource  = "arn:aws:cloudfront::${var.aws_account_id}:distribution/*"
+        Condition = { StringEquals = { "aws:ResourceTag/Project" = "ronc-art" } }
+      },
+      {
+        # Tag-on-create: the new distribution has no Project tag yet and must
+        # receive Project=ronc-art. Distributions owned by others keep their own tag.
+        Effect   = "Allow"
+        Action   = ["cloudfront:TagResource"]
+        Resource = "arn:aws:cloudfront::${var.aws_account_id}:distribution/*"
+        Condition = {
+          Null         = { "aws:ResourceTag/Project" = "true" }
+          StringEquals = { "aws:RequestTag/Project" = "ronc-art" }
+        }
       },
       {
         Effect    = "Allow"
@@ -181,7 +199,7 @@ resource "aws_iam_role_policy" "production_apply" {
       {
         # Tags other than Project may change; Project marks what this role may manage.
         Effect    = "Allow"
-        Action    = ["apigateway:TagResource", "apigateway:UntagResource"]
+        Action    = ["apigateway:POST", "apigateway:DELETE"]
         Resource  = "arn:aws:apigateway:${var.aws_region}::/tags/*"
         Condition = { "ForAllValues:StringNotEquals" = { "aws:TagKeys" = ["Project"] } }
       },
