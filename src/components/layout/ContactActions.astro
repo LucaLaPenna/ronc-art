@@ -28,8 +28,9 @@ const phone: string = business.contact.phone;
 </aside>
 
 <style>
-  /* A floating dock that matches the site's buttons, rather than a solid
-     bar fixed to the screen edge. */
+  /* A floating dock in the site's own button styles: an olive primary
+     button and an olive outline button on a solid ivory surface, so page
+     text never shows through behind it. */
   .contact-actions {
     position: fixed;
     z-index: 5;
@@ -37,12 +38,10 @@ const phone: string = business.contact.phone;
     display: flex;
     gap: 0.4rem;
     padding: 0.4rem;
-    border: 1px solid color-mix(in oklab, var(--color-ivory) 15%, transparent);
+    border: 1px solid var(--color-line);
     border-radius: calc(var(--button-radius) + 0.4rem);
-    background: rgb(20 20 18 / 88%);
-    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 50%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--color-ivory);
+    box-shadow: 0 10px 30px -14px rgb(0 0 0 / 45%);
   }
   a {
     flex: 1;
@@ -52,20 +51,21 @@ const phone: string = business.contact.phone;
     gap: 0.5rem;
     min-height: 48px;
     padding: 0.5rem;
+    border: 1px solid transparent;
     border-radius: var(--button-radius);
     font-size: 0.95rem;
     font-weight: var(--weight-strong);
     text-decoration: none;
   }
   .call {
-    color: var(--color-ivory);
+    border-color: var(--button-secondary-border);
+    color: var(--button-secondary-fg);
   }
   .contact {
-    background: var(--button-on-dark-bg);
-    color: var(--button-on-dark-fg);
+    background: var(--button-bg);
+    color: var(--button-fg);
   }
   a:focus-visible {
-    outline-color: var(--color-ivory);
     outline-offset: 2px;
   }
   @media (min-width: 800px) {
