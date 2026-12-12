@@ -40,6 +40,9 @@
   --button-hover-bg: color-mix(in oklab, var(--color-bronze) 85%, black);
   --button-secondary-border: var(--color-olive);
   --button-secondary-fg: var(--color-olive-ink);
+  /* Used where buttons sit on the black header, hero or mobile bar. */
+  --button-on-dark-bg: var(--color-bronze);
+  --button-on-dark-fg: var(--color-black);
 
   --content-width: 1200px;
   --section-space: clamp(3rem, 7vw, 6rem);

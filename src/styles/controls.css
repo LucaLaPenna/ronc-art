@@ -12,9 +12,10 @@
   border-radius: var(--button-radius);
   background: var(--button-bg);
   color: var(--button-fg);
-  font-size: 0.95rem;
+  font-size: var(--button-size, 0.95rem);
   font-weight: var(--weight-strong);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--button-tracking, 0.01em);
+  text-transform: var(--button-case, none);
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -32,6 +33,7 @@
 }
 .button:hover {
   background: var(--button-hover-bg);
+  color: var(--button-hover-fg, var(--button-fg));
 }
 .button:hover::after {
   transform: translateX(3px);
@@ -56,6 +58,7 @@
   color: var(--button-secondary-fg);
 }
 .button-secondary:hover {
+  color: var(--button-secondary-fg);
   background: color-mix(
     in oklab,
     var(--button-secondary-border) 12%,
