@@ -13,15 +13,13 @@
   --color-line: color-mix(in oklab, var(--color-stone) 80%, var(--color-text));
 
   /* Typography: one serif for headings, one sans for everything else. */
-  --font-heading:
-    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
-    serif;
+  --font-heading: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --font-body: system-ui, sans-serif;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-strong: 600;
-  --heading-weight: 600;
-  --heading-tracking: -0.01em;
+  --heading-weight: 450;
+  --heading-tracking: -0.02em;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-lg: 1.25rem;
@@ -34,16 +32,17 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Buttons */
-  --button-radius: 999px;
-  --button-bg: var(--color-bronze);
-  --button-fg: var(--color-black);
-  --button-hover-bg: color-mix(in oklab, var(--color-bronze) 85%, black);
+  --button-radius: var(--radius-md);
+  --button-bg: var(--color-olive);
+  --button-fg: var(--color-ivory);
+  --button-hover-bg: var(--color-olive-ink);
   --button-secondary-border: var(--color-olive);
   --button-secondary-fg: var(--color-olive-ink);
   /* Used where buttons sit on the black header, hero or mobile bar. */
   --button-on-dark-bg: var(--color-bronze);
   --button-on-dark-fg: var(--color-black);
 
+  --header-height: 5.5rem;
   --content-width: 1200px;
   --section-space: clamp(3rem, 7vw, 6rem);
 }
