@@ -4,7 +4,7 @@ export const questions = [
   {
     question: 'Can I get a free quote?',
     answer:
-      'Yes, we offer free quotes. Get in touch to discuss your project and arrange a quotation.',
+      'Yes, we offer free quotes. We visit to see the job and give you a price at no charge. Get in touch to arrange a visit.',
   },
   {
     question: 'What areas do you cover?',
@@ -13,7 +13,7 @@ export const questions = [
   {
     question: 'What type of work do you undertake?',
     answer:
-      'General building, plastering, tiling, painting and decorating, exterior improvements and specialist Venetian plaster. We work on residential and commercial properties.',
+      'General building, plastering, flooring, painting and decorating, and exterior improvements. We work on residential and commercial properties.',
   },
   {
     question: 'How do I request a quote?',

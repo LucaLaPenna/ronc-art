@@ -36,14 +36,14 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
-          [[ "$TF_STATE_BUCKET" == "ronc-art-terraform-state-$AWS_ACCOUNT_ID" ]]
+          [[ "$TF_STATE_BUCKET" == "ronc-art-state" ]]
           [[ "$PLAN_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-production-plan" ]]
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=push&per_page=100")
           for file in validate security pipeline-security infrastructure browser; do
             jq -e --arg path ".github/workflows/$file.yml" \
               '[.workflow_runs[] | select((.path | split("@")[0]) == $path and .head_branch == "main")] | sort_by(.run_number) | last | .conclusion == "success"' <<< "$runs" >/dev/null
           done
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1

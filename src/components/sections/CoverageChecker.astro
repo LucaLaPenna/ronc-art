@@ -7,6 +7,7 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
     <label for="coverage-postcode">Check your postcode</label>
     <div class="input-row">
       <input
+        class="field"
         id="coverage-postcode"
         name="postcode"
         placeholder="e.g. CB2 1AA"
@@ -14,11 +15,11 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
         autocomplete="postal-code"
         required
       />
-      <button type="submit">Check</button>
+      <button class="button button-secondary" type="submit"> Check </button>
     </div>
     <p class="result" role="status" data-result></p>
   </form>
-  <details>
+  <details class="disclosure">
     <summary>View postcode districts</summary>
     <p><strong>Cambridge and surrounding districts</strong></p>
     <ul class="districts">
@@ -72,7 +73,7 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
   }
   label {
     display: block;
-    font-weight: 700;
+    font-weight: var(--weight-strong);
     margin-bottom: 0.5rem;
   }
   .input-row {
@@ -81,28 +82,6 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
     gap: 0.5rem;
     width: 100%;
     min-width: 0;
-  }
-  input {
-    width: 100%;
-    min-width: 0;
-    padding: 0.75rem;
-    border: 1px solid var(--color-olive);
-    border-radius: 0.6rem;
-    font: inherit;
-    background: white;
-    color: var(--color-text);
-  }
-  button {
-    min-width: 0;
-    min-height: 48px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--color-olive);
-    color: white;
-    padding: 0.6rem 1.25rem;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
   }
   .result:empty {
     display: none;
@@ -113,15 +92,11 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
     }
   }
   details {
-    border-block: 1px solid var(--color-stone);
+    border-block: 1px solid var(--color-line);
     margin-top: 1rem;
   }
   summary {
-    display: list-item;
     padding-block: 0.8rem;
-    min-height: 48px;
-    font-weight: 700;
-    cursor: pointer;
   }
   .districts {
     display: flex;
@@ -131,8 +106,8 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
     list-style: none;
   }
   .districts li {
-    border-radius: 0.4rem;
-    background: #fffdf8;
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
     padding: 0.2rem 0.6rem;
   }
 </style>
