@@ -33,9 +33,11 @@
 
   /* Buttons */
   --button-radius: var(--radius-md);
-  --button-bg: var(--color-olive);
+  /* The darker olive keeps button text well above 4.5:1, even while the
+     background colour transitions. */
+  --button-bg: var(--color-olive-ink);
   --button-fg: var(--color-ivory);
-  --button-hover-bg: var(--color-olive-ink);
+  --button-hover-bg: color-mix(in oklab, var(--color-olive-ink) 80%, black);
   --button-secondary-border: var(--color-olive);
   --button-secondary-fg: var(--color-olive-ink);
   /* Used where buttons sit on the black header, hero or mobile bar. */
