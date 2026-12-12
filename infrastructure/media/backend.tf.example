@@ -1,4 +1,0 @@
-# The media root already declares its S3 backend in main.tf.
-# Configure the existing protected state bucket at terraform init time:
-# terraform -chdir=infrastructure/media init -backend-config="bucket=ronc-art-state" -backend-config="key=media/terraform.tfstate" -backend-config="region=eu-west-2" -backend-config='allowed_account_ids=["ACCOUNT_ID"]'
-# Do not put credentials in backend configuration.
