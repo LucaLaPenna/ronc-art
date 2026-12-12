@@ -17,7 +17,9 @@ remain in place. See [bootstrap](aws-bootstrap.md), [GitHub protections](github-
    enabling repository variable `PRODUCTION_DEPLOYMENT_ENABLED=true`.
 3. In GitHub → Releases → Draft a new release, enter a new stable SemVer tag
    (initially `v1.0.0`, then `v1.0.1`, `v1.1.0`, etc.), target **main**, add
-   notes and manually **Publish release**. Leave “Set as a pre-release” unchecked.
+   notes and **Publish release**; everything after that is automatic, apart from
+   approving infrastructure changes. Leave “Set as a pre-release” unchecked.
+   Pushing a bare tag, or saving a draft, does not deploy: the release must be published.
    Tags must point to commits containing this workflow. Use a human UI session
    or authorised human CLI token; releases created with a workflow's
    `GITHUB_TOKEN` do not trigger another workflow. No release automation is added.
@@ -27,16 +29,22 @@ remain in place. See [bootstrap](aws-bootstrap.md), [GitHub protections](github-
    off-main commits and incomplete/failed CI cannot deploy. Failed validation
    can be rerun after CI finishes; do not move the tag. Build/artifact upload
    reruns after an artifact already exists fail closed: use a new version.
-5. The `production` reviewer checks the tag, resolved SHA, artifact and target
-   configuration. After approval the publish job rechecks trust, downloads that
+5. **Infrastructure plan** runs Terraform from the release commit with the read-only
+   plan role. Without changes, the apply step is skipped. With changes, the run
+   summary lists only resource addresses and actions; the plan is encrypted with
+   `TF_PLAN_PASSPHRASE` before upload and Terraform output never reaches public logs.
+   The owner reviews and approves **production-infrastructure**; the apply job
+   decrypts and applies exactly that saved plan (Terraform rejects stale plans).
+   Rejecting the approval stops the release before any website upload.
+6. The publish job then runs without manual approval. It rechecks trust, downloads that
    exact immutable artifact ID, verifies the archive checksum/manifest/public
    files, obtains 15-minute OIDC credentials and uploads assets before pages.
    No dependencies or source build execute in the credentialed job.
-6. The job waits for CloudFront invalidation, then verifies HTTPS
+7. The job waits for CloudFront invalidation, then verifies HTTPS
    `https://ronc-art.co.uk/release.json` contains the intended tag and SHA.
    This smoke check supplements the full [launch checks](launch.md); it does not
    prove enquiry delivery, every route or legal/content acceptance.
-7. Record tag, SHA, run URL/ID, artifact ID/digest/expiry, configuration version,
+8. Record tag, SHA, run URL/ID, artifact ID/digest/expiry, configuration version,
    operator and acceptance evidence privately. Never mark a partial upload,
    failed invalidation or failed smoke check successful.
 
@@ -48,7 +56,8 @@ not automatically bumped and is not the production deployment identity.
 
 In Actions → **Deploy production release** → Run workflow, select branch **main**,
 enter `release_tag` and the numeric `release_run_id` from that release's original
-successful deployment (`…/actions/runs/123456` → `123456`). Approve production.
+successful deployment (`…/actions/runs/123456` → `123456`). Rollback skips
+Terraform and does not wait for approval.
 
 The workflow requires a still-published stable release whose resolved commit is
 on trusted main with successful CI, and exactly one unexpired `production-release`

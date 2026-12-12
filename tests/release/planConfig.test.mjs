@@ -21,6 +21,17 @@ test('production planning pins the account, region and closed launch gate', () =
   });
 });
 
+test('the distribution is enabled only by the explicit delivery switch', () => {
+  assert.equal(
+    createPlanConfig({ ...input, enabled: true }).production_enabled,
+    true,
+  );
+  assert.equal(
+    createPlanConfig({ ...input, enabled: 'true' }).production_enabled,
+    false,
+  );
+});
+
 test('missing, cross-account or arbitrary Terraform settings are rejected', () => {
   for (const change of [
     { account: '' },

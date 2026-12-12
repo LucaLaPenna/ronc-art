@@ -57,6 +57,7 @@ jobs:
           TF_PRODUCTION_CONFIG_JSON: ${{ secrets.TF_PRODUCTION_CONFIG_JSON }}
           SES_SENDER_EMAIL: ${{ secrets.SES_SENDER_EMAIL }}
           SES_RECIPIENT_EMAIL: ${{ secrets.SES_RECIPIENT_EMAIL }}
+          PRODUCTION_ENABLED: ${{ vars.PRODUCTION_DEPLOYMENT_ENABLED }}
         run: |
           set -euo pipefail
           umask 077

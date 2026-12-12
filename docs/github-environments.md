@@ -1,7 +1,8 @@
 # Protected GitHub configuration
 
-Use one GitHub environment named **production**. No `production-plan`, staging,
-or AWS preview environment is needed. Leave `PREVIEW_DEPLOYMENT_ENABLED=false`;
+Use two GitHub environments: **production** (automatic release delivery and
+planning) and **production-infrastructure** (the single manual gate: Terraform
+apply). No `production-plan`, staging, or AWS preview environment is needed. Leave `PREVIEW_DEPLOYMENT_ENABLED=false`;
 optional preview source remains available but creates no resources by itself.
 This change does not modify GitHub settings.
 
@@ -13,10 +14,19 @@ Under Settings → Environments → production:
 - Add a **Branch** rule named `main` and a separate **Tag** rule named `v*`.
 - Do not choose “Protected branches only” or only a branch rule for `main`.
   Release events run on `refs/tags/v…`, even when the commit is on main.
-- Require a trusted reviewer, disable administrator bypass, and prevent self
-  review where an independent reviewer is available. If the sole maintainer
-  cannot satisfy independent review, arrange another reviewer before enabling
-  delivery; do not leave an impossible approval rule unnoticed.
+- **No required reviewers.** Publishing a release deploys automatically; the
+  tag ruleset below and the workflow's SemVer, ancestry and CI checks are the
+  controls for this environment.
+
+Under Settings → Environments → production-infrastructure:
+
+- Deployment branches and tags: **Selected branches and tags**, with only a
+  **Tag** rule `v*` (no branch rule). Only the release apply job uses it.
+- **Required reviewers**: the owner. Allow self-review while there is a single
+  maintainer (leave “Prevent self-review” off) and disable administrator bypass.
+- The job pauses here only when a release's plan contains changes; releases
+  without infrastructure changes skip it. Approve within three days (encrypted
+  plan artifact retention), otherwise publish a new release.
 
 The tag glob is deliberately broader than SemVer. The workflow additionally
 checks stable SemVer, resolved tag ancestry and successful main push CI.
@@ -30,25 +40,31 @@ boundary, even though the current workflow validates ancestry.
 
 ## Protected environment secrets
 
-| Secret                                    | Source                                                     |
-| ----------------------------------------- | ---------------------------------------------------------- |
-| `AWS_ACCOUNT_ID`                          | Approved 12-digit target account                           |
-| `AWS_DEPLOY_ROLE_ARN`                     | Website `production_deploy_role_arn` output                |
-| `WEBSITE_BUCKET`                          | Website `website_bucket` output                            |
-| `CLOUDFRONT_DISTRIBUTION_ID`              | Website `production_distribution_id` output                |
-| `TF_STATE_BUCKET`                         | Bootstrap `state_bucket` output                            |
-| `AWS_TERRAFORM_PLAN_ROLE_ARN`             | Bootstrap `production_plan_role_arn` output                |
-| `GITHUB_OIDC_PROVIDER_ARN`                | Approved existing provider ARN                             |
-| `GITHUB_PRODUCTION_OIDC_SUBJECT`          | Verified exact production subject; see bootstrap           |
-| `TF_PRODUCTION_CONFIG_JSON`               | Initially `{}`; approved certificate/contact settings only |
-| `SES_SENDER_EMAIL`, `SES_RECIPIENT_EMAIL` | Only for separately approved contact planning              |
+| Secret                                    | Source                                                       |
+| ----------------------------------------- | ------------------------------------------------------------ |
+| `AWS_ACCOUNT_ID`                          | Approved 12-digit target account                             |
+| `AWS_DEPLOY_ROLE_ARN`                     | Website `production_deploy_role_arn` output                  |
+| `WEBSITE_BUCKET`                          | Website `website_bucket` output                              |
+| `CLOUDFRONT_DISTRIBUTION_ID`              | Website `production_distribution_id` output                  |
+| `TF_STATE_BUCKET`                         | Bootstrap `state_bucket` output                              |
+| `AWS_TERRAFORM_PLAN_ROLE_ARN`             | Bootstrap `production_plan_role_arn` output                  |
+| `GITHUB_OIDC_PROVIDER_ARN`                | Approved existing provider ARN                               |
+| `GITHUB_PRODUCTION_OIDC_SUBJECT`          | Verified exact production subject; see bootstrap             |
+| `TF_PRODUCTION_CONFIG_JSON`               | Initially `{}`; approved certificate/contact settings only   |
+| `SES_SENDER_EMAIL`, `SES_RECIPIENT_EMAIL` | Only for separately approved contact planning                |
+| `TF_PLAN_PASSPHRASE`                      | Random 64+ characters; also set in production-infrastructure |
+
+Secrets for **production-infrastructure** only: `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`,
+`TF_PLAN_PASSPHRASE` (same value as production) and `AWS_TERRAFORM_APPLY_ROLE_ARN`
+(bootstrap `production_apply_role_arn` output). Generate the passphrase locally,
+for example `openssl rand -base64 48`, and never store it anywhere else in the repository.
 
 Set these under Environment secrets, not repository variables or workflow inputs.
-No static AWS keys. Separate plan and deploy roles share the exact production
-subject and audience `sts.amazonaws.com`. A single environment does not isolate
-roles by workflow: approved production jobs could request either role. Plan has
-resource reads and state-lock writes only; deploy has website writes and scoped
-invalidation only. Infrastructure apply credentials are never available in Actions.
+No static AWS keys. Plan and deploy roles share the exact production subject and
+audience `sts.amazonaws.com`: plan has resource reads and state-lock writes only;
+deploy has website writes and scoped invalidation only. The apply role trusts only
+the `production-infrastructure` subject, so it is reachable only after reviewer
+approval and never from delivery, planning or pull request jobs.
 Review every workflow change accordingly. Stronger workflow-specific trust would
 require a reviewed OIDC subject customisation and migration of every consumer.
 
