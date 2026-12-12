@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import About from '../components/sections/About.astro';
 import Services from '../components/sections/Services.astro';
-import Projects from '../components/sections/Projects.astro';
 import Transformations from '../components/sections/Transformations.astro';
 import ServiceArea from '../components/sections/ServiceArea.astro';
 import Reviews from '../components/sections/Reviews.astro';
@@ -15,14 +13,12 @@ import { business } from '../data/business';
 
 <BaseLayout
   title={`${business.name} | ${business.description}, Cambridge`}
-  description="Building, renovation and specialist finishes within approximately 15 miles of Cambridge."
+  description="General building and property services in Cambridge and the surrounding area."
 >
   <Hero />
-  <Projects />
-  <Transformations />
   <Services />
-  <About />
   <ServiceArea />
+  <Transformations />
   <Reviews />
   <FAQ />
   <SocialMedia />

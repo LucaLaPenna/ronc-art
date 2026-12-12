@@ -1,88 +1,91 @@
 ---
 import { business } from '../../data/business';
-import { release } from '../../data/release';
-import concept from '../../assets/concepts/concept-hero.webp';
+import FeaturedProjectCarousel from '../gallery/FeaturedProjectCarousel.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="container hero-copy">
-    <p class="eyebrow">Ronc Art · Cambridge</p>
-    <h1 id="hero-heading">Spaces made extraordinary.</h1>
-    <p class="intro">
-      Thoughtful renovations, refined finishes and beautifully crafted spaces.
-    </p>
-    <p>{business.description} for homes and commercial properties.</p>
-    <div class="hero-actions">
-      <a class="button" href="#contact">Request a quote</a>
-      <a class="work-link" href="#services">Explore our services</a>
+  <FeaturedProjectCarousel />
+  <!-- Overlay ignores pointer events so the photo links underneath stay clickable. -->
+  <div class="hero-overlay">
+    <div class="container hero-copy">
+      <p class="eyebrow">{business.name} · {business.location}</p>
+      <h1 id="hero-heading">{business.description}</h1>
+      <a class="scroll-cue" href="#services">
+        See what we do <span aria-hidden="true">↓</span>
+      </a>
     </div>
   </div>
-  {
-    !release.publicSite && (
-      <figure class="hero-image">
-        <img
-          src={concept.src}
-          alt="Illustrative concept of a sunlit stone and glass extension"
-          width={concept.width}
-          height={concept.height}
-          fetchpriority="high"
-        />
-        <figcaption>
-          Illustrative design concept · not completed work
-        </figcaption>
-      </figure>
-    )
-  }
 </section>
 
 <style>
   .hero {
-    text-align: center;
-    padding-top: clamp(2rem, 5vw, 4.5rem);
+    --hero-height: max(26rem, calc(72svh - 65px));
+    position: relative;
+    background: var(--color-black);
+    color: var(--color-ivory);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding-block: 7rem 4.5rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / 72%) 55%);
+    pointer-events: none;
   }
   .hero-copy {
-    position: relative;
-    z-index: 1;
-    max-width: 800px;
-    padding-bottom: 1.5rem;
+    text-align: center;
+  }
+  .eyebrow {
+    color: var(--color-stone);
+    margin: 0 0 0.75rem;
   }
   h1 {
-    max-width: 12ch;
-    margin-inline: auto;
+    max-width: 16ch;
+    margin: 0 auto 1.25rem;
+    color: var(--color-ivory);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 45%);
   }
-  .intro {
-    max-width: 32rem;
-    margin-inline: auto;
-    font-size: clamp(1.1rem, 3vw, 1.4rem);
-    line-height: 1.45;
-  }
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-  }
-  .work-link {
+  .scroll-cue {
     display: inline-flex;
+    gap: 0.5rem;
     align-items: center;
-    min-height: 48px;
-    text-underline-offset: 0.25rem;
+    min-height: 44px;
+    color: var(--color-ivory);
+    font-weight: 650;
+    text-underline-offset: 0.3em;
+    pointer-events: auto;
   }
-  .hero-image {
-    position: relative;
+  /* Slide dots sit centred along the bottom edge, below the scroll cue. */
+  .hero :global(.featured-controls) {
+    position: absolute;
+    inset: auto 0 0.5rem;
+    min-height: 0;
     margin: 0;
+    padding: 0;
+    gap: 0.25rem;
+    z-index: 2;
   }
-  .hero-image img {
-    display: block;
-    width: 100%;
-    height: clamp(280px, 58vw, 660px);
-    object-fit: cover;
-    object-position: center;
-    mask-image: linear-gradient(to bottom, black 85%, transparent);
+  @media (min-width: 800px) {
+    .hero {
+      --hero-height: min(88svh, 820px);
+    }
+    .hero-overlay {
+      padding-block: 10rem 3.5rem;
+    }
+    .hero-copy {
+      text-align: left;
+    }
+    h1 {
+      margin-inline: 0;
+    }
   }
-  figcaption {
-    padding: 0.5rem 1rem;
-    font-size: 0.75rem;
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue span {
+      animation: nudge 2.4s ease-in-out 3;
+    }
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateY(4px);
+    }
   }
 </style>

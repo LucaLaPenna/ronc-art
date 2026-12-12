@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { about, business } from '../../data/business';
+---
+
+<BaseLayout
+  title="About Ronc Art | General building in Cambridge"
+  description="Learn about Ronc Art, an independent building business providing residential and commercial property services in Cambridge."
+>
+  <section class="section" aria-labelledby="about-heading">
+    <div class="container about-page">
+      <p class="eyebrow">About us</p>
+      <h1 id="about-heading">Meet Ronc Art</h1>
+      <p class="intro">
+        Independent building and property services in Cambridge.
+      </p>
+      <div class="about-copy">
+        {about.map((paragraph) => <p>{paragraph}</p>)}
+        <p>
+          Led by {business.owner}, Ronc Art works with homeowners and businesses
+          on practical improvements, renovations and finishing work.
+        </p>
+      </div>
+      <a class="button" href="/#contact">Discuss your project</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-page {
+    max-width: 800px;
+  }
+  .intro {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .about-copy {
+    margin-block: 2rem;
+    line-height: 1.7;
+  }
+  .about-copy p + p {
+    margin-top: 1rem;
+  }
+</style>

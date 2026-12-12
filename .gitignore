@@ -26,3 +26,5 @@ test-results/
 
 # Verified local scanner binary
 .tools/
+# Local copies of project media; hosted on the media CDN, not in Git.
+public/outdoor/

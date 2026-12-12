@@ -11,11 +11,16 @@ describe('Ronc Art business content', () => {
     expect(about.join(' ')).toContain('building business');
   });
 
-  it('includes general building and Venetian plaster without advertising excluded trades', () => {
+  it('states the owner-confirmed free site visit and quote', () => {
+    expect(business.quote.label).toBe('Free site visit and quote');
+    expect(business.quote.summary).toMatch(/no charge/);
+  });
+
+  it('includes general building and flooring without advertising withdrawn or excluded trades', () => {
     const names = services.map((service) => service.name);
     expect(names).toContain('General building');
-    expect(names).toContain('Venetian plaster');
-    expect(names.join(' ')).not.toMatch(/plumbing|electrical/i);
+    expect(names).toContain('Flooring');
+    expect(names.join(' ')).not.toMatch(/Venetian|plumbing|electrical/i);
     expect(new Set(names).size).toBe(names.length);
   });
 });
