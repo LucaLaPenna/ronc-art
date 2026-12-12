@@ -62,6 +62,18 @@ outdoor/001-patio/before/side-path.webp
 outdoor/001-patio/before/side-entrance.webp
 ```
 
+The bathroom tiling project expects:
+
+```text
+indoor/001-bathroom-tiling/after/shower-room-finished.webp
+indoor/001-bathroom-tiling/after/bathroom-finished.webp
+indoor/001-bathroom-tiling/after/shower-room-walkthrough.mp4
+indoor/001-bathroom-tiling/after/bathroom-strip-out-to-finish.mp4
+indoor/001-bathroom-tiling/during/shower-room-tiling.webp
+indoor/001-bathroom-tiling/before/shower-room-stripped-out.webp
+indoor/001-bathroom-tiling/before/shower-tray-area.webp
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh

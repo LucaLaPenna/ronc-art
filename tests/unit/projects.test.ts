@@ -26,6 +26,23 @@ describe('approved portfolio content', () => {
       expect(video.description.length).toBeGreaterThan(0);
     }
   });
+  it('lists the bathroom tiling project under indoor projects with its videos', () => {
+    const bathroom = projects.find(
+      (project) => project.slug === 'bathroom-tiling',
+    );
+    expect(bathroom?.category).toBe('Indoor');
+    expect(bathroom?.photos[0].src).toBe(
+      '/indoor/001-bathroom-tiling/after/shower-room-finished.webp',
+    );
+    expect(bathroom?.photos).toHaveLength(5);
+    expect(bathroom?.videos).toHaveLength(2);
+    for (const video of bathroom?.videos ?? []) {
+      expect(video.src).toMatch(
+        /^\/indoor\/001-bathroom-tiling\/after\/[a-z-]+\.mp4$/,
+      );
+      expect(video.description.length).toBeGreaterThan(0);
+    }
+  });
   it('prefixes media with the configured CDN base URL', async () => {
     vi.stubEnv('PUBLIC_MEDIA_BASE_URL', 'https://media.example.net/');
     vi.resetModules();

@@ -28,3 +28,4 @@ test-results/
 .tools/
 # Local copies of project media; hosted on the media CDN, not in Git.
 public/outdoor/
+public/indoor/
