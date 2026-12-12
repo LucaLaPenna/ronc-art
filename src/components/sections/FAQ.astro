@@ -9,7 +9,7 @@ import { questions } from '../../data/faq';
     <div class="questions">
       {
         questions.map(({ question, answer }) => (
-          <details>
+          <details class="disclosure">
             <summary>{question}</summary>
             <p>{answer}</p>
           </details>
@@ -25,17 +25,14 @@ import { questions } from '../../data/faq';
     max-width: 800px;
   }
   .questions {
-    border-top: 1px solid var(--color-stone);
+    border-top: 1px solid var(--color-line);
     margin-block: 2rem;
   }
   details {
-    border-bottom: 1px solid var(--color-stone);
+    border-bottom: 1px solid var(--color-line);
   }
   summary {
-    padding: 1rem 0;
-    cursor: pointer;
-    min-height: 48px;
-    font-weight: 650;
+    padding: 1.1rem 0;
   }
   details p {
     margin-top: 0;

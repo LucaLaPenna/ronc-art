@@ -1,4 +1,5 @@
 :root {
+  /* Brand palette */
   --color-black: #000000;
   --color-olive: #626b53;
   --color-olive-ink: #4f5942;
@@ -6,10 +7,41 @@
   --color-stone: #d4c9b8;
   --color-ivory: #f5f3ee;
   --color-text: #242722;
-  --font-heading:
-    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
-    serif;
-  --font-body: system-ui, sans-serif;
+  /* Surfaces derived from the palette, so cards and gradients stay in step. */
+  --color-paper: #fffdf8;
+  --color-sand: #e9e2d6;
+  --color-line: color-mix(in oklab, var(--color-stone) 80%, var(--color-text));
+
+  /* Typography: one typeface for everything; the serif lives on in the logo. */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --heading-weight: 500;
+  --heading-tracking: -0.035em;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-lg: 1.25rem;
+  --eyebrow-tracking: 0.01em;
+
+  /* Shape and motion */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Buttons */
+  --button-radius: 999px;
+  --button-bg: var(--color-text);
+  --button-fg: var(--color-ivory);
+  --button-hover-bg: var(--color-olive-ink);
+  --button-secondary-border: var(--color-text);
+  --button-secondary-fg: var(--color-text);
+  /* Used where buttons sit on the black header, hero or mobile bar. */
+  --button-on-dark-bg: var(--color-ivory);
+  --button-on-dark-fg: var(--color-black);
+
   --content-width: 1200px;
   --section-space: clamp(3rem, 7vw, 6rem);
 }

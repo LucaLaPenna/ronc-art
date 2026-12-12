@@ -28,6 +28,7 @@ const enabled = release.publicSite && release.enquiries;
           )}
           <label for="enquiry-name">Name</label>
           <input
+            class="field"
             id="enquiry-name"
             name="name"
             autocomplete="name"
@@ -36,6 +37,7 @@ const enabled = release.publicSite && release.enquiries;
           />
           <label for="enquiry-email">Email</label>
           <input
+            class="field"
             id="enquiry-email"
             name="email"
             type="email"
@@ -45,6 +47,7 @@ const enabled = release.publicSite && release.enquiries;
           />
           <label for="enquiry-phone">Phone number</label>
           <input
+            class="field"
             id="enquiry-phone"
             name="phone"
             type="tel"
@@ -56,6 +59,7 @@ const enabled = release.publicSite && release.enquiries;
             Tell me about your project (optional)
           </label>
           <textarea
+            class="field"
             id="enquiry-message"
             name="message"
             maxlength="2000"
@@ -141,26 +145,19 @@ const enabled = release.publicSite && release.enquiries;
     margin-top: 2rem;
     padding: clamp(1rem, 4vw, 2rem);
     background: var(--color-ivory);
-    border-radius: 1.2rem;
-  }
-  input:not([type='checkbox']),
-  textarea {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    min-height: 48px;
-    padding: 0.75rem;
-    font: inherit;
-    border: 1px solid currentColor;
-    background: var(--color-ivory);
-    border-radius: 0.65rem;
+    border-radius: var(--radius-lg);
   }
   textarea {
     resize: vertical;
   }
+  label:not(.consent) {
+    margin-top: 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
   .preview-note {
     margin-top: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
   .consent {
     display: flex;
@@ -173,7 +170,7 @@ const enabled = release.publicSite && release.enquiries;
     height: 24px;
     flex-shrink: 0;
   }
-  button:disabled {
-    opacity: 0.65;
+  button {
+    margin-top: 0.5rem;
   }
 </style>
