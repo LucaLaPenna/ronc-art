@@ -127,3 +127,15 @@ img {
     }
   }
 }
+
+/* Direction A: a hairline before each section label, echoing drawn
+   architectural details. */
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  margin-right: 0.75rem;
+  background: currentColor;
+  vertical-align: middle;
+}
