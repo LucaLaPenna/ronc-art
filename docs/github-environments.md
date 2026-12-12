@@ -64,7 +64,10 @@ No static AWS keys. Plan and deploy roles share the exact production subject and
 audience `sts.amazonaws.com`: plan has resource reads and state-lock writes only;
 deploy has website writes and scoped invalidation only. The apply role trusts only
 the `production-infrastructure` subject, so it is reachable only after reviewer
-approval and never from delivery, planning or pull request jobs.
+approval and never from delivery, planning or pull request jobs. It may only manage
+roles that carry the bootstrap-owned `ronc-art-workload-boundary`, so an approved
+plan still cannot give the deploy or contact roles more than website publishing,
+invalidation and enquiry sending.
 Review every workflow change accordingly. Stronger workflow-specific trust would
 require a reviewed OIDC subject customisation and migration of every consumer.
 

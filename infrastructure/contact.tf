@@ -25,6 +25,9 @@ resource "aws_iam_role" "contact" {
   count = local.contact_enabled ? 1 : 0
   name  = "ronc-art-contact"
 
+  # Created by bootstrap; the release apply role can only manage bounded roles.
+  permissions_boundary = "arn:aws:iam::${var.aws_account_id}:policy/ronc-art-workload-boundary"
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{

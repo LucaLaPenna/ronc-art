@@ -95,8 +95,27 @@ resource "aws_iam_role_policy" "production_apply" {
       },
       {
         Effect   = "Allow"
-        Action   = ["iam:GetRole", "iam:CreateRole", "iam:DeleteRole", "iam:UpdateRole", "iam:UpdateAssumeRolePolicy", "iam:TagRole", "iam:UntagRole", "iam:GetRolePolicy", "iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies", "iam:ListInstanceProfilesForRole"]
+        Action   = ["iam:GetRole", "iam:DeleteRole", "iam:UpdateRole", "iam:UpdateAssumeRolePolicy", "iam:TagRole", "iam:UntagRole", "iam:GetRolePolicy", "iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies", "iam:ListInstanceProfilesForRole"]
         Resource = local.managed_roles
+      },
+      {
+        # Managed roles must carry the bootstrap boundary, so inline policies the
+        # apply role writes can never exceed website publishing and enquiry sending.
+        Effect    = "Allow"
+        Action    = ["iam:CreateRole", "iam:PutRolePermissionsBoundary"]
+        Resource  = local.managed_roles
+        Condition = { StringEquals = { "iam:PermissionsBoundary" = aws_iam_policy.workload_boundary.arn } }
+      },
+      {
+        Effect   = "Deny"
+        Action   = ["iam:DeleteRolePermissionsBoundary", "iam:CreatePolicyVersion", "iam:DeletePolicy", "iam:DeletePolicyVersion", "iam:SetDefaultPolicyVersion"]
+        Resource = "*"
+      },
+      {
+        Effect    = "Deny"
+        Action    = ["iam:PutRolePolicy"]
+        Resource  = local.managed_roles
+        Condition = { StringNotEquals = { "iam:PermissionsBoundary" = aws_iam_policy.workload_boundary.arn } }
       },
       {
         Effect    = "Allow"
@@ -105,10 +124,31 @@ resource "aws_iam_role_policy" "production_apply" {
         Condition = { StringEquals = { "iam:PassedToService" = "lambda.amazonaws.com" } }
       },
       {
-        # CloudFront policy, function and OAC creation APIs have no project ARN.
+        # Creation and discovery APIs have no project ARN before the resource exists.
         Effect   = "Allow"
-        Action   = ["cloudfront:*"]
+        Action   = ["cloudfront:Create*", "cloudfront:Get*", "cloudfront:List*", "cloudfront:Describe*", "cloudfront:TagResource"]
         Resource = "*"
+      },
+      {
+        Effect    = "Allow"
+        Action    = ["cloudfront:UpdateDistribution", "cloudfront:DeleteDistribution", "cloudfront:UntagResource"]
+        Resource  = "arn:aws:cloudfront::${var.aws_account_id}:distribution/*"
+        Condition = { StringEquals = { "aws:ResourceTag/Project" = "ronc-art" } }
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["cloudfront:UpdateFunction", "cloudfront:DeleteFunction", "cloudfront:PublishFunction", "cloudfront:TestFunction"]
+        Resource = "arn:aws:cloudfront::${var.aws_account_id}:function/ronc-art-*"
+      },
+      {
+        # These configuration objects support neither name ARNs nor tag conditions.
+        Effect = "Allow"
+        Action = ["cloudfront:UpdateOriginAccessControl", "cloudfront:DeleteOriginAccessControl", "cloudfront:UpdateResponseHeadersPolicy", "cloudfront:DeleteResponseHeadersPolicy", "cloudfront:UpdateOriginRequestPolicy", "cloudfront:DeleteOriginRequestPolicy"]
+        Resource = [
+          "arn:aws:cloudfront::${var.aws_account_id}:origin-access-control/*",
+          "arn:aws:cloudfront::${var.aws_account_id}:response-headers-policy/*",
+          "arn:aws:cloudfront::${var.aws_account_id}:origin-request-policy/*",
+        ]
       },
       {
         Effect   = "Allow"
@@ -122,8 +162,28 @@ resource "aws_iam_role_policy" "production_apply" {
       },
       {
         Effect   = "Allow"
-        Action   = ["apigateway:GET", "apigateway:POST", "apigateway:PUT", "apigateway:PATCH", "apigateway:DELETE", "apigateway:TagResource", "apigateway:UntagResource"]
+        Action   = ["apigateway:GET"]
         Resource = ["arn:aws:apigateway:${var.aws_region}::/apis", "arn:aws:apigateway:${var.aws_region}::/apis/*", "arn:aws:apigateway:${var.aws_region}::/tags/*"]
+      },
+      {
+        Effect    = "Allow"
+        Action    = ["apigateway:POST"]
+        Resource  = "arn:aws:apigateway:${var.aws_region}::/apis"
+        Condition = { StringEquals = { "aws:RequestTag/Project" = "ronc-art" } }
+      },
+      {
+        # HTTP API child resources inherit the API's tags for authorisation.
+        Effect    = "Allow"
+        Action    = ["apigateway:POST", "apigateway:PUT", "apigateway:PATCH", "apigateway:DELETE"]
+        Resource  = "arn:aws:apigateway:${var.aws_region}::/apis/*"
+        Condition = { StringEquals = { "aws:ResourceTag/Project" = "ronc-art" } }
+      },
+      {
+        # Tags other than Project may change; Project marks what this role may manage.
+        Effect    = "Allow"
+        Action    = ["apigateway:TagResource", "apigateway:UntagResource"]
+        Resource  = "arn:aws:apigateway:${var.aws_region}::/tags/*"
+        Condition = { "ForAllValues:StringNotEquals" = { "aws:TagKeys" = ["Project"] } }
       },
       {
         Effect   = "Allow"

@@ -56,6 +56,11 @@ test('production release builds have no AWS and rollback never rebuilds', async 
   assert.match(apply, /environment: production-infrastructure\n/);
   assert.match(apply, /outputs.changes == 'true'/);
   assert.match(apply, /role\/ronc-art-production-apply/);
+  assert.ok(
+    apply.indexOf('node scripts/releaseDelivery.mjs') <
+      apply.indexOf('role-to-assume:'),
+  );
+  assert.match(apply, /\[\[ "\$RECHECK_SHA" == "\$RELEASE_SHA" \]\]/);
   assert.doesNotMatch(deploy, /APPLY_ROLE|production-infrastructure/);
   assert.match(deploy, /!cancelled\(\) && !failure\(\)/);
   const readiness = await readFile(

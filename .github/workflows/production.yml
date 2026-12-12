@@ -165,8 +165,27 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ needs.prepare.outputs.sha }}
+          ref: main
           persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      # Approval may come days later: the release, tag, ancestry and CI must
+      # still hold before apply credentials are requested.
+      - name: Recheck release after infrastructure approval
+        id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/releaseDelivery.mjs
+      - name: Check out the approved release commit
+        env:
+          RELEASE_SHA: ${{ needs.prepare.outputs.sha }}
+          RECHECK_SHA: ${{ steps.recheck.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RECHECK_SHA" == "$RELEASE_SHA" ]]
+          git checkout --detach "$RELEASE_SHA"
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: 1.16.4

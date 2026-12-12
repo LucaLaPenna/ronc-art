@@ -133,7 +133,9 @@ allowed_account_ids = ["APPROVED_ACCOUNT_ID"]
 -json > "$PRIVATE/website-outputs.json"`. Populate **all** production secrets
    from [the configuration table](github-environments.md), including the exact
    subject, state bucket and bootstrap planning-role output. Set
-   `TF_PRODUCTION_CONFIG_JSON={}` initially. Set bootstrap variable
+   `TF_PRODUCTION_CONFIG_JSON={}` initially. Bootstrap also creates the `ronc-art-workload-boundary`
+   permissions boundary, which the website deploy and contact roles must carry;
+   apply bootstrap before the website root. Set bootstrap variable
    `github_production_infrastructure_oidc_subject` to the verified production
    subject with its environment name replaced by `production-infrastructure`, apply bootstrap privately and
    store `production_apply_role_arn` as `AWS_TERRAFORM_APPLY_ROLE_ARN` in the
@@ -146,7 +148,11 @@ allowed_account_ids = ["APPROVED_ACCOUNT_ID"]
    approvals through review. Prepare the certificate/apex DNS arrangement and
    separately approve the private plan enabling the distribution and any DNS
    changes. Contact/SES has additional gates. After authorised infrastructure and
-   DNS work, enable `PRODUCTION_DEPLOYMENT_ENABLED`, publish `v1.0.0` manually,
+   DNS work, update `TF_PRODUCTION_CONFIG_JSON` so it matches exactly what was
+   applied (certificate ARN and any contact artifact), then dispatch the readiness
+   plan and confirm it shows **no changes**. Release plans use this configuration:
+   a stale value would propose removing the certificate, alias or contact backend.
+   Repeat this after every private infrastructure change. Then enable `PRODUCTION_DEPLOYMENT_ENABLED`, publish `v1.0.0` manually,
    approve production, and record live acceptance. Leave preview disabled.
 
 Thereafter routine releases need only a newly published stable SemVer release.
