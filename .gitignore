@@ -23,3 +23,6 @@ crash.*.log
 .DS_Store
 playwright-report/
 test-results/
+
+# Verified local scanner binary
+.tools/

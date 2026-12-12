@@ -16,6 +16,7 @@ Requires Node.js 22.23.5 (see `.nvmrc`) and npm 11.19.1. The newer npm resolver 
 ```sh
 npm install --global npm@11.19.1
 npm ci
+npm run hooks:install
 npm run dev
 ```
 
@@ -24,6 +25,9 @@ npm run validate
 npm run format
 npm run preview
 ```
+
+Secret-scanning hooks block unsafe commits and pushes. Run the setup above in
+every new clone; Windows development uses WSL. See [local secret protection](docs/git-hooks.md).
 
 ## Structure
 

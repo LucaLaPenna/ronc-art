@@ -22,7 +22,11 @@
     "test:browser:install": "playwright install chromium webkit",
     "test:browser:report": "playwright show-report",
     "build:production": "node scripts/buildProduction.mjs",
-    "test:release": "node --test tests/release/*.test.mjs"
+    "test:release": "node --test tests/release/*.test.mjs",
+    "prepare": "sh scripts/installGitHooks.sh --hooks-only",
+    "hooks:install": "sh scripts/installGitHooks.sh",
+    "secrets:scan": "sh scripts/scanSecrets.sh history",
+    "test:hooks": "python3 tests/hooks/test_git_hooks.py"
   },
   "dependencies": {
     "astro": "7.4.14"
