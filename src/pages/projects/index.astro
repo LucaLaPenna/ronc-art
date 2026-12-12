@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/gallery/ProjectCard.astro';
-const indoor = projects.filter((project) => /interior|indoor/i.test(project.category));
-const outdoor = projects.filter((project) => !/interior|indoor/i.test(project.category));
+const indoor = projects.filter((project) =>
+  /interior|indoor/i.test(project.category),
+);
+const outdoor = projects.filter(
+  (project) => !/interior|indoor/i.test(project.category),
+);
 import { projects } from '../../data/projects';
 ---
 
@@ -18,17 +22,37 @@ import { projects } from '../../data/projects';
           <p>Contact us to discuss examples of our work.</p>
         ) : (
           <div class="project-groups">
-            <section id="indoor" class="project-group" aria-labelledby="indoor-heading">
+            <section
+              id="indoor"
+              class="project-group"
+              aria-labelledby="indoor-heading"
+            >
               <h2 id="indoor-heading">Indoor projects</h2>
               {indoor.length ? (
-                <div class="project-grid">{indoor.map((project) => <ProjectCard project={project} />)}</div>
-              ) : <p>Indoor project photographs are coming soon.</p>}
+                <div class="project-grid">
+                  {indoor.map((project) => (
+                    <ProjectCard project={project} />
+                  ))}
+                </div>
+              ) : (
+                <p>Indoor project photographs are coming soon.</p>
+              )}
             </section>
-            <section id="outdoor" class="project-group" aria-labelledby="outdoor-heading">
+            <section
+              id="outdoor"
+              class="project-group"
+              aria-labelledby="outdoor-heading"
+            >
               <h2 id="outdoor-heading">Outdoor projects</h2>
               {outdoor.length ? (
-                <div class="project-grid">{outdoor.map((project) => <ProjectCard project={project} />)}</div>
-              ) : <p>Outdoor project photographs are coming soon.</p>}
+                <div class="project-grid">
+                  {outdoor.map((project) => (
+                    <ProjectCard project={project} />
+                  ))}
+                </div>
+              ) : (
+                <p>Outdoor project photographs are coming soon.</p>
+              )}
             </section>
           </div>
         )
@@ -39,8 +63,13 @@ import { projects } from '../../data/projects';
 </BaseLayout>
 
 <style>
-  .project-groups { display: grid; gap: 3rem; }
-  .project-group { scroll-margin-top: 6rem; }
+  .project-groups {
+    display: grid;
+    gap: 3rem;
+  }
+  .project-group {
+    scroll-margin-top: 6rem;
+  }
   .project-grid {
     display: grid;
     gap: 2rem;

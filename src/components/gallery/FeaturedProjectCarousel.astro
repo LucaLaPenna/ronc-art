@@ -41,7 +41,11 @@ const slides = projects.flatMap((project) => {
         ))}
       </div>
       <div class="featured-controls" hidden>
-        <div class="featured-dots" role="group" aria-label="Choose project photo">
+        <div
+          class="featured-dots"
+          role="group"
+          aria-label="Choose project photo"
+        >
           {slides.map(({ project }, index) => (
             <button
               type="button"
@@ -54,9 +58,27 @@ const slides = projects.flatMap((project) => {
           ))}
         </div>
         <div class="featured-actions">
-          <button type="button" data-featured-previous aria-label="Previous project photo">Previous</button>
-          <button type="button" data-featured-toggle aria-label="Pause slideshow">Pause</button>
-          <button type="button" data-featured-next aria-label="Next project photo">Next</button>
+          <button
+            type="button"
+            data-featured-previous
+            aria-label="Previous project photo"
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            data-featured-toggle
+            aria-label="Pause slideshow"
+          >
+            Pause
+          </button>
+          <button
+            type="button"
+            data-featured-next
+            aria-label="Next project photo"
+          >
+            Next
+          </button>
         </div>
         <span class="sr-only" data-featured-position aria-live="off">
           1 of {slides.length}
@@ -75,20 +97,23 @@ const slides = projects.flatMap((project) => {
     const slides = Array.from(
       gallery.querySelectorAll<HTMLAnchorElement>('[data-featured-slide]'),
     );
-    const dots = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-featured-dot]'));
+    const dots = Array.from(
+      gallery.querySelectorAll<HTMLButtonElement>('[data-featured-dot]'),
+    );
     const position = gallery.querySelector<HTMLElement>(
       '[data-featured-position]',
     );
     const controls = gallery.querySelector<HTMLElement>('.featured-controls');
-    const toggle = gallery.querySelector<HTMLButtonElement>('[data-featured-toggle]');
-    const previous = gallery.querySelector<HTMLButtonElement>('[data-featured-previous]');
-    const next = gallery.querySelector<HTMLButtonElement>('[data-featured-next]');
-    if (
-      track &&
-      position &&
-      controls &&
-      slides.length > 1
-    ) {
+    const toggle = gallery.querySelector<HTMLButtonElement>(
+      '[data-featured-toggle]',
+    );
+    const previous = gallery.querySelector<HTMLButtonElement>(
+      '[data-featured-previous]',
+    );
+    const next = gallery.querySelector<HTMLButtonElement>(
+      '[data-featured-next]',
+    );
+    if (track && position && controls && slides.length > 1) {
       const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
       );
@@ -104,7 +129,10 @@ const slides = projects.flatMap((project) => {
       const updateToggle = () => {
         if (toggle) {
           toggle.textContent = playing ? 'Pause' : 'Play';
-          toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+          toggle.setAttribute(
+            'aria-label',
+            playing ? 'Pause slideshow' : 'Play slideshow',
+          );
         }
       };
       const schedule = () => {
@@ -147,12 +175,20 @@ const slides = projects.flatMap((project) => {
         updateToggle();
         schedule();
       });
-      previous?.addEventListener('click', () => { pause(); goTo(selected - 1); });
-      next?.addEventListener('click', () => { pause(); goTo(selected + 1); });
-      dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      previous?.addEventListener('click', () => {
         pause();
-        goTo(index);
-      }));
+        goTo(selected - 1);
+      });
+      next?.addEventListener('click', () => {
+        pause();
+        goTo(selected + 1);
+      });
+      dots.forEach((dot, index) =>
+        dot.addEventListener('click', () => {
+          pause();
+          goTo(index);
+        }),
+      );
       track.addEventListener('pointerdown', pause);
       track.addEventListener('wheel', pause, { passive: true });
       track.addEventListener('scroll', update, { passive: true });
@@ -242,8 +278,20 @@ const slides = projects.flatMap((project) => {
     justify-content: center;
     gap: 0.75rem;
   }
-  .featured-actions { display: flex; gap: 0.5rem; pointer-events: auto; }
-  .featured-actions button { min-height: 32px; padding: 0.25rem 0.6rem; border: 1px solid currentColor; border-radius: 4px; background: var(--color-black); color: white; cursor: pointer; }
+  .featured-actions {
+    display: flex;
+    gap: 0.5rem;
+    pointer-events: auto;
+  }
+  .featured-actions button {
+    min-height: 32px;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: var(--color-black);
+    color: white;
+    cursor: pointer;
+  }
   .featured-dots {
     display: flex;
     align-items: center;
@@ -259,11 +307,19 @@ const slides = projects.flatMap((project) => {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(255 255 255 / 85%) 0 4px, transparent 5px);
+    background: radial-gradient(
+      circle,
+      rgb(255 255 255 / 85%) 0 4px,
+      transparent 5px
+    );
     box-shadow: none;
   }
-  .featured-dots .featured-dot[aria-current="true"] {
-    background: radial-gradient(circle, var(--color-bronze, #ad8960) 0 5px, transparent 6px);
+  .featured-dots .featured-dot[aria-current='true'] {
+    background: radial-gradient(
+      circle,
+      var(--color-bronze, #ad8960) 0 5px,
+      transparent 6px
+    );
   }
   .sr-only {
     position: absolute;

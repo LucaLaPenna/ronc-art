@@ -5,13 +5,21 @@
     <div class="project-categories">
       <a class="category" href="/projects/#indoor">
         <span class="category-number">01 / Interior</span>
-        <span class="category-title">Indoor projects <span aria-hidden="true">↗</span></span>
-        <span class="category-description">Renovations, interiors and finishing work</span>
+        <span class="category-title"
+          >Indoor projects <span aria-hidden="true">↗</span></span
+        >
+        <span class="category-description"
+          >Renovations, interiors and finishing work</span
+        >
       </a>
       <a class="category" href="/projects/#outdoor">
         <span class="category-number">02 / Exterior</span>
-        <span class="category-title">Outdoor projects <span aria-hidden="true">↗</span></span>
-        <span class="category-description">Patios, exteriors and property improvements</span>
+        <span class="category-title"
+          >Outdoor projects <span aria-hidden="true">↗</span></span
+        >
+        <span class="category-description"
+          >Patios, exteriors and property improvements</span
+        >
       </a>
     </div>
   </div>
@@ -35,9 +43,16 @@
     text-decoration: none;
     transition: color 180ms ease;
   }
-  .category:first-child { border-right: 1px solid var(--color-stone); }
-  .category:hover { color: var(--color-olive); }
-  .category:focus-visible { outline: 2px solid var(--color-olive); outline-offset: -4px; }
+  .category:first-child {
+    border-right: 1px solid var(--color-stone);
+  }
+  .category:hover {
+    color: var(--color-olive);
+  }
+  .category:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: -4px;
+  }
   .category-number {
     font-size: 0.75rem;
     letter-spacing: 0.14em;
@@ -53,14 +68,30 @@
     line-height: 1.2;
     font-weight: 500;
   }
-  .category-title span { font-size: 0.85em; transition: transform 180ms ease; }
-  .category:hover .category-title span { transform: translate(3px, -3px); }
-  .category-description { font-size: 0.95rem; line-height: 1.5; }
+  .category-title span {
+    font-size: 0.85em;
+    transition: transform 180ms ease;
+  }
+  .category:hover .category-title span {
+    transform: translate(3px, -3px);
+  }
+  .category-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
   @media (max-width: 600px) {
-    .project-categories { grid-template-columns: 1fr; }
-    .category:first-child { border-right: 0; border-bottom: 1px solid var(--color-stone); }
+    .project-categories {
+      grid-template-columns: 1fr;
+    }
+    .category:first-child {
+      border-right: 0;
+      border-bottom: 1px solid var(--color-stone);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .category, .category-title span { transition: none; }
+    .category,
+    .category-title span {
+      transition: none;
+    }
   }
 </style>

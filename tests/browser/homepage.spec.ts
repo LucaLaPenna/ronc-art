@@ -32,7 +32,7 @@ test('page fits the viewport and has a visible keyboard skip link', async ({
 test('services navigation resolves to a real section', async ({ page }) => {
   await page.goto('/');
   const servicesLink = page.locator('a[href="/#services"]:visible');
-  if (await servicesLink.count() === 0) {
+  if ((await servicesLink.count()) === 0) {
     await page.getByText('Menu', { exact: false }).first().click();
   }
   await servicesLink.first().click();

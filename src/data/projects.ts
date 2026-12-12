@@ -27,7 +27,10 @@ export interface Project {
 
 // Media is served from CloudFront when PUBLIC_MEDIA_BASE_URL is configured.
 // The fallback preserves local development paths until the CDN is provisioned.
-const mediaBase = (import.meta.env?.PUBLIC_MEDIA_BASE_URL ?? '').replace(/\/$/, '');
+const mediaBase = (import.meta.env?.PUBLIC_MEDIA_BASE_URL ?? '').replace(
+  /\/$/,
+  '',
+);
 const media = (path: string) => `${mediaBase}${path}`;
 
 // Add only approved, genuine completed projects.
