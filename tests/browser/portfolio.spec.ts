@@ -62,6 +62,9 @@ test('project photos and silent videos are browsable without downloading video o
   await expect(
     slide.getByRole('button', { name: 'Forward 10 seconds' }),
   ).toBeVisible();
+  await expect(
+    slide.getByRole('slider', { name: 'Video position' }),
+  ).toBeVisible();
   await next.click();
   await expect(gallery.getByRole('status')).toHaveText('7 of 7');
   await expect
