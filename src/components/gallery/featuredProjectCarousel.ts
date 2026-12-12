@@ -13,9 +13,10 @@ if (gallery) {
   const controls = gallery.querySelector<HTMLElement>('.featured-controls');
   if (track && position && controls && slides.length > 1) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // Slow rotation keeps the hero calm; it stops for good once the visitor
-    // scrolls, swipes or picks a photo, since they have started exploring.
-    const rotationIntervalMs = 30_000;
+    // Rotates every 6 seconds, including while the page scrolls, so visitors
+    // see more than one photo. It stops for good once the visitor swipes,
+    // uses the arrow keys or picks a photo, since they have taken control.
+    const rotationIntervalMs = 6_000;
     let selected = 0;
     let playing = !reducedMotion.matches;
     let hovered = false;
@@ -94,7 +95,6 @@ if (gallery) {
       }
     });
     document.addEventListener('visibilitychange', schedule);
-    window.addEventListener('scroll', pause, { once: true, passive: true });
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) pause();
     });
