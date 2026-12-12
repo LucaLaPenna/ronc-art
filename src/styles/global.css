@@ -1,4 +1,5 @@
 @import './variables.css';
+@import './controls.css';
 
 * {
   box-sizing: border-box;
@@ -6,6 +7,8 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 html::-webkit-scrollbar {
   display: none;
@@ -15,17 +18,30 @@ body {
   background: var(--color-ivory);
   color: var(--color-text);
   font-family: var(--font-body);
+  font-weight: var(--weight-regular);
   line-height: 1.65;
   padding-bottom: calc(65px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+}
+/* Form controls ignore the page font by default, which made the submit
+   button render in a third typeface. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 h1,
 h2,
 h3 {
   margin: 0 0 1rem;
   font-family: var(--font-heading);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 h1 {
   font-size: clamp(2.5rem, 8vw, 5.5rem);
@@ -37,8 +53,27 @@ h2 {
 h3 {
   font-size: 1.5rem;
 }
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+strong,
+b {
+  font-weight: var(--weight-strong);
+}
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  transition: text-decoration-color 160ms ease;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+::selection {
+  background: color-mix(in oklab, var(--color-bronze) 40%, transparent);
 }
 :focus-visible {
   outline: 3px solid currentColor;
@@ -55,17 +90,12 @@ img {
 .section {
   padding-block: var(--section-space);
 }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  background: var(--color-bronze);
-  border-radius: 999px;
-  color: var(--color-black);
-  padding: 0.8rem 1.4rem;
-  font-weight: 650;
-  text-decoration: none;
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-olive-ink);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -84,17 +114,9 @@ img {
   }
 }
 
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-olive-ink);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal].is-revealed {
-    animation: reveal 650ms ease-out both;
+    animation: reveal 650ms var(--ease-out) both;
   }
   @keyframes reveal {
     from {

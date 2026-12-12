@@ -1,0 +1,132 @@
+/* Shared buttons, form fields and disclosures. Each direction changes the
+   look through the tokens in variables.css rather than here. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-size: 0.95rem;
+  font-weight: var(--weight-strong);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+/* A small arrow that slides forward on hover gives every call to action
+   the same quiet affordance. */
+.button::after {
+  content: '→';
+  transition: transform 200ms var(--ease-out);
+}
+.button:hover {
+  background: var(--button-hover-bg);
+}
+.button:hover::after {
+  transform: translateX(3px);
+}
+.button:active {
+  transform: translateY(1px);
+}
+.button:focus-visible {
+  outline: 3px solid var(--color-olive-ink);
+  outline-offset: 3px;
+}
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.button:disabled::after {
+  transform: none;
+}
+.button-secondary {
+  background: transparent;
+  border-color: var(--button-secondary-border);
+  color: var(--button-secondary-fg);
+}
+.button-secondary:hover {
+  background: color-mix(
+    in oklab,
+    var(--button-secondary-border) 12%,
+    transparent
+  );
+}
+.button-plain::after {
+  content: none;
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  /* Olive keeps the field edge above the 3:1 non-text contrast minimum. */
+  border: 1px solid var(--color-olive);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-text);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.field::placeholder {
+  color: color-mix(in oklab, var(--color-text) 55%, transparent);
+}
+.field:hover {
+  border-color: var(--color-olive-ink);
+}
+.field:focus-visible {
+  outline: none;
+  border-color: var(--color-olive-ink);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-olive) 35%, transparent);
+}
+input[type='checkbox'] {
+  accent-color: var(--color-olive-ink);
+}
+
+/* Disclosures use a plus that turns into a minus instead of the browser's
+   triangle, which looked different in every browser. */
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+  list-style: none;
+}
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure > summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 1.4em;
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  color: var(--color-olive-ink);
+  transition: transform 200ms var(--ease-out);
+}
+.disclosure[open] > summary::after {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::after,
+  .disclosure > summary::after {
+    transition: none;
+  }
+}
