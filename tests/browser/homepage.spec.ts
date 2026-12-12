@@ -60,3 +60,29 @@ test('page is centred and still scrolls without a scrollbar gutter', async ({
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(0);
 });
+
+test('hero shows the title over the photos and leads to services, area and free quote', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const hero = page.locator('section.hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
+  await expect(
+    hero.getByRole('region', { name: 'Completed work', exact: true }),
+  ).toBeVisible();
+  const cue = hero.getByRole('link', { name: /See what we do/ });
+  await expect(cue).toHaveAttribute('href', '#services');
+  const order = await page.evaluate(() =>
+    ['services', 'service-area', 'contact'].map((id) =>
+      Array.from(document.querySelectorAll('section[id]')).findIndex(
+        (section) => section.id === id,
+      ),
+    ),
+  );
+  expect(order[0]).toBeLessThan(order[1]);
+  expect(order[1]).toBeLessThan(order[2]);
+  await expect(page.locator('#services')).toContainText(
+    'Free site visit and quote',
+  );
+  await expect(page.locator('#contact')).toContainText(/free site visit/i);
+});

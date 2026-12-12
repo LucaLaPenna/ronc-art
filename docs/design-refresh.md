@@ -13,3 +13,11 @@ The production build removes emitted `concept-*.webp` assets and rejects
 HTML containing concept references or preview labels. The existing approval
 file and gated AWS preview and production workflows are unchanged.
 No AWS resources or DNS changes are necessary for local review.
+
+## Photo-led hero
+
+The homepage opens with the business name and heading over a full-width
+carousel of genuine finished-work photographs, then "See what we do" leads to
+services, the service area and the free site visit offer. Slide order follows
+the photos marked `featured` in `src/data/projects.ts`; put the strongest first.
+Headings use a locally available serif stack; no remote fonts are loaded.

@@ -4,7 +4,7 @@ export const questions = [
   {
     question: 'Can I get a free quote?',
     answer:
-      'Yes, we offer free quotes. Get in touch to discuss your project and arrange a quotation.',
+      'Yes, we offer free quotes. We visit to see the job and give you a price at no charge. Get in touch to arrange a visit.',
   },
   {
     question: 'What areas do you cover?',

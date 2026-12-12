@@ -4,11 +4,12 @@ The owner supplied the patio photographs and videos in this chat and selected
 the finished patio cover for the website. The project is at
 `/projects/patio-and-paths/`, linked from the homepage images and portfolio.
 
-The homepage uses two genuine finished-work images below the quotation and
-services links. Images change every six seconds. Arrows, keyboard navigation,
-touch interaction and mouse-wheel interaction stop automatic rotation until
-the visitor chooses Play slideshow. Hover, keyboard focus and a hidden browser
-tab suspend rotation. Reduced-motion preferences disable it initially.
+The homepage hero shows two genuine finished-work images full width behind the
+main heading. Images change every 30 seconds. Scrolling the page, swiping,
+mouse-wheel interaction, the slide dots or keyboard arrows stop automatic
+rotation for the rest of the visit. There is no play or pause button, at the
+owner's request. Hover, keyboard focus and a hidden browser tab suspend
+rotation. Reduced-motion preferences disable it.
 
 The project page contains five photographs and two silent, user-controlled
 videos. Arrow buttons, horizontal swiping and keyboard arrows/Home/End browse

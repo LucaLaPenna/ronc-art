@@ -11,6 +11,11 @@ describe('Ronc Art business content', () => {
     expect(about.join(' ')).toContain('building business');
   });
 
+  it('states the owner-confirmed free site visit and quote', () => {
+    expect(business.quote.label).toBe('Free site visit and quote');
+    expect(business.quote.summary).toMatch(/no charge/);
+  });
+
   it('includes general building and flooring without advertising withdrawn or excluded trades', () => {
     const names = services.map((service) => service.name);
     expect(names).toContain('General building');

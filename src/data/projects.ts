@@ -34,6 +34,8 @@ const mediaBase = (import.meta.env?.PUBLIC_MEDIA_BASE_URL ?? '').replace(
 const media = (path: string) => `${mediaBase}${path}`;
 
 // Add only approved, genuine completed projects.
+// The order of photos marked featured sets the homepage carousel order:
+// put the strongest photo first.
 export const projects: readonly Project[] = [
   {
     slug: 'patio-and-paths',

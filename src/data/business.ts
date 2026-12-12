@@ -11,6 +11,11 @@ export const business = {
     phone: '+44 7753 174676',
     alternativePhone: '+44 7935 809176',
   },
+  quote: {
+    label: 'Free site visit and quote',
+    summary:
+      'We visit, look at the job with you and give you a price, at no charge.',
+  },
   social: {
     instagram: 'https://www.instagram.com/ronc_art2/',
     tiktok: 'https://www.tiktok.com/@giusepperonca7',

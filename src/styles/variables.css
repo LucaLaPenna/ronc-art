@@ -6,7 +6,9 @@
   --color-stone: #d4c9b8;
   --color-ivory: #f5f3ee;
   --color-text: #242722;
-  --font-heading: system-ui, sans-serif;
+  --font-heading:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
+    serif;
   --font-body: system-ui, sans-serif;
   --content-width: 1200px;
   --section-space: clamp(3rem, 7vw, 6rem);

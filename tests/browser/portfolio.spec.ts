@@ -87,7 +87,7 @@ test('homepage photo carousel respects reduced motion and manual overrides', asy
   await expect(page).toHaveURL(/\/projects\/patio-and-paths\/$/);
 });
 
-test('homepage carousel advances automatically then stays paused after manual navigation', async ({
+test('homepage carousel advances every 30 seconds then stops after manual navigation', async ({
   page,
 }) => {
   await page.clock.install();
@@ -97,21 +97,32 @@ test('homepage carousel advances automatically then stays paused after manual na
     name: 'Completed work',
     exact: true,
   });
-  await page.clock.runFor(7200);
-  await expect(carousel.locator('[data-featured-position]')).toHaveText(
-    '2 of 2',
-  );
-  await carousel.getByRole('button', { name: 'Next project photo' }).click();
+  const position = carousel.locator('[data-featured-position]');
+  await page.clock.runFor(20_000);
+  await expect(position).toHaveText('1 of 2');
+  await page.clock.runFor(11_000);
+  await expect(position).toHaveText('2 of 2');
+  await carousel.getByRole('button', { name: /photo 1$/ }).click();
   await page.clock.runFor(1200);
-  await expect(carousel.locator('[data-featured-position]')).toHaveText(
-    '1 of 2',
-  );
+  await expect(position).toHaveText('1 of 2');
   await page.mouse.move(0, 0);
-  await page.clock.runFor(13000);
-  await expect(carousel.locator('[data-featured-position]')).toHaveText(
-    '1 of 2',
-  );
+  await page.clock.runFor(62_000);
+  await expect(position).toHaveText('1 of 2');
   await expect(
-    carousel.getByRole('button', { name: 'Play slideshow', exact: true }),
-  ).toBeVisible();
+    carousel.getByRole('button', { name: /slideshow/i }),
+  ).toHaveCount(0);
+});
+
+test('homepage carousel stops rotating once the visitor scrolls the page', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto('/');
+  await page.mouse.move(0, 0);
+  const position = page
+    .getByRole('region', { name: 'Completed work', exact: true })
+    .locator('[data-featured-position]');
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await page.clock.runFor(62_000);
+  await expect(position).toHaveText('1 of 2');
 });

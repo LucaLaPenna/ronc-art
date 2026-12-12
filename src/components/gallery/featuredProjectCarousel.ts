@@ -11,15 +11,11 @@ if (gallery) {
     '[data-featured-position]',
   );
   const controls = gallery.querySelector<HTMLElement>('.featured-controls');
-  const toggle = gallery.querySelector<HTMLButtonElement>(
-    '[data-featured-toggle]',
-  );
-  const previous = gallery.querySelector<HTMLButtonElement>(
-    '[data-featured-previous]',
-  );
-  const next = gallery.querySelector<HTMLButtonElement>('[data-featured-next]');
   if (track && position && controls && slides.length > 1) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Slow rotation keeps the hero calm; it stops for good once the visitor
+    // scrolls, swipes or picks a photo, since they have started exploring.
+    const rotationIntervalMs = 30_000;
     let selected = 0;
     let playing = !reducedMotion.matches;
     let hovered = false;
@@ -29,19 +25,10 @@ if (gallery) {
       if (timer) clearInterval(timer);
       timer = undefined;
     };
-    const updateToggle = () => {
-      if (toggle) {
-        toggle.textContent = playing ? 'Pause' : 'Play';
-        toggle.setAttribute(
-          'aria-label',
-          playing ? 'Pause slideshow' : 'Play slideshow',
-        );
-      }
-    };
     const schedule = () => {
       stopTimer();
       if (playing && !hovered && !focused && !document.hidden) {
-        timer = setInterval(() => goTo(selected + 1), 6000);
+        timer = setInterval(() => goTo(selected + 1), rotationIntervalMs);
       }
     };
     const goTo = (index: number) => {
@@ -53,7 +40,6 @@ if (gallery) {
     };
     const pause = () => {
       playing = false;
-      updateToggle();
       schedule();
     };
     const update = () => {
@@ -73,19 +59,6 @@ if (gallery) {
         slide.tabIndex = index === selected ? 0 : -1;
       });
     };
-    toggle?.addEventListener('click', () => {
-      playing = !playing;
-      updateToggle();
-      schedule();
-    });
-    previous?.addEventListener('click', () => {
-      pause();
-      goTo(selected - 1);
-    });
-    next?.addEventListener('click', () => {
-      pause();
-      goTo(selected + 1);
-    });
     dots.forEach((dot, index) =>
       dot.addEventListener('click', () => {
         pause();
@@ -121,6 +94,7 @@ if (gallery) {
       }
     });
     document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('scroll', pause, { once: true, passive: true });
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) pause();
     });
@@ -132,7 +106,6 @@ if (gallery) {
       update();
     }).observe(track);
     controls.hidden = false;
-    updateToggle();
     update();
     schedule();
   }

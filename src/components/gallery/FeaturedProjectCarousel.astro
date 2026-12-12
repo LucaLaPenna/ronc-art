@@ -57,29 +57,6 @@ const slides = projects.flatMap((project) => {
             />
           ))}
         </div>
-        <div class="featured-actions">
-          <button
-            type="button"
-            data-featured-previous
-            aria-label="Previous project photo"
-          >
-            Previous
-          </button>
-          <button
-            type="button"
-            data-featured-toggle
-            aria-label="Pause slideshow"
-          >
-            Pause
-          </button>
-          <button
-            type="button"
-            data-featured-next
-            aria-label="Next project photo"
-          >
-            Next
-          </button>
-        </div>
         <span class="sr-only" data-featured-position aria-live="off">
           1 of {slides.length}
         </span>
@@ -94,8 +71,6 @@ const slides = projects.flatMap((project) => {
 
 <style>
   .featured-gallery {
-    max-width: 1440px;
-    margin: 0 auto;
     text-align: left;
   }
   .featured-track {
@@ -118,7 +93,7 @@ const slides = projects.flatMap((project) => {
   img {
     display: block;
     width: 100%;
-    height: clamp(300px, 56vw, 660px);
+    height: var(--hero-height, clamp(300px, 56vw, 660px));
     object-fit: cover;
     object-position: center 65%;
   }
@@ -134,20 +109,6 @@ const slides = projects.flatMap((project) => {
     justify-content: center;
     gap: 0.75rem;
   }
-  .featured-actions {
-    display: flex;
-    gap: 0.5rem;
-    pointer-events: auto;
-  }
-  .featured-actions button {
-    min-height: 32px;
-    padding: 0.25rem 0.6rem;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    background: var(--color-black);
-    color: white;
-    cursor: pointer;
-  }
   .featured-dots {
     display: flex;
     align-items: center;
@@ -158,23 +119,23 @@ const slides = projects.flatMap((project) => {
   .featured-dots .featured-dot {
     min-width: 0;
     min-height: 0;
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: 0;
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      rgb(255 255 255 / 85%) 0 4px,
-      transparent 5px
+      rgb(255 255 255 / 70%) 0 3px,
+      transparent 3.5px
     );
     box-shadow: none;
   }
   .featured-dots .featured-dot[aria-current='true'] {
     background: radial-gradient(
       circle,
-      var(--color-bronze, #ad8960) 0 5px,
-      transparent 6px
+      var(--color-ivory) 0 3.5px,
+      transparent 4px
     );
   }
   .sr-only {
