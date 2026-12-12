@@ -25,3 +25,11 @@ Implementation: add adversarial release/provenance tests and validation helpers;
 replace production workflow; consolidate planning environment and OIDC subject;
 write exact bootstrap, release, rollback and private apply instructions; run the
 repository checks and independent security review before opening the PR.
+
+## Update: automated apply gate
+
+The owner asked for releases to be fully automated with Terraform apply as the
+only manual gate. Delivery now uses an unreviewed `production` environment, and
+each release plans infrastructure, then applies changes only after approval in
+`production-infrastructure`, whose apply role is unreachable from other jobs.
+Plans are encrypted before upload and never printed, because the repository is public.

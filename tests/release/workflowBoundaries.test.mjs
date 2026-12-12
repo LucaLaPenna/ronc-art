@@ -8,12 +8,13 @@ for (const name of ['production', 'preview']) {
     assert.match(workflow, /workflow_dispatch:/);
     assert.doesNotMatch(workflow, /pull_request_target:|workflow_run:/);
     const guards = workflow.match(/^ {4}if:.*$/gm);
-    assert.equal(guards.length, 2);
+    assert.equal(guards.length, name === 'production' ? 4 : 2);
     for (const guard of guards) {
       assert.ok(guard.includes("github.repository == 'LucaLaPenna/ronc-art'"));
-      assert.ok(guard.includes("github.ref == 'refs/heads/main'"));
       if (name === 'production') {
         assert.ok(guard.includes("startsWith(github.ref, 'refs/tags/v')"));
+      } else {
+        assert.ok(guard.includes("github.ref == 'refs/heads/main'"));
       }
     }
     assert.match(workflow, new RegExp(`environment: ${name}`));
@@ -36,7 +37,8 @@ test('production release builds have no AWS and rollback never rebuilds', async 
   const workflow = await readFile('.github/workflows/production.yml', 'utf8');
   assert.match(workflow, /release:\s+types: \[published\]/);
   assert.doesNotMatch(workflow, /release_sha|pull_request:|^ {2}push:/m);
-  const [prepare, deploy] = workflow.split('\n  deploy:');
+  const [prepare, infrastructure] = workflow.split('\n  infrastructure-plan:');
+  const deploy = workflow.split('\n  deploy:')[1];
   assert.doesNotMatch(prepare, /id-token:|secrets\.|environment:/);
   assert.match(prepare, /if: github.event_name == 'release'/);
   assert.match(prepare, /retention-days: 90/);
@@ -47,9 +49,29 @@ test('production release builds have no AWS and rollback never rebuilds', async 
       deploy.indexOf('aws s3 sync production-build "'),
   );
   assert.match(deploy, /aws s3 cp production-build .*--recursive/);
-  const plan = await readFile('.github/workflows/production-plan.yml', 'utf8');
+  const [plan, apply] = infrastructure.split('\n  infrastructure-apply:');
   assert.match(plan, /environment: production\n/);
-  assert.doesNotMatch(plan, /environment: production-plan|terraform .*apply/);
+  assert.match(plan, /if: .*github.event_name == 'release'/);
+  assert.doesNotMatch(plan, /APPLY|terraform .*apply/);
+  assert.match(apply, /environment: production-infrastructure\n/);
+  assert.match(apply, /outputs.changes == 'true'/);
+  assert.match(apply, /role\/ronc-art-production-apply/);
+  assert.ok(
+    apply.indexOf('node scripts/releaseDelivery.mjs') <
+      apply.indexOf('role-to-assume:'),
+  );
+  assert.match(apply, /\[\[ "\$RECHECK_SHA" == "\$RELEASE_SHA" \]\]/);
+  assert.doesNotMatch(deploy, /APPLY_ROLE|production-infrastructure/);
+  assert.match(deploy, /!cancelled\(\) && !failure\(\)/);
+  const readiness = await readFile(
+    '.github/workflows/production-plan.yml',
+    'utf8',
+  );
+  assert.match(readiness, /environment: production\n/);
+  assert.doesNotMatch(
+    readiness,
+    /environment: production-plan|terraform .*apply/,
+  );
 });
 
 test('PR checks do not receive deployment environments or OIDC permission', async () => {
@@ -64,4 +86,17 @@ test('PR checks do not receive deployment environments or OIDC permission', asyn
     assert.match(workflow, /pull_request:/);
     assert.doesNotMatch(workflow, /id-token:|environment:|secrets\./);
   }
+});
+
+test('release Terraform never prints or uploads plans in clear text', async () => {
+  const script = await readFile('scripts/releaseInfrastructure.sh', 'utf8');
+  for (const command of script.match(/terraform -chdir(?:\\\n|[^\n])*/g)) {
+    assert.match(command, /> "\$private\/[a-z.]+"/, command);
+  }
+  assert.match(script, /-pass env:TF_PLAN_PASSPHRASE/);
+  assert.match(script, /select\(.change.actions/);
+  assert.doesNotMatch(
+    script,
+    /set -x|-auto-approve|\.change\.(?:after|before)/,
+  );
 });

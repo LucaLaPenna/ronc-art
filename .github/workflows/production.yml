@@ -75,9 +75,149 @@ jobs:
           retention-days: 90
           overwrite: false
 
-  deploy:
+  # Release-only: plan infrastructure from the release commit. Plans never leave
+  # the runner unencrypted and logs show only resource addresses and actions.
+  infrastructure-plan:
     needs: prepare
-    if: github.repository == 'LucaLaPenna/ronc-art' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true' && ((github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    if: github.repository == 'LucaLaPenna/ronc-art' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true' && github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v')
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+    env:
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      PLAN_ROLE: ${{ secrets.AWS_TERRAFORM_PLAN_ROLE_ARN }}
+      TF_IN_AUTOMATION: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.4
+          terraform_wrapper: false
+      - name: Prepare private configuration
+        env:
+          GITHUB_OIDC_PROVIDER_ARN: ${{ secrets.GITHUB_OIDC_PROVIDER_ARN }}
+          GITHUB_PRODUCTION_OIDC_SUBJECT: ${{ secrets.GITHUB_PRODUCTION_OIDC_SUBJECT }}
+          TF_PRODUCTION_CONFIG_JSON: ${{ secrets.TF_PRODUCTION_CONFIG_JSON }}
+          SES_SENDER_EMAIL: ${{ secrets.SES_SENDER_EMAIL }}
+          SES_RECIPIENT_EMAIL: ${{ secrets.SES_RECIPIENT_EMAIL }}
+          PRODUCTION_ENABLED: ${{ vars.PRODUCTION_DEPLOYMENT_ENABLED }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
+          [[ "$TF_STATE_BUCKET" == "ronc-art-terraform-state-$AWS_ACCOUNT_ID" ]]
+          [[ "$PLAN_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-production-plan" ]]
+          mkdir "$RUNNER_TEMP/production-plan"
+          node scripts/preparePlanConfig.mjs "$RUNNER_TEMP/production-plan/production.tfvars.json"
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_PLAN_ROLE_ARN }}
+          aws-region: eu-west-2
+          allowed-account-ids: ${{ secrets.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 1800
+          mask-aws-account-id: true
+      - name: Plan, scan and encrypt infrastructure changes
+        id: plan
+        env:
+          TF_PLAN_PASSPHRASE: ${{ secrets.TF_PLAN_PASSPHRASE }}
+        run: bash scripts/releaseInfrastructure.sh plan
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.plan.outputs.changes == 'true'
+        with:
+          name: infrastructure-plan
+          path: ${{ runner.temp }}/encrypted-plan/
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: false
+      - name: Remove private plan material
+        if: ${{ always() }}
+        run: rm -rf -- "$RUNNER_TEMP/production-plan" "$RUNNER_TEMP/encrypted-plan" infrastructure/.terraform
+
+  # The only manual gate: production-infrastructure requires reviewer approval
+  # and is skipped entirely when the release has no infrastructure changes.
+  infrastructure-apply:
+    needs: [prepare, infrastructure-plan]
+    if: github.repository == 'LucaLaPenna/ronc-art' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true' && github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v') && needs.infrastructure-plan.outputs.changes == 'true'
+    environment: production-infrastructure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      APPLY_ROLE: ${{ secrets.AWS_TERRAFORM_APPLY_ROLE_ARN }}
+      TF_IN_AUTOMATION: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      # Approval may come days later: the release, tag, ancestry and CI must
+      # still hold before apply credentials are requested.
+      - name: Recheck release after infrastructure approval
+        id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/releaseDelivery.mjs
+      - name: Check out the approved release commit
+        env:
+          RELEASE_SHA: ${{ needs.prepare.outputs.sha }}
+          RECHECK_SHA: ${{ steps.recheck.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RECHECK_SHA" == "$RELEASE_SHA" ]]
+          git checkout --detach "$RELEASE_SHA"
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.4
+          terraform_wrapper: false
+      - name: Check protected target
+        run: |
+          set -euo pipefail
+          [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
+          [[ "$TF_STATE_BUCKET" == "ronc-art-terraform-state-$AWS_ACCOUNT_ID" ]]
+          [[ "$APPLY_ROLE" == "arn:aws:iam::$AWS_ACCOUNT_ID:role/ronc-art-production-apply" ]]
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: infrastructure-plan
+          path: ${{ runner.temp }}/encrypted-plan
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_APPLY_ROLE_ARN }}
+          aws-region: eu-west-2
+          allowed-account-ids: ${{ secrets.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 1800
+          mask-aws-account-id: true
+      - name: Apply the exact approved plan
+        env:
+          TF_PLAN_PASSPHRASE: ${{ secrets.TF_PLAN_PASSPHRASE }}
+        run: bash scripts/releaseInfrastructure.sh apply
+      - name: Remove private plan material
+        if: ${{ always() }}
+        run: rm -rf -- "$RUNNER_TEMP/production-plan" "$RUNNER_TEMP/encrypted-plan" infrastructure/.terraform
+
+  deploy:
+    needs: [prepare, infrastructure-plan, infrastructure-apply]
+    if: ${{ !cancelled() && !failure() && needs.prepare.result == 'success' && github.repository == 'LucaLaPenna/ronc-art' && vars.PRODUCTION_DEPLOYMENT_ENABLED == 'true' && ((github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
     environment: production
     runs-on: ubuntu-24.04
     timeout-minutes: 15

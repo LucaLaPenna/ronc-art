@@ -18,6 +18,7 @@ resource "aws_iam_role" "production_deploy" {
   })
 
   max_session_duration = 3600
+  permissions_boundary = "arn:aws:iam::${var.aws_account_id}:policy/ronc-art-workload-boundary"
 
   lifecycle {
     precondition {
