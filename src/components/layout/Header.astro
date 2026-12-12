@@ -106,6 +106,13 @@ import { navigation } from '../../data/navigation';
     text-underline-offset: 0.25rem;
   }
   @media (min-width: 800px) {
+    /* On larger screens the navigation stays in reach while scrolling;
+       phones already have the fixed contact bar. */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
     .header {
       display: flex;
       align-items: center;
