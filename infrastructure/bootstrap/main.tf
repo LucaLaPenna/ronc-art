@@ -38,7 +38,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "state" {
-  bucket        = "ronc-art-terraform-state-${var.aws_account_id}"
+  bucket        = "ronc-art-state"
   force_destroy = false
 
   lifecycle {

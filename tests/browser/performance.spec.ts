@@ -2,11 +2,12 @@ import { expect, test } from '@playwright/test';
 
 test('homepage stays within static asset and request budgets', async ({
   page,
+  baseURL,
 }) => {
   const responses = new Map<string, number>();
   const pending: Promise<void>[] = [];
   page.on('response', (response) => {
-    if (response.url().startsWith('http://127.0.0.1:4321/')) {
+    if (response.url().startsWith(`${baseURL}/`)) {
       pending.push(
         response.body().then((body) => {
           responses.set(response.url(), body.byteLength);

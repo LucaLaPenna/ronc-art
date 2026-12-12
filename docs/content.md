@@ -9,3 +9,5 @@ The owner supplied the logo, two telephone numbers, email and social profiles on
 The approximate service area is 15 miles from Cambridge city centre. The locally hosted schematic uses approximate settlement positions (Cambridge 52.205 N, 0.1225 E) from public geographic references: https://en.wikipedia.org/wiki/Cambridge and https://countrystatecity.org/country/united-kingdom/cambridgeshire . It is illustrative, not a driving-distance map; no map provider, external requests or trackers are required.
 
 Outstanding content: approved photographs of completed projects, and the business correspondence address. The owner confirms the business is not VAT registered. No invented testimonials or project photos.
+
+The owner confirmed in December 2026 that quotes include a free site visit. The wording lives in `business.quote` in `src/data/business.ts` and is reused by the services, service area, contact and FAQ sections.

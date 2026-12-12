@@ -1,7 +1,47 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { projects } from '../../src/data/projects';
 
 describe('approved portfolio content', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+  it('includes the patio cover, before photographs and playable local videos', () => {
+    const patio = projects.find(
+      (project) => project.slug === 'patio-and-paths',
+    );
+    expect(patio).toBeDefined();
+    expect(patio?.photos[0].src).toBe(
+      '/outdoor/001-patio/after/patio-finished.webp',
+    );
+    expect(
+      patio?.photos.filter((photo) => photo.alt.includes('before')).length,
+    ).toBe(3);
+    expect(patio?.videos).toHaveLength(2);
+    for (const video of patio?.videos ?? []) {
+      expect(video.src).toMatch(/^\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/);
+      expect(video.poster).toMatch(
+        /^\/outdoor\/001-patio\/after\/[a-z-]+\.webp$/,
+      );
+      expect(video.description.length).toBeGreaterThan(0);
+    }
+  });
+  it('prefixes media with the configured CDN base URL', async () => {
+    vi.stubEnv('PUBLIC_MEDIA_BASE_URL', 'https://media.example.net/');
+    vi.resetModules();
+    const { projects: cdnProjects } = await import('../../src/data/projects');
+    const patio = cdnProjects.find(
+      (project) => project.slug === 'patio-and-paths',
+    );
+    expect(patio?.photos[0].src).toBe(
+      'https://media.example.net/outdoor/001-patio/after/patio-finished.webp',
+    );
+    for (const video of patio?.videos ?? []) {
+      expect(video.src).toMatch(
+        /^https:\/\/media\.example\.net\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/,
+      );
+    }
+  });
   it('uses unique URL-safe project slugs', () => {
     const slugs = projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -19,7 +59,7 @@ describe('approved portfolio content', () => {
       }
       for (const photo of photos) {
         expect(photo.src).toMatch(
-          /^\/images\/projects\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/,
+          /^\/(?:indoor|outdoor)\/[a-zA-Z0-9/_-]+\.(webp|avif|jpg|jpeg|png)$/,
         );
         expect(photo.alt.trim()).not.toBe('');
         expect(photo.width).toBeGreaterThan(0);

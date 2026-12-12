@@ -1,20 +1,21 @@
 ---
 import { services } from '../../data/services';
 import { release } from '../../data/release';
+import { business } from '../../data/business';
 import kitchen from '../../assets/concepts/concept-kitchen.webp';
 import finish from '../../assets/concepts/concept-finish.webp';
 import exterior from '../../assets/concepts/concept-exterior.webp';
 
-const images = [kitchen, finish, kitchen, finish, finish, exterior];
+const images = [kitchen, finish, kitchen, finish, exterior];
 ---
 
 <section id="services" class="section services" data-reveal>
   <div class="container">
-    <p class="eyebrow">Our expertise</p>
-    <h2>Every detail matters.</h2>
+    <h2>Our services</h2>
     <p class="introduction">
-      General building and specialist finishes for homes and commercial spaces.
+      Work on homes and business premises, inside and out.
     </p>
+    <p class="quote-note">{business.quote.label} for every job.</p>
     <ul>
       {
         services.map((service, index) => (
@@ -41,12 +42,7 @@ const images = [kitchen, finish, kitchen, finish, finish, exterior];
         ))
       }
     </ul>
-    {
-      !release.publicSite && (
-        <p class="note">Illustrative design concepts · not completed work</p>
-      )
-    }
-    <a class="button" href="#contact">Discuss your project</a>
+    <a class="button" href="#contact">Book a free site visit</a>
   </div>
 </section>
 
@@ -54,12 +50,29 @@ const images = [kitchen, finish, kitchen, finish, finish, exterior];
   .services {
     background: linear-gradient(
       var(--color-ivory),
-      #e8e6da 45%,
+      var(--color-sand) 45%,
       var(--color-ivory)
     );
   }
   .introduction {
     max-width: 36rem;
+  }
+  /* Plain text with a marker: the old outlined pill looked like a button
+     but did nothing when tapped. */
+  .quote-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--color-olive-ink);
+    font-weight: var(--weight-medium);
+  }
+  .quote-note::before {
+    content: '';
+    width: 0.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-bronze);
   }
   ul {
     padding: 0;
@@ -73,19 +86,23 @@ const images = [kitchen, finish, kitchen, finish, finish, exterior];
   }
   li a {
     display: flex;
+    border: 1px solid color-mix(in oklab, var(--color-stone) 55%, transparent);
+    transition:
+      border-color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
     gap: 1rem;
     height: 100%;
     align-items: center;
-    border-radius: 1rem;
+    border-radius: var(--radius-lg);
     padding: 0.8rem;
-    background: #fffdf8;
+    background: var(--color-paper);
     text-decoration: none;
   }
   img {
     width: 30%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 0.65rem;
+    border-radius: var(--radius-md);
     flex-shrink: 0;
   }
   .copy {
@@ -101,14 +118,14 @@ const images = [kitchen, finish, kitchen, finish, finish, exterior];
   }
   .link {
     color: var(--color-olive);
-    font-weight: 700;
+    font-weight: var(--weight-strong);
     font-size: 0.85rem;
+  }
+  li a:hover {
+    border-color: var(--color-olive);
   }
   a:hover .link {
     text-decoration: underline;
-  }
-  .note {
-    font-size: 0.8rem;
   }
   @media (min-width: 800px) {
     ul {
