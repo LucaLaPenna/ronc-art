@@ -18,3 +18,9 @@ variable "noncurrent_version_retention_days" {
   default     = 90
   description = "Days to keep overwritten or deleted media versions for recovery."
 }
+
+variable "bucket_name" {
+  type        = string
+  default     = "ronc-art-media"
+  description = "Globally unique name of the persistent media bucket. The GitHub deploy role is scoped to the default."
+}

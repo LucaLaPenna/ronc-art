@@ -1,0 +1,152 @@
+---
+import { projects } from '../../data/projects';
+
+const slides = projects.flatMap((project) => {
+  const featured = project.photos.filter((photo) => photo.featured);
+  return (featured.length ? featured : project.photos.slice(0, 1)).map(
+    (photo) => ({ project, photo }),
+  );
+});
+---
+
+{
+  slides.length > 0 && (
+    <section
+      class="featured-gallery"
+      id="projects"
+      data-featured-gallery
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Completed work"
+    >
+      <div class="featured-track" data-featured-track id="featured-projects">
+        {slides.map(({ project, photo }, index) => (
+          <a
+            class="featured-slide"
+            href={`/projects/${project.slug}/`}
+            aria-label={`${project.title}: ${photo.alt}. View project photos and videos.`}
+            aria-roledescription="slide"
+            data-featured-slide
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'low'}
+              decoding="async"
+            />
+          </a>
+        ))}
+      </div>
+      <div class="featured-controls" hidden>
+        <div
+          class="featured-dots"
+          role="group"
+          aria-label="Choose project photo"
+        >
+          {slides.map(({ project }, index) => (
+            <button
+              type="button"
+              class="featured-dot"
+              data-featured-dot
+              aria-label={`Show ${project.title}, photo ${index + 1}`}
+              aria-current={index === 0 ? 'true' : undefined}
+              aria-controls="featured-projects"
+            />
+          ))}
+        </div>
+        <span class="sr-only" data-featured-position aria-live="off">
+          1 of {slides.length}
+        </span>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import './featuredProjectCarousel';
+</script>
+
+<style>
+  .featured-gallery {
+    text-align: left;
+  }
+  .featured-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .featured-track::-webkit-scrollbar {
+    display: none;
+  }
+  .featured-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    position: relative;
+    scroll-snap-align: start;
+    color: var(--color-ivory);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: var(--hero-height, clamp(300px, 56vw, 660px));
+    object-fit: cover;
+    object-position: center 65%;
+  }
+  .featured-controls {
+    position: relative;
+    z-index: 2;
+    margin-top: -3.5rem;
+    min-height: 3.5rem;
+    padding: 0 1rem 0.65rem;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .featured-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    pointer-events: auto;
+  }
+  .featured-dots .featured-dot {
+    min-width: 0;
+    min-height: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(255 255 255 / 70%) 0 3px,
+      transparent 3.5px
+    );
+    box-shadow: none;
+  }
+  .featured-dots .featured-dot[aria-current='true'] {
+    background: radial-gradient(
+      circle,
+      var(--color-ivory) 0 3.5px,
+      transparent 4px
+    );
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .featured-controls[hidden] {
+    display: none;
+  }
+</style>

@@ -10,19 +10,14 @@ export const services = [
     description: 'Wall and ceiling preparation and finishing.',
   },
   {
-    slug: 'tiling',
-    name: 'Tiling',
-    description: 'Wall and floor tiling for interiors and exteriors.',
+    slug: 'flooring',
+    name: 'Flooring',
+    description: 'Flooring for interiors and outdoor areas.',
   },
   {
     slug: 'painting-decorating',
     name: 'Painting & decorating',
     description: 'Interior and exterior painting and decorating.',
-  },
-  {
-    slug: 'venetian-plaster',
-    name: 'Venetian plaster',
-    description: 'Traditional Italian decorative finishes.',
   },
   {
     slug: 'exterior-works',

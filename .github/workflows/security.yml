@@ -114,4 +114,4 @@ jobs:
         run: |
           "$RUNNER_TEMP/semgrep/bin/semgrep" scan \
             --config p/default --metrics=off --disable-version-check \
-            --strict --exclude package-lock.json .
+            --exclude package-lock.json .

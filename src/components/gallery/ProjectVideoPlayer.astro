@@ -1,0 +1,82 @@
+---
+import type { ProjectVideo } from '../../data/projects';
+
+interface Props {
+  video: ProjectVideo;
+}
+const { video } = Astro.props;
+---
+
+<div class="video-player" data-project-video>
+  <video
+    controls
+    playsinline
+    preload="none"
+    poster={video.poster}
+    aria-label={video.description}
+  >
+    <source data-src={video.src} type="video/mp4" />
+    Your browser cannot play this video. <a href={video.src}
+      >Download the video</a
+    >.
+  </video>
+  <button type="button" data-play-video hidden>Play video</button>
+  <noscript><p><a href={video.src}>Open video</a></p></noscript>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-project-video]')
+    .forEach((player) => {
+      const video = player.querySelector<HTMLVideoElement>('video');
+      const source =
+        player.querySelector<HTMLSourceElement>('source[data-src]');
+      const button =
+        player.querySelector<HTMLButtonElement>('[data-play-video]');
+      if (!video || !source?.dataset.src || !button) return;
+      video.controls = false;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        // preload="none" alone does not prevent every browser from fetching video.
+        if (!source.hasAttribute('src')) source.src = source.dataset.src!;
+        video.controls = true;
+        button.hidden = true;
+        video.load();
+        void video.play().catch(() => {
+          button.hidden = false;
+        });
+      });
+    });
+</script>
+
+<style>
+  .video-player {
+    position: relative;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: min(65vh, 740px);
+    object-fit: contain;
+    background: #e8e6da;
+  }
+  button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-height: 48px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--color-black);
+    border-radius: 0.4rem;
+    background: var(--color-bronze);
+    color: var(--color-black);
+    font: inherit;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    video {
+      height: 54vh;
+    }
+  }
+</style>

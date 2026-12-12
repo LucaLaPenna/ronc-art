@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "media" {
-  bucket        = "ronc-art-media-${var.aws_account_id}"
+  bucket        = var.bucket_name
   force_destroy = false
 
   # Media outlives every website environment. Remove this only through a
@@ -65,9 +65,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "media" {
 
 data "aws_iam_policy_document" "media" {
   statement {
-    sid       = "AllowMediaCloudFrontRead"
-    actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.media.arn}/*"]
+    sid     = "AllowMediaCloudFrontRead"
+    actions = ["s3:GetObject"]
+    # Only published project prefixes are readable through CloudFront.
+    resources = [
+      "${aws_s3_bucket.media.arn}/outdoor/*",
+      "${aws_s3_bucket.media.arn}/indoor/*",
+    ]
 
     principals {
       type        = "Service"

@@ -2,7 +2,8 @@
 // (infrastructure/media) behind CloudFront. PUBLIC_MEDIA_BASE_URL is its
 // public HTTPS address. Without it, keys resolve to local paths under public/.
 export function mediaBaseUrl(
-  configured: string | undefined = import.meta.env.PUBLIC_MEDIA_BASE_URL,
+  // import.meta.env is absent when release scripts load this file in Node.
+  configured: string | undefined = import.meta.env?.PUBLIC_MEDIA_BASE_URL,
 ): string {
   return (configured ?? '').trim().replace(/\/+$/, '');
 }
