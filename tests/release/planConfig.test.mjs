@@ -4,6 +4,7 @@ import { createPlanConfig } from '../../scripts/preparePlanConfig.mjs';
 
 const input = {
   account: '123456789012',
+  subject: 'repo:LucaLaPenna/ronc-art:environment:production',
   oidc: 'arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com',
   configuration: '{}',
 };
@@ -14,6 +15,7 @@ test('production planning pins the account, region and closed launch gate', () =
     aws_region: 'eu-west-2',
     environment: 'production',
     github_oidc_provider_arn: input.oidc,
+    github_production_oidc_subject: input.subject,
     production_enabled: false,
     contact: null,
   });
@@ -22,6 +24,8 @@ test('production planning pins the account, region and closed launch gate', () =
 test('missing, cross-account or arbitrary Terraform settings are rejected', () => {
   for (const change of [
     { account: '' },
+    { subject: '' },
+    { subject: 'repo:LucaLaPenna/ronc-art:environment:production-plan' },
     { oidc: input.oidc.replace('123456789012', '210987654321') },
     { configuration: '{' },
     { configuration: 'null' },

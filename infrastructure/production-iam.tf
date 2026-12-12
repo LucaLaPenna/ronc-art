@@ -11,13 +11,20 @@ resource "aws_iam_role" "production_deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:LucaLaPenna/ronc-art:environment:production"
+          "token.actions.githubusercontent.com:sub" = var.github_production_oidc_subject
         }
       }
     }]
   })
 
   max_session_duration = 3600
+
+  lifecycle {
+    precondition {
+      condition     = var.github_production_oidc_subject != null
+      error_message = "Verify and supply the exact production OIDC subject before creating the role."
+    }
+  }
 }
 
 resource "aws_iam_role_policy" "production_deploy" {

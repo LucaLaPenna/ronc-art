@@ -1,49 +1,74 @@
-# Production infrastructure planning
+# Production infrastructure planning and apply
 
-`production-plan.yml` is manual, restricted to this repository's main branch and
-off unless repository variable `INFRASTRUCTURE_PLANNING_ENABLED` is `true`.
-It checks the five successful main workflows, enters `production-plan`, validates
-the account and role, prepares configuration, obtains OIDC credentials and scans
-a saved Terraform plan. It never applies, uploads plans, comments plan output or
-prints configuration. It always deletes private temporary files.
+`production-plan.yml` is manual, main-only, and disabled unless repository
+variable `INFRASTRUCTURE_PLANNING_ENABLED=true`. It verifies all five successful
+main push workflows and enters the single `production` environment. It validates
+account/role/configuration, assumes the **planning** role through OIDC, locks
+state and scans a saved Terraform plan. It never applies or uploads plans, state,
+configuration or scan reports. Temporary material is deleted even on failure.
 
-The plan always holds `production_enabled=false`. This workflow prepares the
-disabled infrastructure; enabling CloudFront requires a separately reviewed
-private launch plan. Static delivery and planning share a concurrency group.
-Operators must also coordinate external Terraform sessions using state locks.
+The plan always sets `production_enabled=false`. It prepares disabled readiness
+infrastructure; enabling CloudFront requires a separately reviewed private launch
+plan. Do not run this readiness workflow against an enabled live distribution:
+it would propose disabling it (it still cannot apply). Both planning and delivery
+share `production-deployment` concurrency; external operators must coordinate.
 
-## Owner setup required before enabling
+## Bootstrap and role boundary
 
-Protect `production-plan` with main-only branches and independent approval,
-preventing self-review/bypass where available. Add environment secrets:
+Follow [bootstrap](aws-bootstrap.md) and [protected secrets](github-environments.md).
+The bootstrap root now includes an optional `ronc-art-production-plan` role.
+It has resource reads for this stack, prefix-scoped state read and lock writes,
+and same-account S3/KMS access for the state bucket. It cannot write production
+resources, publish the website, change DNS, update IAM or write the state file.
+Some CloudFront discovery, log-group discovery and API Gateway metadata reads
+cannot be restricted by a project name; review these account metadata permissions.
+The policy grants no log contents, SES sending or customer enquiry access.
+If provider refresh needs another read, stop and review the exact denied action
+and resource; do not attach Administrator/ReadOnlyAccess as a shortcut.
 
-| Secret                        | Value                                         |
-| ----------------------------- | --------------------------------------------- |
-| `AWS_ACCOUNT_ID`              | Approved account                              |
-| `TF_STATE_BUCKET`             | Bootstrap `state_bucket` output               |
-| `AWS_TERRAFORM_PLAN_ROLE_ARN` | Approved `ronc-art-production-plan` role      |
-| `GITHUB_OIDC_PROVIDER_ARN`    | Existing provider ARN in the same account     |
-| `TF_PRODUCTION_CONFIG_JSON`   | `{}` or approved `production_certificate_arn` |
+Plan and deploy roles use the same exact production environment OIDC subject
+and `sts.amazonaws.com` audience. Single-environment approval is the common
+trust boundary, not workflow-specific role isolation. Apply credentials are
+never installed in GitHub. The OIDC inspection workflow obtains no AWS session.
 
-The planning role is an **unprovisioned prerequisite**, not the static deployment
-role. An owner must approve its trust for exact subject
-`repo:LucaLaPenna/ronc-art:environment:production-plan` and STS audience, resource
-read permissions, state-prefix/lock access and KMS use. Do not attach Administrator
-or grant infrastructure writes to make a plan succeed. Bootstrap remains an
-operator task. No role, secrets or environment has been created by this PR.
+## Review and apply an exact saved plan
 
-## Plan review and apply boundary
+Public Actions is a readiness check, not a private reviewable apply artifact.
+In an authorised encrypted private operator workspace, with temporary SSO access
+and Terraform **1.16.4**, select a reviewed full main SHA and record the config,
+provider lock hashes and backend/state version. Use shell variables below only
+in that private session; paths are absolute and do not belong in this repository.
 
-Public Actions logs/artifacts are unsuitable for account configuration and plan
-contents. The job reports only completion/failure; it is a readiness check, not
-a reviewable apply artifact. Reports include lower-severity findings and are
-intentionally discarded with the runner. Before apply, reproduce the plan and
-scanner reports in an approved encrypted private workspace, review **all**
-findings, obtain approval for that exact saved plan and apply only that file in
-a separately authorised session. Never reconstruct and auto-approve a fresh plan.
-If ongoing private review storage is wanted, choose and approve it separately.
+```sh
+# Complete aws-bootstrap.md first; PRIVATE is an approved encrypted directory.
+export AWS_PROFILE=ronc-art-operator
+aws sso login --profile "$AWS_PROFILE"
+aws sts get-caller-identity
+# Check identity privately against the approved account before continuing.
+terraform -chdir=infrastructure init -input=false -lockfile=readonly \
+  -backend-config="$PRIVATE/backend.production.hcl"
+terraform -chdir=infrastructure plan -input=false -lock-timeout=60s \
+  -var-file="$PRIVATE/production.tfvars.json" -out="$PRIVATE/production.tfplan"
+terraform -chdir=infrastructure show -json "$PRIVATE/production.tfplan" > "$PRIVATE/production.tfplan.json"
+bash scripts/scanTerraformPlan.sh "$PRIVATE/production.tfplan.json" "$PRIVATE/reports"
+terraform -chdir=infrastructure show -no-color "$PRIVATE/production.tfplan" > "$PRIVATE/production.review.txt"
+sha256sum "$PRIVATE/production.tfplan" "$PRIVATE/production.tfvars.json" \
+  infrastructure/.terraform.lock.hcl > "$PRIVATE/review.sha256"
+```
 
-Changes to certificate/contact configuration and backend state can change a plan
-even when its Git SHA is unchanged. Record SHA, private configuration version,
-provider lock hashes, state version, findings and approval reference privately.
-Keep launch gates closed until live acceptance evidence exists.
+Review **all** findings and the rendered plan privately. Obtain explicit approval
+identifying the saved plan digest, account, SHA, config/state versions and intended
+changes. No apply is authorised by preparing this PR or passing CI. Only after
+approval, in the same reviewed checkout/configuration and short-lived session:
+
+```sh
+sha256sum --check "$PRIVATE/review.sha256"
+terraform -chdir=infrastructure apply -input=false "$PRIVATE/production.tfplan"
+```
+
+Never run a new plan inside the apply step, use `-auto-approve`, apply an unsigned
+workflow input as code, or broaden the deployment role into an infrastructure
+role. Terraform rejects stale saved plans; if state/config/source changes or the
+plan expires operationally, regenerate, scan, review and approve a new plan.
+Keep encrypted evidence under the owner's approved retention policy. Separately
+approve any distribution enablement, certificate/DNS work and contact launch.

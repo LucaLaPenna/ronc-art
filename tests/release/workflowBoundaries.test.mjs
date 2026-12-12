@@ -12,6 +12,9 @@ for (const name of ['production', 'preview']) {
     for (const guard of guards) {
       assert.ok(guard.includes("github.repository == 'LucaLaPenna/ronc-art'"));
       assert.ok(guard.includes("github.ref == 'refs/heads/main'"));
+      if (name === 'production') {
+        assert.ok(guard.includes("startsWith(github.ref, 'refs/tags/v')"));
+      }
     }
     assert.match(workflow, new RegExp(`environment: ${name}`));
     assert.doesNotMatch(
@@ -28,6 +31,26 @@ for (const name of ['production', 'preview']) {
     assert.doesNotMatch(workflow, /AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY/);
   });
 }
+
+test('production release builds have no AWS and rollback never rebuilds', async () => {
+  const workflow = await readFile('.github/workflows/production.yml', 'utf8');
+  assert.match(workflow, /release:\s+types: \[published\]/);
+  assert.doesNotMatch(workflow, /release_sha|pull_request:|^ {2}push:/m);
+  const [prepare, deploy] = workflow.split('\n  deploy:');
+  assert.doesNotMatch(prepare, /id-token:|secrets\.|environment:/);
+  assert.match(prepare, /if: github.event_name == 'release'/);
+  assert.match(prepare, /retention-days: 90/);
+  assert.match(deploy, /artifact-ids:/);
+  assert.doesNotMatch(deploy, /npm ci|npm run build/);
+  assert.ok(
+    deploy.indexOf('aws s3 cp production-build') <
+      deploy.indexOf('aws s3 sync production-build "'),
+  );
+  assert.match(deploy, /aws s3 cp production-build .*--recursive/);
+  const plan = await readFile('.github/workflows/production-plan.yml', 'utf8');
+  assert.match(plan, /environment: production\n/);
+  assert.doesNotMatch(plan, /environment: production-plan|terraform .*apply/);
+});
 
 test('PR checks do not receive deployment environments or OIDC permission', async () => {
   for (const name of [

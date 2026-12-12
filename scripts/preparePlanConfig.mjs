@@ -4,11 +4,19 @@ import { pathToFileURL } from 'node:url';
 export function createPlanConfig({
   account,
   oidc,
+  subject,
   configuration,
   sender,
   recipient,
 }) {
   if (!/^[0-9]{12}$/.test(account ?? '')) throw new Error('Invalid account');
+  if (
+    !/^repo:LucaLaPenna(@[0-9]+)?\/ronc-art(@[0-9]+)?:environment:production$/.test(
+      subject ?? '',
+    )
+  ) {
+    throw new Error('Invalid production OIDC subject');
+  }
   if (
     oidc !==
     `arn:aws:iam::${account}:oidc-provider/token.actions.githubusercontent.com`
@@ -69,6 +77,7 @@ export function createPlanConfig({
     aws_region: 'eu-west-2',
     environment: 'production',
     github_oidc_provider_arn: oidc,
+    github_production_oidc_subject: subject,
     production_enabled: false,
     contact,
   };
@@ -82,6 +91,7 @@ if (
     const config = createPlanConfig({
       account: process.env.AWS_ACCOUNT_ID,
       oidc: process.env.GITHUB_OIDC_PROVIDER_ARN,
+      subject: process.env.GITHUB_PRODUCTION_OIDC_SUBJECT,
       configuration: process.env.TF_PRODUCTION_CONFIG_JSON,
       sender: process.env.SES_SENDER_EMAIL,
       recipient: process.env.SES_RECIPIENT_EMAIL,

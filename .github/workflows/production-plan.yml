@@ -14,7 +14,7 @@ concurrency:
 jobs:
   plan:
     if: github.repository == 'LucaLaPenna/ronc-art' && github.ref == 'refs/heads/main' && vars.INFRASTRUCTURE_PLANNING_ENABLED == 'true'
-    environment: production-plan
+    environment: production
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -43,7 +43,7 @@ jobs:
             jq -e --arg path ".github/workflows/$file.yml" \
               '[.workflow_runs[] | select((.path | split("@")[0]) == $path and .head_branch == "main")] | sort_by(.run_number) | last | .conclusion == "success"' <<< "$runs" >/dev/null
           done
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
@@ -53,6 +53,7 @@ jobs:
       - name: Prepare private configuration
         env:
           GITHUB_OIDC_PROVIDER_ARN: ${{ secrets.GITHUB_OIDC_PROVIDER_ARN }}
+          GITHUB_PRODUCTION_OIDC_SUBJECT: ${{ secrets.GITHUB_PRODUCTION_OIDC_SUBJECT }}
           TF_PRODUCTION_CONFIG_JSON: ${{ secrets.TF_PRODUCTION_CONFIG_JSON }}
           SES_SENDER_EMAIL: ${{ secrets.SES_SENDER_EMAIL }}
           SES_RECIPIENT_EMAIL: ${{ secrets.SES_RECIPIENT_EMAIL }}

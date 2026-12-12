@@ -61,3 +61,91 @@ review a prior S3 version privately, restore only with approval and refresh/plan
 before applying. Never delete/recreate the state bucket to resolve a lock.
 
 See [Terraform S3 backend permissions and locking](https://developer.hashicorp.com/terraform/language/backend/s3).
+
+## Exact one-time production bootstrap sequence
+
+Use an approved private encrypted directory outside the checkout as `$PRIVATE`
+and a short-lived `ronc-art-operator` SSO profile. Commands below are POSIX shell
+examples for an authorised later session; do not run them in public Actions.
+Set `AWS_ACCOUNT_ID` to the approved account and verify the caller identity before
+any plan. Set `umask 077`. No command in this runbook has been executed on AWS.
+
+1. Merge the release pipeline PR and wait for all five main push workflows.
+   Configure the single `production` environment, main and tag rules, reviewers,
+   release-tag protections and switches exactly as in
+   [GitHub configuration](github-environments.md). Keep every switch false.
+2. Dispatch **Inspect production OIDC subject** on branch `main` and approve its
+   production environment job. It prints only `aud` and `sub`, never the token,
+   and assumes no AWS role. Record the subject exactly; recent repositories can
+   have `repo:LucaLaPenna@OWNER_ID/ronc-art@REPO_ID:environment:production`.
+   Older repositories may have `repo:LucaLaPenna/ronc-art:environment:production`.
+   Do not guess IDs or configure both formats. Custom subject templates need a
+   separately reviewed migration. [GitHub's subject formats](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims).
+3. Prepare private `bootstrap.tfvars.json` with the approved `aws_account_id`,
+   `aws_region` (`eu-west-2`), exact `github_production_oidc_subject` and existing
+   same-account `github_oidc_provider_arn`. If no provider exists, separately
+   approve its creation: URL `https://token.actions.githubusercontent.com`, client
+   ID `sts.amazonaws.com`. Do not create a duplicate or a permanent access key.
+   Provider creation is deliberately outside Terraform's website root.
+4. In the private workspace, initialise bootstrap and save/scan/render the plan:
+
+```sh
+export AWS_PROFILE=ronc-art-operator
+aws sso login --profile "$AWS_PROFILE"
+aws sts get-caller-identity
+terraform -chdir=infrastructure/bootstrap init -input=false -lockfile=readonly
+terraform -chdir=infrastructure/bootstrap plan -input=false \
+  -var-file="$PRIVATE/bootstrap.tfvars.json" -out="$PRIVATE/bootstrap.tfplan"
+terraform -chdir=infrastructure/bootstrap show -json "$PRIVATE/bootstrap.tfplan" > "$PRIVATE/bootstrap.tfplan.json"
+bash scripts/scanTerraformPlan.sh "$PRIVATE/bootstrap.tfplan.json" "$PRIVATE/bootstrap-reports"
+terraform -chdir=infrastructure/bootstrap show -no-color "$PRIVATE/bootstrap.tfplan" > "$PRIVATE/bootstrap.review.txt"
+sha256sum "$PRIVATE/bootstrap.tfplan" > "$PRIVATE/bootstrap.sha256"
+```
+
+Bootstrap's initial state is local: run this checkout on approved encrypted storage
+and preserve `infrastructure/bootstrap/terraform.tfstate*` privately. Review state
+bucket protections and the optional planning role policy. Obtain explicit approval
+for the exact bootstrap plan digest. Then, in a separately authorised step:
+
+```sh
+sha256sum --check "$PRIVATE/bootstrap.sha256"
+terraform -chdir=infrastructure/bootstrap apply -input=false "$PRIVATE/bootstrap.tfplan"
+terraform -chdir=infrastructure/bootstrap output -json > "$PRIVATE/bootstrap-outputs.json"
+```
+
+5. Create `$PRIVATE/backend.production.hcl` (substitute the approved account):
+
+```hcl
+bucket              = "ronc-art-terraform-state-APPROVED_ACCOUNT_ID"
+key                 = "production/terraform.tfstate"
+region              = "eu-west-2"
+allowed_account_ids = ["APPROVED_ACCOUNT_ID"]
+```
+
+6. Create `$PRIVATE/production.tfvars.json` with only the approved values. Initially
+   use `environment: "production"`, `aws_region: "eu-west-2"`, `aws_account_id`,
+   `github_oidc_provider_arn`, `github_production_oidc_subject`,
+   `production_enabled: false`, `contact: null`. Certificate can initially be
+   omitted. Follow the exact save/scan/review/digest/apply separation in
+   [infrastructure planning](infrastructure-planning.md). Obtain separate approval
+   for this website plan. Never substitute the preview backend or provision preview.
+7. Save website outputs privately with `terraform -chdir=infrastructure output
+-json > "$PRIVATE/website-outputs.json"`. Populate **all** production secrets
+   from [the configuration table](github-environments.md), including the exact
+   subject, state bucket and bootstrap planning-role output. Set
+   `TF_PRODUCTION_CONFIG_JSON={}` initially. No apply-role secret exists.
+8. Verify state/KMS/lock access, the role trusts, account allowlists, protections,
+   recovery owner and budgets. Enable only `INFRASTRUCTURE_PLANNING_ENABLED` and
+   dispatch the readiness plan on main. It cannot apply or enable CloudFront.
+   Reproduce any failure privately; review exact denied reads before changing IAM.
+9. Complete content, legal, photographs, privacy, accessibility and production
+   approvals through review. Prepare the certificate/apex DNS arrangement and
+   separately approve the private plan enabling the distribution and any DNS
+   changes. Contact/SES has additional gates. After authorised infrastructure and
+   DNS work, enable `PRODUCTION_DEPLOYMENT_ENABLED`, publish `v1.0.0` manually,
+   approve production, and record live acceptance. Leave preview disabled.
+
+Thereafter routine releases need a new manually published stable SemVer release
+and the configured production reviewer approval. Infrastructure plans/applies are
+only needed for infrastructure changes. The first live publish and immutable
+artifact rollback cannot be rehearsed without launch/provisioning authorisation.
