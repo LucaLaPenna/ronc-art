@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage carousel shows framed photos with arrows on desktop only', async ({
+test('homepage carousel shows stacked photos with arrows on desktop only', async ({
   page,
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -16,11 +16,9 @@ test('homepage carousel shows framed photos with arrows on desktop only', async 
 
   if (width < 1024) {
     await expect(next).toBeHidden();
-    await expect(carousel.locator('.featured-caption').first()).toBeHidden();
     return;
   }
 
-  await expect(carousel.locator('.featured-caption').first()).toBeVisible();
   await next.click();
   await expect(position).toHaveText('2 of 4');
   await previous.click();

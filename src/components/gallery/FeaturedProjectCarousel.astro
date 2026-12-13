@@ -36,10 +36,6 @@ const slides = projects.flatMap((project) => {
             fetchpriority={index === 0 ? 'high' : 'low'}
             decoding="async"
           />
-          {/* Shown under the framed photo on desktop only. */}
-          <span class="featured-caption" aria-hidden="true">
-            {project.title}
-          </span>
         </a>
       ))}
     </div>
@@ -167,7 +163,6 @@ const slides = projects.flatMap((project) => {
     display: none;
   }
   /* Desktop-only parts; src/styles/desktop/heroCarousel.css shows them. */
-  .featured-caption,
   .featured-arrow {
     display: none;
   }

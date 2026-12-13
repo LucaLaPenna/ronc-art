@@ -1,5 +1,5 @@
-/* Desktop homepage hero: the headline sits above a centred stack of framed
-   project photos. featuredProjectCoverflow.ts places each photo by setting
+/* Desktop homepage hero: the headline sits above a centred stack of project
+   photos. featuredProjectCoverflow.ts places each photo by setting
    --offset (steps from the selected photo) and --distance (its size). */
 @media (min-width: 1024px) {
   #main .hero {
@@ -50,12 +50,9 @@
   #main .featured-slide {
     grid-area: 1 / 1;
     width: var(--coverflow-card-width);
-    padding: 0.75rem 0.75rem 0;
+    overflow: hidden;
     border-radius: var(--radius-md);
-    background: var(--color-paper);
-    color: var(--color-text);
-    text-decoration: none;
-    box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 55%);
+    box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 60%);
     transform: translateX(calc(var(--offset, 0) * 30%))
       scale(calc(1 - var(--distance, 0) * 0.15));
     z-index: calc(10 - var(--distance, 0));
@@ -70,17 +67,7 @@
   }
   #main .featured-slide img {
     height: var(--coverflow-image-height);
-    border-radius: var(--radius-sm);
     object-position: center;
-  }
-  #main .featured-caption {
-    display: block;
-    padding: 0.8rem 0.5rem 0.9rem;
-    font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    font-weight: var(--heading-weight);
-    letter-spacing: var(--heading-tracking);
-    text-align: center;
   }
 
   #main [data-interactive] .featured-arrow {

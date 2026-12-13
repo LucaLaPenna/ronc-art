@@ -1,5 +1,5 @@
 // Desktop layout for the homepage carousel: the selected photo sits centred
-// as a framed card, with its neighbours stacked behind it on either side.
+// as a card, with its neighbours stacked behind it on either side.
 // The matching styles live in src/styles/desktop/heroCarousel.css and use the
 // same breakpoint, so phones keep the swipeable full-width carousel.
 export const coverflowQuery = window.matchMedia('(min-width: 1024px)');
