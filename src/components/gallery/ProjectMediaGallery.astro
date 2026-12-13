@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../../data/projects';
+import { projectMedia } from '../../data/projectMedia';
 import ProjectVideoPlayer from './ProjectVideoPlayer.astro';
 import ProjectMediaThumbnails from './ProjectMediaThumbnails.astro';
 
@@ -7,7 +8,8 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const total = project.photos.length + (project.videos?.length ?? 0);
+const media = projectMedia(project);
+const total = media.length;
 const trackId = `media-${project.slug}`;
 ---
 
@@ -52,31 +54,27 @@ const trackId = `media-${project.slug}`;
       aria-label="Project photos and videos"
       tabindex="0"
     >
-      {project.photos.map((photo, index) => (
+      {media.map((item, index) => (
         <figure
           class="media-slide"
           role="group"
-          aria-label={`${index + 1} of ${total}: photograph`}
+          aria-label={`${index + 1} of ${total}: ${item.kind === 'photo' ? 'photograph' : 'video'}`}
         >
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-          <figcaption>{photo.alt}</figcaption>
-        </figure>
-      ))}
-      {project.videos?.map((video, index) => (
-        <figure
-          class="media-slide"
-          role="group"
-          aria-label={`${project.photos.length + index + 1} of ${total}: video`}
-        >
-          <ProjectVideoPlayer video={video} />
-          <figcaption>{video.description}</figcaption>
+          {item.kind === 'photo' ? (
+            <img
+              src={item.photo.src}
+              alt={item.photo.alt}
+              width={item.photo.width}
+              height={item.photo.height}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          ) : (
+            <ProjectVideoPlayer video={item.video} />
+          )}
+          <figcaption>
+            {item.kind === 'photo' ? item.photo.alt : item.video.description}
+          </figcaption>
         </figure>
       ))}
     </div>

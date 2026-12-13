@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { coverPhoto, projects } from '../../src/data/projects';
+import { projectMedia } from '../../src/data/projectMedia';
 
 describe('approved portfolio content', () => {
   afterEach(() => {
@@ -41,6 +42,39 @@ describe('approved portfolio content', () => {
         /^\/indoor\/001-bathroom-tiling\/(before|after)\/[a-z-]+\.mp4$/,
       );
       expect(video.description.length).toBeGreaterThan(0);
+    }
+  });
+  it('places the second patio project during-work video between before and after', () => {
+    const patio = projects.find(
+      (project) => project.slug === 'garden-patio-and-side-path',
+    );
+    expect(patio?.category).toBe('Outdoor');
+    expect(patio && coverPhoto(patio)?.src).toBe(
+      '/outdoor/002-patio/after/patio-finished.webp',
+    );
+    const sources = patio
+      ? projectMedia(patio).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toHaveLength(10);
+    expect(sources[5]).toBe(
+      '/outdoor/002-patio/during/patio-slabs-being-laid.mp4',
+    );
+    expect(sources[6]).toMatch(/\/after\/.+\.webp$/);
+    expect(sources[9]).toBe(
+      '/outdoor/002-patio/after/patio-and-path-walkthrough.mp4',
+    );
+  });
+  it('keeps finished-work videos after the photographs', () => {
+    for (const project of projects) {
+      const kinds = projectMedia(project).map((item) => item.kind);
+      const afterVideos = (project.videos ?? []).filter(
+        (video) => !video.src.includes('/during/'),
+      ).length;
+      expect(kinds.slice(kinds.length - afterVideos)).toEqual(
+        Array(afterVideos).fill('video'),
+      );
     }
   });
   it('prefixes media with the configured CDN base URL', async () => {

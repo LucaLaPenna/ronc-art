@@ -74,6 +74,21 @@ indoor/001-bathroom-tiling/before/shower-room-stripped-out.webp
 indoor/001-bathroom-tiling/before/shower-tray-area.webp
 ```
 
+The second patio project expects:
+
+```text
+outdoor/002-patio/after/patio-finished.webp
+outdoor/002-patio/after/side-path-finished.webp
+outdoor/002-patio/after/patio-from-doors.webp
+outdoor/002-patio/after/patio-and-path-walkthrough.mp4
+outdoor/002-patio/during/patio-base-levelled.webp
+outdoor/002-patio/during/patio-slabs-being-laid.mp4
+outdoor/002-patio/before/house-wall-dug-out.webp
+outdoor/002-patio/before/garden-cleared.webp
+outdoor/002-patio/before/old-patio-lifted.webp
+outdoor/002-patio/before/side-garden-cleared.webp
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh
