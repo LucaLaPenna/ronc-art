@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/gallery/ProjectCard.astro';
 import { services } from '../../data/services';
+import { projectsForService } from '../../data/projects';
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -14,6 +16,8 @@ interface Props {
 }
 
 const { service } = Astro.props;
+const matchingProjects = projectsForService(service.slug);
+const projectsLabel = `${service.name} projects`;
 ---
 
 <BaseLayout
@@ -22,27 +26,95 @@ const { service } = Astro.props;
 >
   <section class="section">
     <div class="container">
-      <p>
-        <a href="/#services">All services</a>
+      <p class="back">
+        <a href="/#services">
+          <span aria-hidden="true">←</span> All services
+        </a>
       </p>
-      <h1>{service.name}</h1>
-      <p class="lead">{service.description}</p>
-      <p>
-        Tell us about your property, plans and the finish you have in mind. We
-        can discuss your requirements and whether the work is within our scope.
-      </p>
-      <a class="button" href="/#contact">
-        Book a free site visit
-      </a>
+      <div class="intro">
+        <h1>{service.name}</h1>
+        <p class="lead">{service.description}</p>
+        {service.details.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <div class="actions">
+          <a class="button" href="/#contact">
+            Book a free site visit
+          </a>
+          {matchingProjects.length > 0 && (
+            <a class="projects-link" href="#service-projects">
+              View {projectsLabel.toLowerCase()}
+              <span aria-hidden="true">↓</span>
+            </a>
+          )}
+        </div>
+      </div>
+      <section
+        id="service-projects"
+        class="service-projects"
+        aria-labelledby="service-projects-heading"
+      >
+        <h2 id="service-projects-heading">{projectsLabel}</h2>
+        {matchingProjects.length > 0 ? (
+          <div class="project-grid">
+            {matchingProjects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        ) : (
+          <p>
+            Photographs of this work are coming soon. In the meantime, see{' '}
+            <a href="/projects/">all our projects</a>.
+          </p>
+        )}
+      </section>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .container {
-    max-width: 760px;
+  .back {
+    margin: 0 0 2.5rem;
+  }
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    text-decoration: none;
+  }
+  .back a:hover {
+    text-decoration: underline;
+  }
+  .intro {
+    max-width: 48rem;
   }
   .lead {
     font-size: 1.35rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .projects-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    color: var(--color-olive);
+    font-weight: var(--weight-strong);
+    text-underline-offset: 0.3rem;
+  }
+  .service-projects {
+    margin-top: 4rem;
+    scroll-margin-top: 6rem;
+  }
+  .project-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   }
 </style>

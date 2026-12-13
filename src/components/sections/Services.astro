@@ -2,11 +2,32 @@
 import { services } from '../../data/services';
 import { release } from '../../data/release';
 import { business } from '../../data/business';
-import kitchen from '../../assets/concepts/concept-kitchen.webp';
+import type { ImageMetadata } from 'astro';
+import { servicePhoto } from '../../data/projects';
+import hero from '../../assets/concepts/concept-hero.webp';
 import finish from '../../assets/concepts/concept-finish.webp';
-import exterior from '../../assets/concepts/concept-exterior.webp';
+import after from '../../assets/concepts/concept-after.webp';
 
-const images = [kitchen, finish, kitchen, finish, exterior];
+// Concept artwork stands in only in preview builds, for services that have
+// no genuine project photo yet. Each placeholder is used once.
+const placeholders: Record<string, ImageMetadata> = {
+  'general-building': hero,
+  plastering: finish,
+  'painting-decorating': after,
+};
+
+const cards = services.map((service) => {
+  const photo = servicePhoto(service);
+  if (photo) return { service, image: { ...photo, alt: '' } };
+  const placeholder = placeholders[service.slug];
+  return {
+    service,
+    image:
+      placeholder && !release.publicSite
+        ? { ...placeholder, alt: '' }
+        : undefined,
+  };
+});
 ---
 
 <section id="services" class="section services" data-reveal>
@@ -17,16 +38,17 @@ const images = [kitchen, finish, kitchen, finish, exterior];
     </p>
     <p class="quote-note">{business.quote.label} for every job.</p>
     <ul>
-      {services.map((service, index) => (
+      {cards.map(({ service, image }) => (
         <li>
           <a href={`/services/${service.slug}/`}>
-            {!release.publicSite && (
+            {image && (
               <img
-                src={images[index].src}
-                alt=""
-                width={images[index].width}
-                height={images[index].height}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
                 loading="lazy"
+                decoding="async"
               />
             )}
             <div class="copy">

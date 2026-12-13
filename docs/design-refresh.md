@@ -21,3 +21,11 @@ carousel of genuine finished-work photographs, then "See what we do" leads to
 services, the service area and the free site visit offer. Slide order follows
 the photos marked `featured` in `src/data/projects.ts`; put the strongest first.
 Headings use a locally available serif stack; no remote fonts are loaded.
+
+## Service card photos
+
+A service card shows the cover photo of the project named in its
+`photoProject` field in `src/data/services.ts`, in every build. Choose a
+different project for each service so no photo repeats. Services without a
+genuine photo show one unique concept image in preview builds and no image on
+the public site.

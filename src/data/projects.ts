@@ -1,4 +1,5 @@
 import { mediaUrl } from './media.ts';
+import type { Service, ServiceSlug } from './services.ts';
 
 export interface ProjectPhoto {
   src: string;
@@ -19,6 +20,8 @@ export interface Project {
   title: string;
   summary: string;
   category: string;
+  // Each project appears on the page of every service listed here.
+  services: readonly ServiceSlug[];
   photos: readonly ProjectPhoto[];
   videos?: readonly ProjectVideo[];
   comparison?: {
@@ -37,6 +40,7 @@ export const projects: readonly Project[] = [
     title: 'Patio and side paths',
     summary: 'A paved rear patio and side paths with contrasting edging.',
     category: 'Outdoor',
+    services: ['flooring', 'exterior-works'],
     photos: [
       {
         src: mediaUrl('/outdoor/001-patio/before/garden.webp'),
@@ -92,6 +96,7 @@ export const projects: readonly Project[] = [
     summary:
       'Wall and floor tiling in a bathroom where the bath made way for a shower, from strip-out to finish.',
     category: 'Indoor',
+    services: ['flooring'],
     photos: [
       {
         src: mediaUrl(
@@ -164,6 +169,7 @@ export const projects: readonly Project[] = [
     summary:
       'A new rear patio with a dark block border and a paved path along the side of the house.',
     category: 'Outdoor',
+    services: ['flooring', 'exterior-works'],
     photos: [
       {
         src: mediaUrl('/outdoor/002-patio/before/house-wall-dug-out.webp'),
@@ -236,4 +242,13 @@ export const projects: readonly Project[] = [
 
 export function coverPhoto(project: Project): ProjectPhoto | undefined {
   return project.photos.find((photo) => photo.featured) ?? project.photos[0];
+}
+
+export function projectsForService(slug: ServiceSlug): readonly Project[] {
+  return projects.filter((project) => project.services.includes(slug));
+}
+
+export function servicePhoto(service: Service): ProjectPhoto | undefined {
+  const project = projects.find(({ slug }) => slug === service.photoProject);
+  return project && coverPhoto(project);
 }
