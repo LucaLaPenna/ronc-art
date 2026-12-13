@@ -1,5 +1,8 @@
 # SES and contact readiness
 
+For the step-by-step owner setup, see
+[delivering enquiries to the info mailbox](enquiry-email-setup.md).
+
 Enquiries stay disabled in `release-approval.json`. The backend remains absent
 when Terraform `contact` is null. Creating the backend makes its API endpoint
 reachable even while CloudFront is disabled: obtain separate approval before

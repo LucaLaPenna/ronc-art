@@ -60,6 +60,15 @@ const enabled = release.publicSite && release.enquiries;
           maxlength="2000"
           rows="5"
         />
+        <div class="honeypot" aria-hidden="true">
+          <label for="enquiry-website">Leave this field empty</label>
+          <input
+            id="enquiry-website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
         <label class="consent">
           <input type="checkbox" name="consent" required />I agree to be
           contacted about this enquiry and have read the privacy notice.
@@ -98,8 +107,10 @@ const enabled = release.publicSite && release.enquiries;
           phone: fields.get('phone'),
           message: fields.get('message'),
           consent: fields.has('consent'),
+          website: fields.get('website'),
         });
-        if (!validateEnquiry(body).ok) {
+        const check = validateEnquiry(body);
+        if (!check.ok && check.reason !== 'spam') {
           status.textContent =
             'Please enter valid contact details and a shorter message if needed.';
           return;
@@ -162,6 +173,14 @@ const enabled = release.publicSite && release.enquiries;
   }
   textarea {
     resize: vertical;
+  }
+  /* Honeypot for bots: off-screen rather than display:none, which some skip. */
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   label:not(.consent) {
     margin-top: 0.5rem;

@@ -9,8 +9,11 @@ export interface Enquiry {
   consent: true;
 }
 
+// 'spam' means the hidden honeypot field was filled: the caller should
+// pretend success without sending, so automated senders get no signal.
 export type EnquiryResult =
-  { ok: true; value: Enquiry } | { ok: false; reason: 'invalid' | 'too_large' };
+  | { ok: true; value: Enquiry }
+  | { ok: false; reason: 'invalid' | 'too_large' | 'spam' };
 
 const encoder = new TextEncoder();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,12 +44,16 @@ export function validateEnquiry(raw: string): EnquiryResult {
   const fields = parsed as Record<string, unknown>;
   if (
     Object.keys(fields).some(
-      (key) => !['name', 'email', 'phone', 'message', 'consent'].includes(key),
+      (key) =>
+        !['name', 'email', 'phone', 'message', 'consent', 'website'].includes(
+          key,
+        ),
     ) ||
     typeof fields.name !== 'string' ||
     typeof fields.email !== 'string' ||
     typeof fields.phone !== 'string' ||
     (fields.message !== undefined && typeof fields.message !== 'string') ||
+    (fields.website !== undefined && typeof fields.website !== 'string') ||
     fields.consent !== true
   ) {
     return { ok: false, reason: 'invalid' };
@@ -73,6 +80,10 @@ export function validateEnquiry(raw: string): EnquiryResult {
     name.includes('\r')
   ) {
     return { ok: false, reason: 'invalid' };
+  }
+
+  if (typeof fields.website === 'string' && fields.website.trim() !== '') {
+    return { ok: false, reason: 'spam' };
   }
 
   return { ok: true, value: { name, email, phone, message, consent: true } };

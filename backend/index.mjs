@@ -17,7 +17,10 @@ export const handler = createContactHandler({
         ReplyToAddresses: [enquiry.email],
         Content: {
           Simple: {
-            Subject: { Data: 'New Ronc Art enquiry', Charset: 'UTF-8' },
+            Subject: {
+              Data: `New website enquiry from ${enquiry.name}`,
+              Charset: 'UTF-8',
+            },
             Body: {
               Text: {
                 Data: `Name: ${enquiry.name}\nEmail: ${enquiry.email}\nPhone: ${enquiry.phone}\n\n${enquiry.message || 'No message provided'}`,
