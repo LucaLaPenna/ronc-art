@@ -27,7 +27,6 @@ const { project } = Astro.props;
             <span aria-hidden="true">←</span> All projects
           </a>
         </p>
-        <p class="eyebrow">{project.category} project</p>
         <h1>{project.title}</h1>
         <p class="summary">{project.summary}</p>
       </header>
@@ -64,9 +63,6 @@ const { project } = Astro.props;
   }
   .back a:hover {
     text-decoration: underline;
-  }
-  .eyebrow {
-    margin: 0 0 0.75rem;
   }
   h1 {
     font-size: clamp(2.5rem, 6vw, 4.5rem);
