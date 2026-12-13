@@ -1,0 +1,7 @@
+/* Desktop and large-screen styles. The site is designed mobile-first: the
+   component styles are the phone layout. Every rule in this folder sits inside
+   @media (min-width: 1024px), so nothing here can change how phones and
+   tablets look (tests/unit/desktopStyles.test.mjs checks this). Selectors start
+   with #main so they outrank Astro's scoped component styles. */
+@import './heroCarousel.css';
+@import './layout.css';

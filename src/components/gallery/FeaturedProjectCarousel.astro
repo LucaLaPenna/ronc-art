@@ -36,9 +36,32 @@ const slides = projects.flatMap((project) => {
             fetchpriority={index === 0 ? 'high' : 'low'}
             decoding="async"
           />
+          {/* Shown under the framed photo on desktop only. */}
+          <span class="featured-caption" aria-hidden="true">
+            {project.title}
+          </span>
         </a>
       ))}
     </div>
+    {/* Arrows are part of the desktop layout only. */}
+    <button
+      type="button"
+      class="featured-arrow featured-arrow-previous"
+      aria-label="Previous photo"
+      aria-controls="featured-projects"
+      data-featured-previous
+    >
+      <span aria-hidden="true">←</span>
+    </button>
+    <button
+      type="button"
+      class="featured-arrow featured-arrow-next"
+      aria-label="Next photo"
+      aria-controls="featured-projects"
+      data-featured-next
+    >
+      <span aria-hidden="true">→</span>
+    </button>
     <div class="featured-controls" hidden>
       <div class="featured-dots" role="group" aria-label="Choose project photo">
         {slides.map(({ project }, index) => (
@@ -141,6 +164,11 @@ const slides = projects.flatMap((project) => {
     white-space: nowrap;
   }
   .featured-controls[hidden] {
+    display: none;
+  }
+  /* Desktop-only parts; src/styles/desktop/heroCarousel.css shows them. */
+  .featured-caption,
+  .featured-arrow {
     display: none;
   }
 </style>

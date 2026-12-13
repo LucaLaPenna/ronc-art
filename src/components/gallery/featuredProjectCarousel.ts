@@ -1,3 +1,8 @@
+import {
+  coverflowQuery,
+  placeCoverflowSlides,
+} from './featuredProjectCoverflow';
+
 const gallery = document.querySelector<HTMLElement>('[data-featured-gallery]');
 if (gallery) {
   const track = gallery.querySelector<HTMLElement>('[data-featured-track]');
@@ -11,6 +16,10 @@ if (gallery) {
     '[data-featured-position]',
   );
   const controls = gallery.querySelector<HTMLElement>('.featured-controls');
+  const previous = gallery.querySelector<HTMLButtonElement>(
+    '[data-featured-previous]',
+  );
+  const next = gallery.querySelector<HTMLButtonElement>('[data-featured-next]');
   if (track && position && controls && slides.length > 1) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Rotates every 6 seconds, including while the page scrolls, so visitors
@@ -34,6 +43,12 @@ if (gallery) {
     };
     const goTo = (index: number) => {
       const target = (index + slides.length) % slides.length;
+      if (coverflowQuery.matches) {
+        selected = target;
+        placeCoverflowSlides(slides, selected);
+        update();
+        return;
+      }
       track.scrollTo({
         left: target * track.clientWidth,
         behavior: reducedMotion.matches ? 'instant' : 'smooth',
@@ -44,13 +59,16 @@ if (gallery) {
       schedule();
     };
     const update = () => {
-      selected = Math.max(
-        0,
-        Math.min(
-          slides.length - 1,
-          Math.round(track.scrollLeft / track.clientWidth),
-        ),
-      );
+      // On desktop the track does not scroll; goTo sets the selection.
+      if (!coverflowQuery.matches) {
+        selected = Math.max(
+          0,
+          Math.min(
+            slides.length - 1,
+            Math.round(track.scrollLeft / track.clientWidth),
+          ),
+        );
+      }
       position.textContent = `${selected + 1} of ${slides.length}`;
       dots.forEach((dot, index) => {
         if (index === selected) dot.setAttribute('aria-current', 'true');
@@ -66,6 +84,28 @@ if (gallery) {
         goTo(index);
       }),
     );
+    const step = (direction: number) => {
+      pause();
+      goTo(selected + direction);
+    };
+    previous?.addEventListener('click', () => step(-1));
+    next?.addEventListener('click', () => step(1));
+    // On desktop a click on a neighbouring photo brings it to the front
+    // instead of opening its project.
+    slides.forEach((slide, index) =>
+      slide.addEventListener('click', (event) => {
+        if (!coverflowQuery.matches || index === selected) return;
+        event.preventDefault();
+        pause();
+        goTo(index);
+      }),
+    );
+    const applyLayout = () => {
+      if (coverflowQuery.matches) placeCoverflowSlides(slides, selected);
+      else track.scrollTo({ left: selected * track.clientWidth });
+      update();
+    };
+    coverflowQuery.addEventListener('change', applyLayout);
     track.addEventListener('pointerdown', pause);
     track.addEventListener('wheel', pause, { passive: true });
     track.addEventListener('scroll', update, { passive: true });
@@ -99,14 +139,17 @@ if (gallery) {
       if (reducedMotion.matches) pause();
     });
     new ResizeObserver(() => {
-      track.scrollTo({
-        left: selected * track.clientWidth,
-        behavior: 'instant',
-      });
+      if (!coverflowQuery.matches) {
+        track.scrollTo({
+          left: selected * track.clientWidth,
+          behavior: 'instant',
+        });
+      }
       update();
     }).observe(track);
     controls.hidden = false;
-    update();
+    gallery.dataset.interactive = '';
+    applyLayout();
     schedule();
   }
 }
