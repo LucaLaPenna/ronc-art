@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { coverPhoto, projects } from '../../src/data/projects';
 import { projectMedia } from '../../src/data/projectMedia';
+import { services } from '../../src/data/services';
 
 describe('approved portfolio content', () => {
   afterEach(() => {
@@ -125,6 +126,15 @@ describe('approved portfolio content', () => {
         expect(photo.alt.trim()).not.toBe('');
         expect(photo.width).toBeGreaterThan(0);
         expect(photo.height).toBeGreaterThan(0);
+      }
+    }
+  });
+  it('tags every project with at least one listed service', () => {
+    const slugs = services.map((service) => service.slug as string);
+    for (const project of projects) {
+      expect(project.services.length).toBeGreaterThan(0);
+      for (const service of project.services) {
+        expect(slugs).toContain(service);
       }
     }
   });

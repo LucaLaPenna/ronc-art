@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectMediaGallery from '../../components/gallery/ProjectMediaGallery.astro';
 import BeforeAfter from '../../components/gallery/BeforeAfter.astro';
 import { projects, type Project } from '../../data/projects';
+import { serviceBySlug } from '../../data/services';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const projectServices = project.services.map(serviceBySlug);
 ---
 
 <BaseLayout title={`${project.title} | Ronc Art`} description={project.summary}>
@@ -29,6 +31,15 @@ const { project } = Astro.props;
         </p>
         <h1>{project.title}</h1>
         <p class="summary">{project.summary}</p>
+        {projectServices.length > 0 && (
+          <ul class="services" aria-label="Services in this project">
+            {projectServices.map((service) => (
+              <li>
+                <a href={`/services/${service.slug}/`}>{service.name}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
       <ProjectMediaGallery project={project} />
       {project.comparison && (
@@ -66,6 +77,22 @@ const { project } = Astro.props;
   }
   h1 {
     font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0;
+    margin: 0 0 2rem;
+    list-style: none;
+  }
+  .services a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--color-olive);
+    font-weight: var(--weight-strong);
+    text-underline-offset: 0.3rem;
   }
   .summary {
     font-size: var(--text-lg);
