@@ -76,13 +76,13 @@ export const projects: readonly Project[] = [
         src: mediaUrl('/outdoor/001-patio/after/patio-walkthrough.mp4'),
         poster: mediaUrl('/outdoor/001-patio/after/patio-finished.webp'),
         description:
-          'Walk through the finished side passage and rear patio, showing the paving, edging and area beside the doors. Silent video.',
+          'Walk through the finished side passage and rear patio, showing the paving, edging and area beside the doors.',
       },
       {
         src: mediaUrl('/outdoor/001-patio/after/entrance-walkthrough.mp4'),
         poster: mediaUrl('/outdoor/001-patio/after/side-path-finished.webp'),
         description:
-          'A closer look at the paving along the entrance path, including its border and the patterned tiles beside the door. Silent video.',
+          'A closer look at the paving along the entrance path, including its border and the patterned tiles beside the door.',
       },
     ],
   },
@@ -144,7 +144,7 @@ export const projects: readonly Project[] = [
           '/indoor/001-bathroom-tiling/after/bathroom-finished.webp',
         ),
         description:
-          'The bathroom stripped out, then the finished grey metro tiling around the bath and window. Silent video.',
+          'The bathroom stripped out, then the finished grey metro tiling around the bath and window.',
       },
       {
         src: mediaUrl(
@@ -154,7 +154,7 @@ export const projects: readonly Project[] = [
           '/indoor/001-bathroom-tiling/after/shower-room-finished.webp',
         ),
         description:
-          'Walk through the finished shower room, showing the floor tiles, the green tiled border and the tiling inside the shower. Silent video.',
+          'Walk through the finished shower room, showing the floor tiles, the green tiled border and the tiling inside the shower.',
       },
     ],
   },

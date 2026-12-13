@@ -6,7 +6,7 @@ The owner supplied the bathroom tiling photographs and videos in December
 also joins the homepage carousel as the third slide, after the two patio
 photographs.
 
-The project page contains five photographs and two silent, user-controlled
+The project page contains five photographs and two user-controlled
 videos, using the same gallery and video behaviour as the patio project.
 
 Website copies are WebP photographs (longest side 1280 px) and 1080 px H.264

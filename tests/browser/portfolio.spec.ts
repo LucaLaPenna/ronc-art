@@ -32,7 +32,7 @@ test('the bathroom tiling project is listed under indoor projects', async ({
   await expect(gallery.getByRole('status')).toHaveText('1 of 7');
 });
 
-test('project photos and silent videos are browsable without downloading video on arrival', async ({
+test('project photos and videos are browsable without downloading video on arrival', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -11,7 +11,7 @@ rotation for the rest of the visit. There is no play or pause button, at the
 owner's request. Hover, keyboard focus and a hidden browser tab suspend
 rotation. Reduced-motion preferences disable it.
 
-The project page contains five photographs and two silent, user-controlled
+The project page contains five photographs and two user-controlled
 videos. Arrow buttons, horizontal swiping and keyboard arrows/Home/End browse
 the gallery. Moving away from a playing video pauses it. Videos have posters,
 no autoplay and `preload="none"`. Video source URLs are attached only when the
