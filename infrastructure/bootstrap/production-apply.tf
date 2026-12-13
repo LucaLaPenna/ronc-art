@@ -175,6 +175,11 @@ resource "aws_iam_role_policy" "production_apply" {
       },
       {
         Effect   = "Allow"
+        Action   = ["dynamodb:CreateTable", "dynamodb:UpdateTable", "dynamodb:DeleteTable", "dynamodb:DescribeTable", "dynamodb:DescribeContinuousBackups", "dynamodb:DescribeTimeToLive", "dynamodb:ListTagsOfResource", "dynamodb:TagResource", "dynamodb:UntagResource"]
+        Resource = "arn:aws:dynamodb:${var.aws_region}:${var.aws_account_id}:table/ronc-art-contact-counter"
+      },
+      {
+        Effect   = "Allow"
         Action   = ["s3:GetObject", "s3:GetObjectVersion"]
         Resource = "arn:aws:s3:::ronc-art-artifacts-${var.aws_account_id}/contact/*"
       },

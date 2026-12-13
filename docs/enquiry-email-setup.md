@@ -4,9 +4,11 @@ The website form already has everything it needs in code: the browser posts to
 `/api/enquiries`, CloudFront routes that path to the contact Lambda, and the
 Lambda sends a plain-text email through Amazon SES. The customer's address is
 set as Reply-To, so replying from the mailbox answers the customer directly.
-The subject carries a unique reference made from the UK date and time plus
-two random characters, for example
-`Enquiry RA-261213-0929-K7 from Jane Smith`.
+Each enquiry is numbered in order, so the subject reads
+`Enquiry #12 from Jane Smith`. The number comes from a one-item DynamoDB
+table (`ronc-art-contact-counter`) that stores only the last number, never
+enquiry details. If the table cannot be reached, the email still sends with a
+date-time reference such as `Enquiry RA-261213-0929-K7 from Jane Smith`.
 
 What remains is configuration that only the owner can do. Nothing below is
 automated, and each step follows the approvals in
@@ -30,14 +32,22 @@ Optional, but recommended so enquiries do not land in spam: also create a
 CNAME records SES shows at 123 Reg. Export the current DNS first and leave the
 existing MX and mail records untouched.
 
-## 2. Upload the reviewed Lambda package
+## 2. Re-apply the bootstrap permissions
+
+The counter table needs new permissions in `infrastructure/bootstrap`: the
+release roles may create and read the table, and the contact Lambda may add
+one to it. Bootstrap is applied by hand, so run its reviewed plan and apply
+again in a private operator session, as in [AWS bootstrap](aws-bootstrap.md),
+before the first release that turns the contact backend on.
+
+## 3. Upload the reviewed Lambda package
 
 From the reviewed main commit, run `npm ci` then
 `bash scripts/packageContact.sh`, and upload `build/contact.zip` to the private,
 versioned `ronc-art-artifacts-<account id>` bucket as
 `contact/<commit sha>.zip`. Note the S3 **version ID** of the upload.
 
-## 3. Add the production environment secrets in GitHub
+## 4. Add the production environment secrets in GitHub
 
 In **Settings → Environments → production → Environment secrets**:
 
@@ -59,14 +69,14 @@ In **Settings → Environments → production → Environment secrets**:
 
 Keep any existing `production_certificate_arn` key in the same JSON object.
 
-## 4. Turn the form on and release
+## 5. Turn the form on and release
 
 1. In a reviewed pull request, set `enquiriesApproved` to `true` in
    `release-approval.json` once privacy wording and retention are agreed.
 2. Publish a new GitHub release as described in
    [production delivery](production-deployment.md). Approve the
    **production-infrastructure** plan: it should add the contact Lambda,
-   API and CloudFront `/api/enquiries` route.
+   counter table, API and CloudFront `/api/enquiries` route.
 3. Send a test enquiry with made-up details and confirm it arrives in the info
    mailbox, that Reply-To is the test address and that replying works.
 

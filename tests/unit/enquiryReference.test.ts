@@ -21,7 +21,13 @@ describe('enquiry reference', () => {
     expect(references.size).toBeGreaterThan(1);
   });
 
-  it('puts the reference and name in the subject', () => {
+  it('numbers the subject when the counter supplies a number', () => {
+    expect(createEnquirySubject(12, 'Jane Smith')).toBe(
+      'Enquiry #12 from Jane Smith',
+    );
+  });
+
+  it('puts the fallback reference and name in the subject', () => {
     expect(createEnquirySubject('RA-261213-0929-K7', 'Jane Smith')).toBe(
       'Enquiry RA-261213-0929-K7 from Jane Smith',
     );

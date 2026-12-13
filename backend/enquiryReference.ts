@@ -1,4 +1,5 @@
-// Unique without a database: UK date and time to the minute, plus two random
+// Fallback when the counter table cannot be reached, so an enquiry is never
+// lost over numbering: UK date and time to the minute, plus two random
 // characters so enquiries sent in the same minute still differ.
 const suffixAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -29,6 +30,11 @@ export function createEnquiryReference(
   return `RA-${parts.year}${parts.month}${parts.day}-${parts.hour}${parts.minute}-${suffix}`;
 }
 
-export function createEnquirySubject(reference: string, name: string): string {
-  return `Enquiry ${reference} from ${name}`;
+// A number from the counter gives "Enquiry #12"; otherwise the fallback reference.
+export function createEnquirySubject(
+  reference: number | string,
+  name: string,
+): string {
+  const label = typeof reference === 'number' ? `#${reference}` : reference;
+  return `Enquiry ${label} from ${name}`;
 }

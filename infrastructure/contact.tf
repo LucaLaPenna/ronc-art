@@ -21,6 +21,21 @@ resource "aws_cloudwatch_log_group" "contact" {
   retention_in_days = 14
 }
 
+# Holds one item: the last enquiry number, used for "Enquiry #N" subjects.
+# No enquiry contents or personal data are stored.
+resource "aws_dynamodb_table" "contact_counter" {
+  count                       = local.contact_enabled ? 1 : 0
+  name                        = "ronc-art-contact-counter"
+  billing_mode                = "PAY_PER_REQUEST"
+  hash_key                    = "id"
+  deletion_protection_enabled = true
+
+  attribute {
+    name = "id"
+    type = "S"
+  }
+}
+
 resource "aws_iam_role" "contact" {
   count = local.contact_enabled ? 1 : 0
   name  = "ronc-art-contact"
@@ -50,6 +65,11 @@ resource "aws_iam_role_policy" "contact" {
         Effect   = "Allow"
         Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
         Resource = "${aws_cloudwatch_log_group.contact[0].arn}:*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = "dynamodb:UpdateItem"
+        Resource = aws_dynamodb_table.contact_counter[0].arn
       },
       {
         Effect   = "Allow"
@@ -86,6 +106,7 @@ resource "aws_lambda_function" "contact" {
       WEBSITE_ORIGIN    = var.contact.website_origin
       SENDER_EMAIL      = var.contact.sender_email
       RECIPIENT_EMAIL   = var.contact.recipient_email
+      COUNTER_TABLE     = aws_dynamodb_table.contact_counter[0].name
     }
   }
 

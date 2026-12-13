@@ -30,6 +30,11 @@ resource "aws_iam_policy" "workload_boundary" {
       },
       {
         Effect   = "Allow"
+        Action   = ["dynamodb:UpdateItem"]
+        Resource = "arn:aws:dynamodb:${var.aws_region}:${var.aws_account_id}:table/ronc-art-contact-counter"
+      },
+      {
+        Effect   = "Allow"
         Action   = ["ses:SendEmail"]
         Resource = "arn:aws:ses:${var.aws_region}:${var.aws_account_id}:identity/*"
       }
