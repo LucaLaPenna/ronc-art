@@ -84,5 +84,7 @@ test('hero shows the title over the photos and leads to services, area and free 
   await expect(page.locator('#services')).toContainText(
     'Free site visit and quote',
   );
-  await expect(page.locator('#contact')).toContainText(/free site visit/i);
+  const contact = page.locator('#contact');
+  await expect(contact).toContainText(/site visit/i);
+  await expect(contact).toContainText(/free quote/i);
 });
