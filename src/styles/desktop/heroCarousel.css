@@ -3,8 +3,8 @@
    --offset (steps from the selected photo) and --distance (its size). */
 @media (min-width: 1024px) {
   #main .hero {
-    --coverflow-card-width: min(42rem, 50vw);
-    --coverflow-image-height: clamp(15rem, calc(100svh - 30rem), 28rem);
+    --coverflow-card-width: min(58rem, 62vw);
+    --coverflow-image-height: clamp(15rem, calc(100svh - 29rem), 38rem);
     display: flex;
     flex-direction: column;
     padding-block: 3rem 1.5rem;
@@ -97,12 +97,12 @@
   /* Arrows sit just outside the stacked photos: a neighbour's outer edge
      is 0.725 card widths from the centre (30% offset + half of 85% scale). */
   #main .featured-arrow-previous {
-    left: max(1.5rem, calc(50% - var(--coverflow-card-width) * 0.725 - 4.5rem));
+    left: max(1.5rem, calc(50% - var(--coverflow-card-width) * 0.725 - 4rem));
   }
   #main .featured-arrow-next {
     right: max(
       1.5rem,
-      calc(50% - var(--coverflow-card-width) * 0.725 - 4.5rem)
+      calc(50% - var(--coverflow-card-width) * 0.725 - 4rem)
     );
   }
 }
