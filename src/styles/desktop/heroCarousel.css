@@ -100,10 +100,7 @@
     left: max(1.5rem, calc(50% - var(--coverflow-card-width) * 0.725 - 4rem));
   }
   #main .featured-arrow-next {
-    right: max(
-      1.5rem,
-      calc(50% - var(--coverflow-card-width) * 0.725 - 4rem)
-    );
+    right: max(1.5rem, calc(50% - var(--coverflow-card-width) * 0.725 - 4rem));
   }
 }
 
