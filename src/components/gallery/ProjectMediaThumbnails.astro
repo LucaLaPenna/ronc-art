@@ -1,18 +1,17 @@
 ---
 import type { Project } from '../../data/projects';
+import { projectMedia } from '../../data/projectMedia';
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const total = project.photos.length + (project.videos?.length ?? 0);
-const thumbnails = [
-  ...project.photos.map((photo) => ({ src: photo.src, label: photo.alt })),
-  ...(project.videos ?? []).map((video) => ({
-    src: video.poster,
-    label: `Video: ${video.description}`,
-  })),
-];
+const thumbnails = projectMedia(project).map((item) =>
+  item.kind === 'photo'
+    ? { src: item.photo.src, label: item.photo.alt }
+    : { src: item.video.poster, label: `Video: ${item.video.description}` },
+);
+const total = thumbnails.length;
 ---
 
 <!-- The gallery script wires these buttons up and marks the current one. -->
