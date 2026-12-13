@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { projects } from '../../src/data/projects';
+import { coverPhoto, projects } from '../../src/data/projects';
 
 describe('approved portfolio content', () => {
   afterEach(() => {
@@ -11,7 +11,7 @@ describe('approved portfolio content', () => {
       (project) => project.slug === 'patio-and-paths',
     );
     expect(patio).toBeDefined();
-    expect(patio?.photos[0].src).toBe(
+    expect(patio && coverPhoto(patio)?.src).toBe(
       '/outdoor/001-patio/after/patio-finished.webp',
     );
     expect(
@@ -26,6 +26,23 @@ describe('approved portfolio content', () => {
       expect(video.description.length).toBeGreaterThan(0);
     }
   });
+  it('lists the bathroom tiling project under indoor projects with its videos', () => {
+    const bathroom = projects.find(
+      (project) => project.slug === 'bathroom-tiling',
+    );
+    expect(bathroom?.category).toBe('Indoor');
+    expect(bathroom && coverPhoto(bathroom)?.src).toBe(
+      '/indoor/001-bathroom-tiling/after/shower-room-finished.webp',
+    );
+    expect(bathroom?.photos).toHaveLength(5);
+    expect(bathroom?.videos).toHaveLength(2);
+    for (const video of bathroom?.videos ?? []) {
+      expect(video.src).toMatch(
+        /^\/indoor\/001-bathroom-tiling\/after\/[a-z-]+\.mp4$/,
+      );
+      expect(video.description.length).toBeGreaterThan(0);
+    }
+  });
   it('prefixes media with the configured CDN base URL', async () => {
     vi.stubEnv('PUBLIC_MEDIA_BASE_URL', 'https://media.example.net/');
     vi.resetModules();
@@ -33,13 +50,23 @@ describe('approved portfolio content', () => {
     const patio = cdnProjects.find(
       (project) => project.slug === 'patio-and-paths',
     );
-    expect(patio?.photos[0].src).toBe(
+    expect(patio && coverPhoto(patio)?.src).toBe(
       'https://media.example.net/outdoor/001-patio/after/patio-finished.webp',
     );
     for (const video of patio?.videos ?? []) {
       expect(video.src).toMatch(
         /^https:\/\/media\.example\.net\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/,
       );
+    }
+  });
+  it('orders gallery photographs before, during, then after the work', () => {
+    const stages = ['before', 'during', 'after'];
+    for (const project of projects) {
+      const order = project.photos.map((photo) =>
+        stages.findIndex((stage) => photo.src.includes(`/${stage}/`)),
+      );
+      expect(order).not.toContain(-1);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
     }
   });
   it('uses unique URL-safe project slugs', () => {

@@ -1,10 +1,10 @@
 ---
-import type { Project } from '../../data/projects';
+import { coverPhoto, type Project } from '../../data/projects';
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const photo = project.photos[0];
+const photo = coverPhoto(project);
 ---
 
 <article class="project-card">
