@@ -32,9 +32,13 @@ test('project photos and silent videos are browsable without downloading video o
   await expect(gallery.getByRole('status')).toHaveText('1 of 7');
   await expect(gallery.locator('video source[src]')).toHaveCount(0);
   expect(videoRequests).toHaveLength(0);
-  const next = gallery.getByRole('button', { name: 'Next photo or video' });
+  // Thumbnails work on every device; the arrows only show on hover.
+  const showSlide = (slide: number) =>
+    gallery
+      .getByRole('button', { name: new RegExp(`^${slide} of 7:`) })
+      .click();
   for (let slide = 2; slide <= 6; slide++) {
-    await next.click();
+    await showSlide(slide);
     await expect(gallery.getByRole('status')).toHaveText(slide + ' of 7');
   }
   const video = gallery.locator('video').first();
@@ -65,7 +69,7 @@ test('project photos and silent videos are browsable without downloading video o
   await expect(
     slide.getByRole('slider', { name: 'Video position' }),
   ).toBeVisible();
-  await next.click();
+  await showSlide(7);
   await expect(gallery.getByRole('status')).toHaveText('7 of 7');
   await expect
     .poll(() =>
@@ -79,6 +83,33 @@ test('project photos and silent videos are browsable without downloading video o
   await track.focus();
   await track.press('Home');
   await expect(gallery.getByRole('status')).toHaveText('1 of 7');
+});
+
+test('gallery arrows appear on the photo when hovered', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/projects/patio-and-paths/');
+  const gallery = page.getByRole('region', {
+    name: 'Project gallery',
+    exact: true,
+  });
+  await expect(
+    gallery.getByRole('heading', { name: 'Photos and videos' }),
+  ).toHaveCount(0);
+  const next = gallery.getByRole('button', { name: 'Next photo or video' });
+  if (testInfo.project.use.hasTouch) {
+    // Touch screens swipe or use the thumbnails instead.
+    await expect(next).toBeHidden();
+    return;
+  }
+  await expect(next).toHaveCSS('opacity', '0');
+  await gallery.locator('.media-stage').hover();
+  await expect(next).toHaveCSS('opacity', '1');
+  await next.click();
+  await expect(gallery.getByRole('status')).toHaveText('2 of 7');
+  await expect(
+    gallery.getByRole('button', { name: 'Previous photo or video' }),
+  ).toBeVisible();
 });
 
 test('project videos start when shown and pause when tapped', async ({

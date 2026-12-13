@@ -6,7 +6,13 @@ import { navigation } from '../../data/navigation';
 <header>
   <div class="container header">
     <a class="brand" href="/" aria-label="Ronc Art home">
-      <img src={business.logo} alt={business.name} width="240" height="225" />
+      <img
+        src="/images/ronc-logo-64.webp"
+        srcset="/images/ronc-logo-64.webp 1x, /images/ronc-logo-128.webp 2x, /images/ronc-logo-192.webp 3x"
+        alt={business.name}
+        width="64"
+        height="60"
+      />
     </a>
     <details class="mobile-menu" data-mobile-menu>
       <summary>Menu <span aria-hidden="true">☰</span></summary>
@@ -47,8 +53,9 @@ import { navigation } from '../../data/navigation';
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 1rem;
-    padding-block: 0.45rem;
+    /* No row gap: the closed mobile menu still takes an empty grid row. */
+    gap: 0 1rem;
+    padding-block: 0.3rem;
   }
   .brand {
     display: flex;
@@ -59,8 +66,10 @@ import { navigation } from '../../data/navigation';
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+  /* Pre-sized logo files at whole-pixel sizes (16:15) keep the thin
+     strokes sharp; the browser no longer shrinks a 240px image. */
   .brand img {
-    width: 76px;
+    width: 64px;
     height: auto;
     display: block;
   }
@@ -88,6 +97,7 @@ import { navigation } from '../../data/navigation';
   }
   .mobile-menu[open] nav {
     display: grid;
+    padding-block: 0.5rem;
   }
   .desktop-menu {
     display: none;

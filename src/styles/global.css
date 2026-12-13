@@ -21,7 +21,7 @@ body {
   font-family: var(--font-body);
   font-weight: var(--weight-regular);
   line-height: 1.65;
-  padding-bottom: calc(65px + env(safe-area-inset-bottom));
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
   font-synthesis-weight: none;
 }
@@ -84,6 +84,15 @@ img {
   max-width: 100%;
   height: auto;
 }
+/* Visible to screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .container {
   width: min(var(--content-width), 90%);
   margin-inline: auto;
@@ -113,7 +122,7 @@ img {
 }
 @media (max-width: 799px) {
   html {
-    scroll-padding-bottom: calc(65px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 }
 

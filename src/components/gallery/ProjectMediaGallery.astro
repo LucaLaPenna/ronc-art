@@ -12,69 +12,78 @@ const trackId = `media-${project.slug}`;
 ---
 
 <section class="media-gallery" data-media-gallery aria-label="Project gallery">
-  <div class="gallery-heading">
-    <h2>Photos and videos</h2>
-    <p>
-      Finished work and before photographs. Swipe, use the arrows or pick a
-      thumbnail.
-    </p>
-  </div>
-  <div class="media-controls" hidden>
-    <button
-      type="button"
-      aria-label="Previous photo or video"
-      aria-controls={trackId}
-      data-media-previous>←</button
-    >
-    <p role="status" aria-live="polite" aria-atomic="true" data-media-position>
-      1 of {total}
-    </p>
-    <button
-      type="button"
-      aria-label="Next photo or video"
-      aria-controls={trackId}
-      data-media-next>→</button
-    >
-  </div>
-  <div
-    id={trackId}
-    class="media-track"
-    data-media-track
-    role="region"
-    aria-label="Project photos and videos"
-    tabindex="0"
+  <p
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    data-media-position
   >
-    {
-      project.photos.map((photo, index) => (
-        <figure
-          class="media-slide"
-          role="group"
-          aria-label={`${index + 1} of ${total}: photograph`}
-        >
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-          <figcaption>{photo.alt}</figcaption>
-        </figure>
-      ))
-    }
-    {
-      project.videos?.map((video, index) => (
-        <figure
-          class="media-slide"
-          role="group"
-          aria-label={`${project.photos.length + index + 1} of ${total}: video`}
-        >
-          <ProjectVideoPlayer video={video} />
-          <figcaption>{video.description}</figcaption>
-        </figure>
-      ))
-    }
+    1 of {total}
+  </p>
+  <div class="media-stage">
+    <!-- Arrows sit on the photo and appear on hover or keyboard focus;
+         touch screens rely on swiping and the thumbnails instead. -->
+    <div class="media-controls" hidden>
+      <button
+        type="button"
+        class="media-arrow previous"
+        aria-label="Previous photo or video"
+        aria-controls={trackId}
+        data-media-previous
+      >
+        <span aria-hidden="true"></span>
+      </button>
+      <button
+        type="button"
+        class="media-arrow next"
+        aria-label="Next photo or video"
+        aria-controls={trackId}
+        data-media-next
+      >
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div
+      id={trackId}
+      class="media-track"
+      data-media-track
+      role="region"
+      aria-label="Project photos and videos"
+      tabindex="0"
+    >
+      {
+        project.photos.map((photo, index) => (
+          <figure
+            class="media-slide"
+            role="group"
+            aria-label={`${index + 1} of ${total}: photograph`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <figcaption>{photo.alt}</figcaption>
+          </figure>
+        ))
+      }
+      {
+        project.videos?.map((video, index) => (
+          <figure
+            class="media-slide"
+            role="group"
+            aria-label={`${project.photos.length + index + 1} of ${total}: video`}
+          >
+            <ProjectVideoPlayer video={video} />
+            <figcaption>{video.description}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
   </div>
   <ProjectMediaThumbnails project={project} />
 </section>
@@ -171,42 +180,76 @@ const trackId = `media-${project.slug}`;
 
 <style>
   .media-gallery {
+    --media-height: min(65vh, 740px);
     margin-block: 2.5rem;
   }
-  .gallery-heading p {
-    max-width: 60ch;
+  .media-stage {
+    position: relative;
   }
   .media-controls {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: var(--media-height);
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    justify-content: space-between;
+    padding-inline: 1rem;
+    pointer-events: none;
   }
   .media-controls[hidden] {
     display: none;
   }
-  .media-controls p {
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .media-controls button {
-    min-width: 48px;
-    min-height: 48px;
-    border: 1px solid var(--color-olive);
-    border-radius: var(--button-radius);
-    background: transparent;
-    color: var(--color-text);
-    font-size: 1.2rem;
+  .media-arrow {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 45%);
+    color: var(--color-ivory);
     cursor: pointer;
-    transition: background-color 160ms ease;
+    pointer-events: auto;
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      background-color 200ms ease;
   }
-  .media-controls button:hover:not(:disabled) {
-    background: color-mix(in oklab, var(--color-olive) 12%, transparent);
+  .media-stage:hover .media-arrow,
+  .media-arrow:focus-visible {
+    opacity: 1;
   }
-  .media-controls button:disabled {
-    opacity: 0.4;
-    cursor: default;
+  .media-arrow:hover {
+    background: rgb(0 0 0 / 70%);
+  }
+  .media-arrow:focus-visible {
+    outline: 3px solid var(--color-ivory);
+    outline-offset: 2px;
+  }
+  .media-arrow:disabled {
+    visibility: hidden;
+  }
+  /* A chevron drawn with borders, so it matches whichever typeface is used. */
+  .media-arrow span {
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+  .previous span {
+    margin-left: 5px;
+    transform: rotate(-135deg);
+  }
+  .next span {
+    margin-right: 5px;
+    transform: rotate(45deg);
+  }
+  @media (hover: none) {
+    .media-arrow {
+      display: none;
+    }
   }
   /* A dark stage lets portrait and landscape shots sit side by side without
      pale bars around them. */
@@ -234,7 +277,7 @@ const trackId = `media-${project.slug}`;
   .media-slide > img {
     display: block;
     width: 100%;
-    height: min(65vh, 740px);
+    height: var(--media-height);
     object-fit: contain;
     background: var(--color-black);
   }
@@ -245,8 +288,8 @@ const trackId = `media-${project.slug}`;
     color: color-mix(in oklab, var(--color-text) 80%, transparent);
   }
   @media (max-width: 600px) {
-    .media-slide > img {
-      height: 54vh;
+    .media-gallery {
+      --media-height: 54vh;
     }
   }
 </style>

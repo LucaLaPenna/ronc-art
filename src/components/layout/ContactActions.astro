@@ -5,21 +5,43 @@ const phone: string = business.contact.phone;
 ---
 
 <aside class="contact-actions" aria-label="Quick contact">
-  {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>Call us</a>}
-  <a href="/#contact">Contact us <span aria-hidden="true">↗</span></a>
+  {
+    phone && (
+      <a class="call" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        >
+          <path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" />
+        </svg>
+        Call us
+      </a>
+    )
+  }
+  <a class="contact" href="/#contact">Contact us</a>
 </aside>
 
 <style>
+  /* A floating dock in the site's own button styles: an olive primary
+     button and an olive outline button on a solid ivory surface, so page
+     text never shows through behind it. */
   .contact-actions {
     position: fixed;
     z-index: 5;
-    inset: auto 0 0;
+    inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
     display: flex;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
-    background: var(--color-black);
-    border-top: 1px solid
-      color-mix(in oklab, var(--color-stone) 35%, transparent);
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: calc(var(--button-radius) + 0.4rem);
+    background: var(--color-ivory);
+    box-shadow: 0 10px 30px -14px rgb(0 0 0 / 45%);
   }
   a {
     flex: 1;
@@ -29,23 +51,21 @@ const phone: string = business.contact.phone;
     gap: 0.5rem;
     min-height: 48px;
     padding: 0.5rem;
-    text-align: center;
-    border: 1px solid var(--button-on-dark-bg);
+    border: 1px solid transparent;
     border-radius: var(--button-radius);
-    background: var(--button-on-dark-bg);
-    color: var(--button-on-dark-fg);
-    text-decoration: none;
+    font-size: 0.95rem;
     font-weight: var(--weight-strong);
-    font-size: 0.9rem;
+    text-decoration: none;
   }
-  /* Calling is the secondary action, so it is outlined rather than filled. */
-  a:first-child:not(:last-child) {
-    background: transparent;
-    border-color: color-mix(in oklab, var(--color-ivory) 55%, transparent);
-    color: var(--color-ivory);
+  .call {
+    border-color: var(--button-secondary-border);
+    color: var(--button-secondary-fg);
+  }
+  .contact {
+    background: var(--button-bg);
+    color: var(--button-fg);
   }
   a:focus-visible {
-    outline-color: var(--color-ivory);
     outline-offset: 2px;
   }
   @media (min-width: 800px) {

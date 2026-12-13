@@ -1,16 +1,19 @@
 ---
 import ContactDetails from './ContactDetails.astro';
 import { release } from '../../data/release';
-import { business } from '../../data/business';
 
 const enabled = release.publicSite && release.enquiries;
 ---
 
 <section id="contact" class="section contact">
-  <div class="container">
-    <p class="eyebrow">Talk to us</p>
-    <h2>Get in touch</h2>
-    <ContactDetails />
+  <div class="container contact-layout">
+    <div class="contact-intro">
+      <h2>Get in touch</h2>
+      <p class="lead">
+        Tell us about your project and we will get back to you to arrange a site
+        visit, talk the job through with you and give you a free quote.
+      </p>
+    </div>
     {
       enabled || !release.publicSite ? (
         <form
@@ -19,13 +22,6 @@ const enabled = release.publicSite && release.enquiries;
           action="/api/enquiries"
           data-enabled={String(enabled)}
         >
-          <h3>{business.quote.label}</h3>
-          <p>{business.quote.summary}</p>
-          {!enabled && (
-            <p class="preview-note">
-              Preview only. This form will not send an enquiry.
-            </p>
-          )}
           <label for="enquiry-name">Name</label>
           <input
             class="field"
@@ -80,6 +76,10 @@ const enabled = release.publicSite && release.enquiries;
         <p>Call or email to book a free site visit and quote.</p>
       )
     }
+    <div class="contact-direct">
+      <p>Or, if you would rather, call or email us directly:</p>
+      <ContactDetails />
+    </div>
   </div>
 </section>
 
@@ -136,13 +136,28 @@ const enabled = release.publicSite && release.enquiries;
   .contact {
     background: var(--color-stone);
   }
+  /* One column: the form leads, with direct contact details after it. */
+  .contact-layout {
+    display: grid;
+    gap: 2rem;
+  }
+  .contact-layout > * {
+    width: 100%;
+    max-width: 42rem;
+  }
+  .contact-intro h2 {
+    margin-bottom: 0.5rem;
+  }
+  .contact-direct p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
   form {
     display: grid;
     gap: 0.75rem;
     width: 100%;
     min-width: 0;
     max-width: 42rem;
-    margin-top: 2rem;
     padding: clamp(1rem, 4vw, 2rem);
     background: var(--color-ivory);
     border-radius: var(--radius-lg);
@@ -154,10 +169,6 @@ const enabled = release.publicSite && release.enquiries;
     margin-top: 0.5rem;
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
-  }
-  .preview-note {
-    margin-top: 0;
-    font-size: var(--text-sm);
   }
   .consent {
     display: flex;
