@@ -23,24 +23,27 @@ const { project } = Astro.props;
     <div class="container">
       <header class="project-header">
         <p class="back">
-          <a href="/projects/"><span aria-hidden="true">←</span> All projects</a
-          >
+          <a href="/projects/">
+            <span aria-hidden="true">←</span> All projects
+          </a>
         </p>
         <p class="eyebrow">{project.category} project</p>
         <h1>{project.title}</h1>
         <p class="summary">{project.summary}</p>
       </header>
       <ProjectMediaGallery project={project} />
-      {
-        project.comparison && (
-          <BeforeAfter
-            id="project-comparison"
-            before={project.comparison.before}
-            after={project.comparison.after}
-          />
-        )
-      }
-      <p><a class="button" href="/#contact">Discuss your project</a></p>
+      {project.comparison && (
+        <BeforeAfter
+          id="project-comparison"
+          before={project.comparison.before}
+          after={project.comparison.after}
+        />
+      )}
+      <p>
+        <a class="button" href="/#contact">
+          Discuss your project
+        </a>
+      </p>
     </div>
   </section>
 </BaseLayout>

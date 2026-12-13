@@ -3,36 +3,34 @@ import { reviews } from '../../data/reviews';
 import { release } from '../../data/release';
 ---
 
-{
-  (reviews.length > 0 || !release.publicSite) && (
-    <section id="reviews" class="section" data-reveal>
-      <div class="container">
-        <p class="eyebrow">Customer experiences</p>
-        <h2>What our customers say.</h2>
-        {reviews.length ? (
-          <div class="reviews">
-            {reviews.map((review) => (
-              <figure>
-                <blockquote>{review.quote}</blockquote>
-                <figcaption>
-                  {review.customer}
-                  {review.sourceUrl && (
-                    <a href={review.sourceUrl}>Read original review</a>
-                  )}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          <p class="placeholder">
-            Verified customer reviews will be added before launch. No example
-            ratings or testimonials are displayed.
-          </p>
-        )}
-      </div>
-    </section>
-  )
-}
+{(reviews.length > 0 || !release.publicSite) && (
+  <section id="reviews" class="section" data-reveal>
+    <div class="container">
+      <p class="eyebrow">Customer experiences</p>
+      <h2>What our customers say.</h2>
+      {reviews.length ? (
+        <div class="reviews">
+          {reviews.map((review) => (
+            <figure>
+              <blockquote>{review.quote}</blockquote>
+              <figcaption>
+                {review.customer}
+                {review.sourceUrl && (
+                  <a href={review.sourceUrl}>Read original review</a>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p class="placeholder">
+          Verified customer reviews will be added before launch. No example
+          ratings or testimonials are displayed.
+        </p>
+      )}
+    </div>
+  </section>
+)}
 
 <style>
   .reviews {

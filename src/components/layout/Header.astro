@@ -15,13 +15,19 @@ import { navigation } from '../../data/navigation';
       />
     </a>
     <details class="mobile-menu" data-mobile-menu>
-      <summary>Menu <span aria-hidden="true">☰</span></summary>
+      <summary>
+        Menu <span aria-hidden="true">☰</span>
+      </summary>
       <nav aria-label="Mobile navigation">
-        {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+        {navigation.map(({ label, href }) => (
+          <a href={href}>{label}</a>
+        ))}
       </nav>
     </details>
     <nav class="desktop-menu" aria-label="Main navigation">
-      {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+      {navigation.map(({ label, href }) => (
+        <a href={href}>{label}</a>
+      ))}
     </nav>
   </div>
 </header>

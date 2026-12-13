@@ -5,30 +5,28 @@ import BeforeAfter from '../gallery/BeforeAfter.astro';
 const comparisons = projects.filter((project) => project.comparison);
 ---
 
-{
-  comparisons.length > 0 && (
-    <section id="transformations" class="section transformations" data-reveal>
-      <div class="container">
-        <p class="eyebrow">A fresh perspective</p>
-        <h2>From before to after.</h2>
-        <p>Slide to see the difference.</p>
-        {comparisons.map(
-          (project) =>
-            project.comparison && (
-              <article>
-                <h3>{project.title}</h3>
-                <BeforeAfter
-                  id={`comparison-${project.slug}`}
-                  before={project.comparison.before}
-                  after={project.comparison.after}
-                />
-              </article>
-            ),
-        )}
-      </div>
-    </section>
-  )
-}
+{comparisons.length > 0 && (
+  <section id="transformations" class="section transformations" data-reveal>
+    <div class="container">
+      <p class="eyebrow">A fresh perspective</p>
+      <h2>From before to after.</h2>
+      <p>Slide to see the difference.</p>
+      {comparisons.map(
+        (project) =>
+          project.comparison && (
+            <article>
+              <h3>{project.title}</h3>
+              <BeforeAfter
+                id={`comparison-${project.slug}`}
+                before={project.comparison.before}
+                after={project.comparison.after}
+              />
+            </article>
+          ),
+      )}
+    </div>
+  </section>
+)}
 
 <style>
   .transformations .container {

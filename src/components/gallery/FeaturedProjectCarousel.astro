@@ -9,61 +9,55 @@ const slides = projects.flatMap((project) => {
 });
 ---
 
-{
-  slides.length > 0 && (
-    <section
-      class="featured-gallery"
-      id="projects"
-      data-featured-gallery
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Completed work"
-    >
-      <div class="featured-track" data-featured-track id="featured-projects">
-        {slides.map(({ project, photo }, index) => (
-          <a
-            class="featured-slide"
-            href={`/projects/${project.slug}/`}
-            aria-label={`${project.title}: ${photo.alt}. View project photos and videos.`}
-            aria-roledescription="slide"
-            data-featured-slide
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchpriority={index === 0 ? 'high' : 'low'}
-              decoding="async"
-            />
-          </a>
+{slides.length > 0 && (
+  <section
+    class="featured-gallery"
+    id="projects"
+    data-featured-gallery
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Completed work"
+  >
+    <div class="featured-track" data-featured-track id="featured-projects">
+      {slides.map(({ project, photo }, index) => (
+        <a
+          class="featured-slide"
+          href={`/projects/${project.slug}/`}
+          aria-label={`${project.title}: ${photo.alt}. View project photos and videos.`}
+          aria-roledescription="slide"
+          data-featured-slide
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'low'}
+            decoding="async"
+          />
+        </a>
+      ))}
+    </div>
+    <div class="featured-controls" hidden>
+      <div class="featured-dots" role="group" aria-label="Choose project photo">
+        {slides.map(({ project }, index) => (
+          <button
+            type="button"
+            class="featured-dot"
+            data-featured-dot
+            aria-label={`Show ${project.title}, photo ${index + 1}`}
+            aria-current={index === 0 ? 'true' : undefined}
+            aria-controls="featured-projects"
+          />
         ))}
       </div>
-      <div class="featured-controls" hidden>
-        <div
-          class="featured-dots"
-          role="group"
-          aria-label="Choose project photo"
-        >
-          {slides.map(({ project }, index) => (
-            <button
-              type="button"
-              class="featured-dot"
-              data-featured-dot
-              aria-label={`Show ${project.title}, photo ${index + 1}`}
-              aria-current={index === 0 ? 'true' : undefined}
-              aria-controls="featured-projects"
-            />
-          ))}
-        </div>
-        <span class="sr-only" data-featured-position aria-live="off">
-          1 of {slides.length}
-        </span>
-      </div>
-    </section>
-  )
-}
+      <span class="sr-only" data-featured-position aria-live="off">
+        1 of {slides.length}
+      </span>
+    </div>
+  </section>
+)}
 
 <script>
   import './featuredProjectCarousel';

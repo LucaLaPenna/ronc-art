@@ -17,32 +17,32 @@ const images = [kitchen, finish, kitchen, finish, exterior];
     </p>
     <p class="quote-note">{business.quote.label} for every job.</p>
     <ul>
-      {
-        services.map((service, index) => (
-          <li>
-            <a href={`/services/${service.slug}/`}>
-              {!release.publicSite && (
-                <img
-                  src={images[index].src}
-                  alt=""
-                  width={images[index].width}
-                  height={images[index].height}
-                  loading="lazy"
-                />
-              )}
-              <div class="copy">
-                <h3>{service.name}</h3>
-                <p>{service.description}</p>
-                <span class="link">
-                  Explore service <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-            </a>
-          </li>
-        ))
-      }
+      {services.map((service, index) => (
+        <li>
+          <a href={`/services/${service.slug}/`}>
+            {!release.publicSite && (
+              <img
+                src={images[index].src}
+                alt=""
+                width={images[index].width}
+                height={images[index].height}
+                loading="lazy"
+              />
+            )}
+            <div class="copy">
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <span class="link">
+                Explore service <span aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
     </ul>
-    <a class="button" href="#contact">Book a free site visit</a>
+    <a class="button" href="#contact">
+      Book a free site visit
+    </a>
   </div>
 </section>
 

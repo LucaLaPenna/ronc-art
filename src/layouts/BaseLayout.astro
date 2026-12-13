@@ -27,25 +27,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       crossorigin
     />
     <meta name="description" content={description} />
-    {
-      release.publicSite ? (
-        <>
-          <link rel="canonical" href={canonical.href} />
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={description} />
-          <meta property="og:url" content={canonical.href} />
-          <meta property="og:type" content="website" />
-        </>
-      ) : (
-        <meta name="robots" content="noindex, nofollow" />
-      )
-    }
+    {release.publicSite ? (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:type" content="website" />
+      </>
+    ) : (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <Header />
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <Footer />
     <ContactActions />
   </body>

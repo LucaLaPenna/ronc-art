@@ -14,68 +14,66 @@ const enabled = release.publicSite && release.enquiries;
         visit, talk the job through with you and give you a free quote.
       </p>
     </div>
-    {
-      enabled || !release.publicSite ? (
-        <form
-          id="enquiry-form"
-          method="post"
-          action="/api/enquiries"
-          data-enabled={String(enabled)}
-        >
-          <label for="enquiry-name">Name</label>
-          <input
-            class="field"
-            id="enquiry-name"
-            name="name"
-            autocomplete="name"
-            required
-            maxlength="120"
-          />
-          <label for="enquiry-email">Email</label>
-          <input
-            class="field"
-            id="enquiry-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            maxlength="254"
-          />
-          <label for="enquiry-phone">Phone number</label>
-          <input
-            class="field"
-            id="enquiry-phone"
-            name="phone"
-            type="tel"
-            autocomplete="tel"
-            required
-            maxlength="32"
-          />
-          <label for="enquiry-message">
-            Tell me about your project (optional)
-          </label>
-          <textarea
-            class="field"
-            id="enquiry-message"
-            name="message"
-            maxlength="2000"
-            rows="5"
-          />
-          <label class="consent">
-            <input type="checkbox" name="consent" required />I agree to be
-            contacted about this enquiry and have read the privacy notice.
-          </label>
-          <a href="/privacy/">Read the privacy notice</a>
-          <button class="button" type="submit" disabled>
-            Send enquiry
-          </button>
-          <p role="status" aria-live="polite" />
-          <noscript>JavaScript is required to submit this form.</noscript>
-        </form>
-      ) : (
-        <p>Call or email to book a free site visit and quote.</p>
-      )
-    }
+    {enabled || !release.publicSite ? (
+      <form
+        id="enquiry-form"
+        method="post"
+        action="/api/enquiries"
+        data-enabled={String(enabled)}
+      >
+        <label for="enquiry-name">Name</label>
+        <input
+          class="field"
+          id="enquiry-name"
+          name="name"
+          autocomplete="name"
+          required
+          maxlength="120"
+        />
+        <label for="enquiry-email">Email</label>
+        <input
+          class="field"
+          id="enquiry-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+        />
+        <label for="enquiry-phone">Phone number</label>
+        <input
+          class="field"
+          id="enquiry-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          required
+          maxlength="32"
+        />
+        <label for="enquiry-message">
+          Tell me about your project (optional)
+        </label>
+        <textarea
+          class="field"
+          id="enquiry-message"
+          name="message"
+          maxlength="2000"
+          rows="5"
+        />
+        <label class="consent">
+          <input type="checkbox" name="consent" required />I agree to be
+          contacted about this enquiry and have read the privacy notice.
+        </label>
+        <a href="/privacy/">Read the privacy notice</a>
+        <button class="button" type="submit" disabled>
+          Send enquiry
+        </button>
+        <p role="status" aria-live="polite" />
+        <noscript>JavaScript is required to submit this form.</noscript>
+      </form>
+    ) : (
+      <p>Call or email to book a free site visit and quote.</p>
+    )}
     <div class="contact-direct">
       <p>Or, if you would rather, call or email us directly:</p>
       <ContactDetails />

@@ -8,7 +8,9 @@ import FeaturedProjectCarousel from '../gallery/FeaturedProjectCarousel.astro';
   <!-- Overlay ignores pointer events so the photo links underneath stay clickable. -->
   <div class="hero-overlay">
     <div class="container hero-copy">
-      <p class="eyebrow">{business.name} · {business.location}</p>
+      <p class="eyebrow">
+        {business.name} · {business.location}
+      </p>
       <h1 id="hero-heading">{business.description}</h1>
       <a class="scroll-cue" href="#services">
         See what we do <span aria-hidden="true">↓</span>

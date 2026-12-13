@@ -17,9 +17,8 @@ const { video } = Astro.props;
     aria-label={video.description}
   >
     <source data-src={video.src} type="video/mp4" />
-    Your browser cannot play this video. <a href={video.src}
-      >Download the video</a
-    >.
+    Your browser cannot play this video.{' '}
+    <a href={video.src}>Download the video</a>.
   </video>
   <div class="video-controls" hidden>
     <button type="button" data-video-skip="-10" aria-label="Back 10 seconds">
@@ -43,14 +42,15 @@ const { video } = Astro.props;
     data-video-seek
     hidden
   />
-  <noscript><p><a href={video.src}>Open video</a></p></noscript>
+  <noscript>
+    <p>
+      <a href={video.src}>Open video</a>
+    </p>
+  </noscript>
 </div>
 
 <script>
-  // Videos start by themselves when their slide is shown (the gallery sends
-  // "media:show"), and a tap on the picture pauses or resumes them. Visitors
-  // who prefer reduced motion get no autoplay; the source is attached only
-  // when a video is first played, so nothing downloads on arrival.
+  // Load on first playback; respect reduced motion and visitor pauses.
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   document
