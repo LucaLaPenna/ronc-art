@@ -88,16 +88,24 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'bathroom-tiling',
-    title: 'Bathroom and shower room tiling',
+    title: 'Bathroom tiling, bath to shower',
     summary:
-      'Wall and floor tiling in a shower room and a bathroom, from strip-out to finish.',
+      'Wall and floor tiling in a bathroom where the bath made way for a shower, from strip-out to finish.',
     category: 'Indoor',
     photos: [
       {
         src: mediaUrl(
+          '/indoor/001-bathroom-tiling/before/bathroom-with-bath.webp',
+        ),
+        alt: 'The bathroom before the work, with the bath and grey metro wall tiles around the window',
+        width: 1280,
+        height: 1280,
+      },
+      {
+        src: mediaUrl(
           '/indoor/001-bathroom-tiling/before/shower-room-stripped-out.webp',
         ),
-        alt: 'The shower room stripped back to the floorboards before the work',
+        alt: 'The bathroom stripped back to the floorboards before the work',
         width: 960,
         height: 1280,
       },
@@ -121,30 +129,22 @@ export const projects: readonly Project[] = [
         src: mediaUrl(
           '/indoor/001-bathroom-tiling/after/shower-room-finished.webp',
         ),
-        alt: 'Finished shower room with pale wall and floor tiles and a green tiled border',
+        alt: 'The finished bathroom with pale wall and floor tiles and a green tiled border',
         width: 1280,
         height: 1280,
         featured: true,
-      },
-      {
-        src: mediaUrl(
-          '/indoor/001-bathroom-tiling/after/bathroom-finished.webp',
-        ),
-        alt: 'Finished bathroom with grey metro wall tiles around the bath and window',
-        width: 1280,
-        height: 1280,
       },
     ],
     videos: [
       {
         src: mediaUrl(
-          '/indoor/001-bathroom-tiling/after/bathroom-strip-out-to-finish.mp4',
+          '/indoor/001-bathroom-tiling/before/bathroom-with-bath.mp4',
         ),
         poster: mediaUrl(
-          '/indoor/001-bathroom-tiling/after/bathroom-finished.webp',
+          '/indoor/001-bathroom-tiling/before/bathroom-with-bath.webp',
         ),
         description:
-          'The bathroom stripped out, then the finished grey metro tiling around the bath and window.',
+          'The bathroom before the work, with the bath and the original grey metro tiling around the window.',
       },
       {
         src: mediaUrl(
@@ -154,7 +154,7 @@ export const projects: readonly Project[] = [
           '/indoor/001-bathroom-tiling/after/shower-room-finished.webp',
         ),
         description:
-          'Walk through the finished shower room, showing the floor tiles, the green tiled border and the tiling inside the shower.',
+          'Walk through the finished bathroom, showing the floor tiles, the green tiled border and the tiling inside the shower.',
       },
     ],
   },

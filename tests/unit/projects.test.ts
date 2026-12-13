@@ -38,7 +38,7 @@ describe('approved portfolio content', () => {
     expect(bathroom?.videos).toHaveLength(2);
     for (const video of bathroom?.videos ?? []) {
       expect(video.src).toMatch(
-        /^\/indoor\/001-bathroom-tiling\/after\/[a-z-]+\.mp4$/,
+        /^\/indoor\/001-bathroom-tiling\/(before|after)\/[a-z-]+\.mp4$/,
       );
       expect(video.description.length).toBeGreaterThan(0);
     }

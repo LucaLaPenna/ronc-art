@@ -66,9 +66,9 @@ The bathroom tiling project expects:
 
 ```text
 indoor/001-bathroom-tiling/after/shower-room-finished.webp
-indoor/001-bathroom-tiling/after/bathroom-finished.webp
+indoor/001-bathroom-tiling/before/bathroom-with-bath.webp
 indoor/001-bathroom-tiling/after/shower-room-walkthrough.mp4
-indoor/001-bathroom-tiling/after/bathroom-strip-out-to-finish.mp4
+indoor/001-bathroom-tiling/before/bathroom-with-bath.mp4
 indoor/001-bathroom-tiling/during/shower-room-tiling.webp
 indoor/001-bathroom-tiling/before/shower-room-stripped-out.webp
 indoor/001-bathroom-tiling/before/shower-tray-area.webp

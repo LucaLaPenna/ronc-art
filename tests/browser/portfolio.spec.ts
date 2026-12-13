@@ -22,7 +22,7 @@ test('the bathroom tiling project is listed under indoor projects', async ({
   await page.goto('/projects/');
   const indoor = page.getByRole('region', { name: 'Indoor projects' });
   await indoor
-    .getByRole('link', { name: /Bathroom and shower room tiling/ })
+    .getByRole('link', { name: /Bathroom tiling, bath to shower/ })
     .click();
   await expect(page).toHaveURL(/\/projects\/bathroom-tiling\/$/);
   const gallery = page.getByRole('region', {
