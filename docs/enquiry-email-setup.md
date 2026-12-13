@@ -4,7 +4,9 @@ The website form already has everything it needs in code: the browser posts to
 `/api/enquiries`, CloudFront routes that path to the contact Lambda, and the
 Lambda sends a plain-text email through Amazon SES. The customer's address is
 set as Reply-To, so replying from the mailbox answers the customer directly.
-The subject reads `New website enquiry from <name>`.
+The subject carries a unique reference made from the UK date and time plus
+two random characters, for example
+`Enquiry RA-261213-0929-K7 from Jane Smith`.
 
 What remains is configuration that only the owner can do. Nothing below is
 automated, and each step follows the approvals in

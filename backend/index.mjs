@@ -1,6 +1,10 @@
 /* global process */
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 import { createContactHandler } from './contactHandler.js';
+import {
+  createEnquiryReference,
+  createEnquirySubject,
+} from './enquiryReference.js';
 
 const client = new SESv2Client({});
 const { ENQUIRIES_ENABLED, WEBSITE_ORIGIN, SENDER_EMAIL, RECIPIENT_EMAIL } =
@@ -18,7 +22,10 @@ export const handler = createContactHandler({
         Content: {
           Simple: {
             Subject: {
-              Data: `New website enquiry from ${enquiry.name}`,
+              Data: createEnquirySubject(
+                createEnquiryReference(),
+                enquiry.name,
+              ),
               Charset: 'UTF-8',
             },
             Body: {
