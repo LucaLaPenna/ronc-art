@@ -46,5 +46,5 @@
 
   --header-height: 4.5rem;
   --content-width: 1200px;
-  --section-space: clamp(3rem, 7vw, 6rem);
+  --section-space: clamp(2rem, 4vw, 3.5rem);
 }
