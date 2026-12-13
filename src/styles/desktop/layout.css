@@ -19,6 +19,15 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* FAQ lines up with the other sections' left edge; only the question
+     list keeps a readable width. */
+  #main #faq .container {
+    max-width: none;
+  }
+  #main #faq .questions {
+    max-width: 50rem;
+  }
+
   /* Contact: the form on the left, call and email options beside it. */
   #main .contact-layout {
     grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
