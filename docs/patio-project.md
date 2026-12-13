@@ -5,7 +5,7 @@ the finished patio cover for the website. The project is at
 `/projects/patio-and-paths/`, linked from the homepage images and portfolio.
 
 The homepage hero shows two genuine finished-work images full width behind the
-main heading. Images change every 30 seconds. Scrolling the page, swiping,
+main heading. Images change every 6 seconds and keep changing while the page scrolls. Swiping,
 mouse-wheel interaction, the slide dots or keyboard arrows stop automatic
 rotation for the rest of the visit. There is no play or pause button, at the
 owner's request. Hover, keyboard focus and a hidden browser tab suspend

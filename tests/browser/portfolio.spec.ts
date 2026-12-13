@@ -136,7 +136,7 @@ test('homepage photo carousel respects reduced motion and manual overrides', asy
   await expect(page).toHaveURL(/\/projects\/patio-and-paths\/$/);
 });
 
-test('homepage carousel advances every 30 seconds then stops after manual navigation', async ({
+test('homepage carousel advances every 6 seconds then stops after manual navigation', async ({
   page,
 }) => {
   await page.clock.install();
@@ -147,9 +147,9 @@ test('homepage carousel advances every 30 seconds then stops after manual naviga
     exact: true,
   });
   const position = carousel.locator('[data-featured-position]');
-  await page.clock.runFor(20_000);
+  await page.clock.runFor(4_000);
   await expect(position).toHaveText('1 of 2');
-  await page.clock.runFor(11_000);
+  await page.clock.runFor(3_000);
   await expect(position).toHaveText('2 of 2');
   await carousel.getByRole('button', { name: /photo 1$/ }).click();
   await page.clock.runFor(1200);
@@ -162,7 +162,7 @@ test('homepage carousel advances every 30 seconds then stops after manual naviga
   ).toHaveCount(0);
 });
 
-test('homepage carousel stops rotating once the visitor scrolls the page', async ({
+test('homepage carousel keeps rotating while the visitor scrolls the page', async ({
   page,
 }) => {
   await page.clock.install();
@@ -172,6 +172,9 @@ test('homepage carousel stops rotating once the visitor scrolls the page', async
     .getByRole('region', { name: 'Completed work', exact: true })
     .locator('[data-featured-position]');
   await page.evaluate(() => window.scrollTo(0, 400));
-  await page.clock.runFor(62_000);
-  await expect(position).toHaveText('1 of 2');
+  // Keep the pointer off the photos, since hovering pauses rotation.
+  const viewport = page.viewportSize()!;
+  await page.mouse.move(viewport.width - 1, viewport.height - 1);
+  await page.clock.runFor(7_000);
+  await expect(position).toHaveText('2 of 2');
 });
