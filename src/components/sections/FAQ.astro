@@ -7,16 +7,16 @@ import { questions } from '../../data/faq';
     <p class="eyebrow">Good to know</p>
     <h2>Frequently asked questions.</h2>
     <div class="questions">
-      {
-        questions.map(({ question, answer }) => (
-          <details class="disclosure">
-            <summary>{question}</summary>
-            <p>{answer}</p>
-          </details>
-        ))
-      }
+      {questions.map(({ question, answer }) => (
+        <details class="disclosure">
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
     </div>
-    <p>Have another question? <a href="#contact">Get in touch.</a></p>
+    <p>
+      Have another question? <a href="#contact">Get in touch.</a>
+    </p>
   </div>
 </section>
 

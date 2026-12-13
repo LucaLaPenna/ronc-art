@@ -30,9 +30,15 @@ const { before, after, id } = Astro.props;
         decoding="async"
       />
     </div>
-    <div class="divider" aria-hidden="true"><span>↔</span></div>
-    <span class="before-label" aria-hidden="true">Before</span>
-    <span class="after-label" aria-hidden="true">After</span>
+    <div class="divider" aria-hidden="true">
+      <span>↔</span>
+    </div>
+    <span class="before-label" aria-hidden="true">
+      Before
+    </span>
+    <span class="after-label" aria-hidden="true">
+      After
+    </span>
   </div>
   <label for={id}>Before and after comparison</label>
   <input

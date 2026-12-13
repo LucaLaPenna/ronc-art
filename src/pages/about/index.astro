@@ -15,13 +15,17 @@ import { about, business } from '../../data/business';
         Independent building and property services in Cambridge.
       </p>
       <div class="about-copy">
-        {about.map((paragraph) => <p>{paragraph}</p>)}
+        {about.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
         <p>
           Led by {business.owner}, Ronc Art works with homeowners and businesses
           on practical improvements, renovations and finishing work.
         </p>
       </div>
-      <a class="button" href="/#contact">Discuss your project</a>
+      <a class="button" href="/#contact">
+        Discuss your project
+      </a>
     </div>
   </section>
 </BaseLayout>

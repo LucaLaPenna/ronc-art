@@ -52,37 +52,33 @@ const trackId = `media-${project.slug}`;
       aria-label="Project photos and videos"
       tabindex="0"
     >
-      {
-        project.photos.map((photo, index) => (
-          <figure
-            class="media-slide"
-            role="group"
-            aria-label={`${index + 1} of ${total}: photograph`}
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-            <figcaption>{photo.alt}</figcaption>
-          </figure>
-        ))
-      }
-      {
-        project.videos?.map((video, index) => (
-          <figure
-            class="media-slide"
-            role="group"
-            aria-label={`${project.photos.length + index + 1} of ${total}: video`}
-          >
-            <ProjectVideoPlayer video={video} />
-            <figcaption>{video.description}</figcaption>
-          </figure>
-        ))
-      }
+      {project.photos.map((photo, index) => (
+        <figure
+          class="media-slide"
+          role="group"
+          aria-label={`${index + 1} of ${total}: photograph`}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+          <figcaption>{photo.alt}</figcaption>
+        </figure>
+      ))}
+      {project.videos?.map((video, index) => (
+        <figure
+          class="media-slide"
+          role="group"
+          aria-label={`${project.photos.length + index + 1} of ${total}: video`}
+        >
+          <ProjectVideoPlayer video={video} />
+          <figcaption>{video.description}</figcaption>
+        </figure>
+      ))}
     </div>
   </div>
   <ProjectMediaThumbnails project={project} />

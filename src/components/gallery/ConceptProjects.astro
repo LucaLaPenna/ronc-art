@@ -16,21 +16,19 @@ const photos = [
 ];
 ---
 
-{
-  photos.map(({ image, title, alt }) => (
-    <article class="concept">
-      <h3>{title}</h3>
-      <img
-        src={image.src}
-        alt={alt}
-        width={image.width}
-        height={image.height}
-        loading="lazy"
-      />
-      <p>Illustrative project preview · not completed work</p>
-    </article>
-  ))
-}
+{photos.map(({ image, title, alt }) => (
+  <article class="concept">
+    <h3>{title}</h3>
+    <img
+      src={image.src}
+      alt={alt}
+      width={image.width}
+      height={image.height}
+      loading="lazy"
+    />
+    <p>Illustrative project preview · not completed work</p>
+  </article>
+))}
 
 <style>
   .concept {

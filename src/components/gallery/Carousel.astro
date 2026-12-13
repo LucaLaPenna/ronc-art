@@ -13,11 +13,18 @@ const { id, label } = Astro.props;
       type="button"
       aria-label="Previous project"
       aria-controls={id}
-      data-previous>←</button
+      data-previous
     >
-    <button type="button" aria-label="Next project" aria-controls={id} data-next
-      >→</button
+      ←
+    </button>
+    <button
+      type="button"
+      aria-label="Next project"
+      aria-controls={id}
+      data-next
     >
+      →
+    </button>
   </div>
   <div
     id={id}

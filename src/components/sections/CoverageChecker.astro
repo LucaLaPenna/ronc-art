@@ -15,19 +15,29 @@ import { nearbyDistricts, boundaryDistricts } from '../../data/coverage';
         autocomplete="postal-code"
         required
       />
-      <button class="button button-secondary" type="submit"> Check </button>
+      <button class="button button-secondary" type="submit">
+        Check
+      </button>
     </div>
     <p class="result" role="status" data-result></p>
   </form>
   <details class="disclosure">
     <summary>View postcode districts</summary>
-    <p><strong>Cambridge and surrounding districts</strong></p>
+    <p>
+      <strong>Cambridge and surrounding districts</strong>
+    </p>
     <ul class="districts">
-      {nearbyDistricts.map((district) => <li>{district}</li>)}
+      {nearbyDistricts.map((district) => (
+        <li>{district}</li>
+      ))}
     </ul>
-    <p><strong>Nearby or boundary districts</strong></p>
+    <p>
+      <strong>Nearby or boundary districts</strong>
+    </p>
     <ul class="districts">
-      {boundaryDistricts.map((district) => <li>{district}</li>)}
+      {boundaryDistricts.map((district) => (
+        <li>{district}</li>
+      ))}
     </ul>
     <p>
       Indicative districts only. Some addresses may be outside the radius; other

@@ -17,19 +17,17 @@ const thumbnails = [
 
 <!-- The gallery script wires these buttons up and marks the current one. -->
 <ol class="media-thumbnails" aria-label="Jump to a photo or video" hidden>
-  {
-    thumbnails.map((thumbnail, index) => (
-      <li>
-        <button
-          type="button"
-          data-media-goto={index}
-          aria-label={`${index + 1} of ${total}: ${thumbnail.label}`}
-        >
-          <img src={thumbnail.src} alt="" loading="lazy" decoding="async" />
-        </button>
-      </li>
-    ))
-  }
+  {thumbnails.map((thumbnail, index) => (
+    <li>
+      <button
+        type="button"
+        data-media-goto={index}
+        aria-label={`${index + 1} of ${total}: ${thumbnail.label}`}
+      >
+        <img src={thumbnail.src} alt="" loading="lazy" decoding="async" />
+      </button>
+    </li>
+  ))}
 </ol>
 
 <style>

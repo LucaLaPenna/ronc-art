@@ -6,7 +6,9 @@ import { about } from '../../data/business';
   <div class="container">
     <div class="about-copy">
       <h2>About Ronc Art</h2>
-      {about.map((paragraph) => <p>{paragraph}</p>)}
+      {about.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
       <a href="#contact">Discuss your project</a>
     </div>
   </div>

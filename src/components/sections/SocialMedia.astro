@@ -11,19 +11,17 @@ const links = [
   <div class="container">
     <h2 id="social-heading">Follow our work.</h2>
     <p>Updates and completed projects on social media.</p>
-    {
-      links.length > 0 ? (
-        <ul>
-          {links.map(({ name, url }) => (
-            <li>
-              <a href={url}>{name} ↗</a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="preview-note">Verified profile links to be supplied.</p>
-      )
-    }
+    {links.length > 0 ? (
+      <ul>
+        {links.map(({ name, url }) => (
+          <li>
+            <a href={url}>{name} ↗</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="preview-note">Verified profile links to be supplied.</p>
+    )}
   </div>
 </section>
 

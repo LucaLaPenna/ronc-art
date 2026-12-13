@@ -11,20 +11,20 @@ const socialLinks = [
 <footer>
   <div class="container">
     <div class="footer-top">
-      <p><strong>{business.name}</strong> · {business.location}</p>
-      {
-        socialLinks.length > 0 && (
-          <ul class="social" aria-label="Follow us">
-            {socialLinks.map(({ name, url }) => (
-              <li>
-                <a href={url} aria-label={`${business.name} on ${name}`}>
-                  <SocialIcon name={name} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      <p>
+        <strong>{business.name}</strong> · {business.location}
+      </p>
+      {socialLinks.length > 0 && (
+        <ul class="social" aria-label="Follow us">
+          {socialLinks.map(({ name, url }) => (
+            <li>
+              <a href={url} aria-label={`${business.name} on ${name}`}>
+                <SocialIcon name={name} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
     <nav aria-label="Legal information">
       <a href="/privacy/">Privacy notice</a>
