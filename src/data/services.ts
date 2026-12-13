@@ -37,7 +37,7 @@ export const services = [
       'We lay floors indoors and out, from tiled floors in bathrooms to paved patios and paths.',
       'A good floor depends on the ground beneath it, so we prepare and level the base before laying the finish.',
     ],
-    photoProject: 'bathroom-tiling',
+    photoProject: 'patio-and-paths',
   },
   {
     slug: 'painting-decorating',
@@ -55,7 +55,7 @@ export const services = [
       'We improve gardens and the outside of properties, including patios, paths and edging.',
       'Outdoor work starts with clearing and preparing the ground, so the finished surface stays level and drains well.',
     ],
-    photoProject: 'patio-and-paths',
+    photoProject: 'garden-patio-and-side-path',
   },
 ] as const satisfies readonly Service[];
 
