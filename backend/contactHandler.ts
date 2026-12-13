@@ -43,6 +43,9 @@ export function createContactHandler(config: Configuration) {
     }
 
     const result = validateEnquiry(request.body);
+    if (!result.ok && result.reason === 'spam') {
+      return response(202, 'Enquiry received.');
+    }
     if (!result.ok) {
       return response(
         result.reason === 'too_large' ? 413 : 400,

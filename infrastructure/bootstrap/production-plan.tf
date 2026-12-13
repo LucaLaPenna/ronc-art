@@ -112,6 +112,11 @@ resource "aws_iam_role_policy" "production_plan" {
       },
       {
         Effect   = "Allow"
+        Action   = ["dynamodb:DescribeTable", "dynamodb:DescribeContinuousBackups", "dynamodb:DescribeTimeToLive", "dynamodb:ListTagsOfResource"]
+        Resource = "arn:aws:dynamodb:${var.aws_region}:${var.aws_account_id}:table/ronc-art-contact-counter"
+      },
+      {
+        Effect   = "Allow"
         Action   = ["logs:DescribeLogGroups", "logs:ListTagsForResource"]
         Resource = "*"
       }

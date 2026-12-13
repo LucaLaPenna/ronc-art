@@ -43,6 +43,15 @@ describe('enquiry validation', () => {
     },
   );
 
+  it('accepts an empty honeypot and flags a filled one as spam', () => {
+    expect(validateEnquiry(JSON.stringify({ ...valid, website: '' })).ok).toBe(
+      true,
+    );
+    expect(
+      validateEnquiry(JSON.stringify({ ...valid, website: 'spam.example' })),
+    ).toEqual({ ok: false, reason: 'spam' });
+  });
+
   it('rejects oversized payloads before parsing', () => {
     expect(validateEnquiry('x'.repeat(4097))).toEqual({
       ok: false,

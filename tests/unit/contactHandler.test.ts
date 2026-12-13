@@ -43,6 +43,18 @@ describe('contact handler', () => {
     expect(result.body).not.toContain('customer@example.com');
   });
 
+  it('pretends success without sending when the honeypot is filled', async () => {
+    const send = vi.fn();
+    const handler = createContactHandler({ enabled: true, origin, send });
+    const body = JSON.stringify({
+      ...JSON.parse(request.body),
+      website: 'spam.example',
+    });
+    const result = await handler({ ...request, body });
+    expect(result.statusCode).toBe(202);
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it('returns a generic error on delivery failure', async () => {
     const send = vi.fn().mockRejectedValue(new Error('private detail'));
     const handler = createContactHandler({ enabled: true, origin, send });
