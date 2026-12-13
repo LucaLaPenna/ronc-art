@@ -2,6 +2,7 @@
 import { projects } from '../../data/projects';
 
 const slides = projects.flatMap((project) => {
+  if (project.homepageCarousel === false) return [];
   const featured = project.photos.filter((photo) => photo.featured);
   return (featured.length ? featured : project.photos.slice(0, 1)).map(
     (photo) => ({ project, photo }),

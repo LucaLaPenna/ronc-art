@@ -20,6 +20,8 @@ The homepage opens with the business name and heading over a full-width
 carousel of genuine finished-work photographs, then "See what we do" leads to
 services, the service area and the free site visit offer. Slide order follows
 the photos marked `featured` in `src/data/projects.ts`; put the strongest first.
+Set `homepageCarousel: false` on a project to leave it out of the carousel
+(the bathroom project is left out).
 Headings use a locally available serif stack; no remote fonts are loaded.
 
 ## Service card photos
