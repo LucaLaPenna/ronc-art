@@ -5,6 +5,9 @@ export interface Service {
   // Short paragraphs for the service page. Describe only work Giuseppe
   // has confirmed he carries out.
   details: readonly string[];
+  // Project whose cover photo illustrates the service card. Pick a different
+  // project for each service so no photo repeats on the homepage.
+  photoProject?: string;
 }
 
 export const services = [
@@ -34,6 +37,7 @@ export const services = [
       'We lay floors indoors and out, from tiled floors in bathrooms to paved patios and paths.',
       'A good floor depends on the ground beneath it, so we prepare and level the base before laying the finish.',
     ],
+    photoProject: 'bathroom-tiling',
   },
   {
     slug: 'painting-decorating',
@@ -51,6 +55,7 @@ export const services = [
       'We improve gardens and the outside of properties, including patios, paths and edging.',
       'Outdoor work starts with clearing and preparing the ground, so the finished surface stays level and drains well.',
     ],
+    photoProject: 'patio-and-paths',
   },
 ] as const satisfies readonly Service[];
 

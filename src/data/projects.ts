@@ -1,5 +1,5 @@
 import { mediaUrl } from './media.ts';
-import type { ServiceSlug } from './services.ts';
+import type { Service, ServiceSlug } from './services.ts';
 
 export interface ProjectPhoto {
   src: string;
@@ -246,4 +246,9 @@ export function coverPhoto(project: Project): ProjectPhoto | undefined {
 
 export function projectsForService(slug: ServiceSlug): readonly Project[] {
   return projects.filter((project) => project.services.includes(slug));
+}
+
+export function servicePhoto(service: Service): ProjectPhoto | undefined {
+  const project = projects.find(({ slug }) => slug === service.photoProject);
+  return project && coverPhoto(project);
 }
