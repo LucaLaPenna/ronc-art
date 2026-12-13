@@ -2,6 +2,7 @@
 import { projects } from '../../data/projects';
 
 const slides = projects.flatMap((project) => {
+  if (project.homepageCarousel === false) return [];
   const featured = project.photos.filter((photo) => photo.featured);
   return (featured.length ? featured : project.photos.slice(0, 1)).map(
     (photo) => ({ project, photo }),
@@ -39,6 +40,25 @@ const slides = projects.flatMap((project) => {
         </a>
       ))}
     </div>
+    {/* Arrows are part of the desktop layout only. */}
+    <button
+      type="button"
+      class="featured-arrow featured-arrow-previous"
+      aria-label="Previous photo"
+      aria-controls="featured-projects"
+      data-featured-previous
+    >
+      <span aria-hidden="true">←</span>
+    </button>
+    <button
+      type="button"
+      class="featured-arrow featured-arrow-next"
+      aria-label="Next photo"
+      aria-controls="featured-projects"
+      data-featured-next
+    >
+      <span aria-hidden="true">→</span>
+    </button>
     <div class="featured-controls" hidden>
       <div class="featured-dots" role="group" aria-label="Choose project photo">
         {slides.map(({ project }, index) => (
@@ -141,6 +161,10 @@ const slides = projects.flatMap((project) => {
     white-space: nowrap;
   }
   .featured-controls[hidden] {
+    display: none;
+  }
+  /* Desktop-only parts; src/styles/desktop/heroCarousel.css shows them. */
+  .featured-arrow {
     display: none;
   }
 </style>

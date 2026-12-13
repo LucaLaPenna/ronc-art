@@ -1,0 +1,45 @@
+/* Wide-screen layout for the rest of the site. */
+@media (min-width: 1024px) {
+  /* Keep the footer at the bottom of short pages such as About. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  #main {
+    flex: 1 0 auto;
+  }
+
+  #main .project-groups {
+    margin-top: 2.5rem;
+  }
+  /* Project cards in three columns, so a lone project is not a full-width
+     photo. */
+  #main .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* FAQ lines up with the other sections' left edge; only the question
+     list keeps a readable width. */
+  #main #faq .container {
+    max-width: none;
+  }
+  #main #faq .questions {
+    max-width: 50rem;
+  }
+
+  /* Contact: the form on the left, call and email options beside it. */
+  #main .contact-layout {
+    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  #main .contact-intro {
+    grid-column: 1 / -1;
+  }
+  #main .contact-direct {
+    max-width: 26rem;
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+}

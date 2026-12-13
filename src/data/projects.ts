@@ -23,6 +23,9 @@ export interface Project {
   // Each project appears on the page of every service listed here.
   services: readonly ServiceSlug[];
   photos: readonly ProjectPhoto[];
+  // Set to false to keep a project's photos out of the homepage carousel
+  // while it still uses its featured photo as the project card cover.
+  homepageCarousel?: boolean;
   videos?: readonly ProjectVideo[];
   comparison?: {
     before: ProjectPhoto;
@@ -97,6 +100,7 @@ export const projects: readonly Project[] = [
       'Wall and floor tiling in a bathroom where the bath made way for a shower, from strip-out to finish.',
     category: 'Indoor',
     services: ['flooring'],
+    homepageCarousel: false,
     photos: [
       {
         src: mediaUrl(

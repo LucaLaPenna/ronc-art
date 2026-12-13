@@ -1,0 +1,114 @@
+/* Desktop homepage hero: the headline sits above a centred stack of project
+   photos. featuredProjectCoverflow.ts places each photo by setting
+   --offset (steps from the selected photo) and --distance (its size). */
+@media (min-width: 1024px) {
+  #main .hero {
+    --coverflow-card-width: min(58rem, 62vw);
+    --coverflow-image-height: clamp(15rem, calc(100svh - 29rem), 38rem);
+    display: flex;
+    flex-direction: column;
+    padding-block: 3rem 1.5rem;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse 70% 60% at 50% 68%,
+        color-mix(in oklab, var(--color-olive) 38%, transparent),
+        transparent 70%
+      ),
+      var(--color-black);
+  }
+  #main .hero-overlay {
+    position: static;
+    order: -1;
+    padding-block: 0 2rem;
+    background: none;
+  }
+  #main .hero-copy {
+    text-align: center;
+  }
+  #main .hero h1 {
+    max-width: none;
+    margin: 0 auto 0.5rem;
+    font-size: clamp(2.75rem, 4.2vw, 4rem);
+    text-shadow: none;
+  }
+  #main .hero .featured-controls {
+    position: static;
+    margin-top: 1.25rem;
+  }
+
+  #main .featured-gallery {
+    position: relative;
+  }
+  #main .featured-track {
+    display: grid;
+    place-items: center;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-block: 0.5rem;
+  }
+  #main .featured-slide {
+    grid-area: 1 / 1;
+    width: var(--coverflow-card-width);
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 60%);
+    transform: translateX(calc(var(--offset, 0) * 30%))
+      scale(calc(1 - var(--distance, 0) * 0.15));
+    z-index: calc(10 - var(--distance, 0));
+    filter: brightness(calc(1 - var(--distance, 0) * 0.3));
+  }
+  /* Before the script runs only the first photo shows, so the page does not
+     flash a pile of overlapping cards. */
+  #main .featured-slide:not([data-coverflow]):not(:first-child),
+  #main .featured-slide[data-coverflow='hidden'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #main .featured-slide img {
+    height: var(--coverflow-image-height);
+    object-position: center;
+  }
+
+  #main [data-interactive] .featured-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid color-mix(in oklab, var(--color-ivory) 55%, transparent);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 45%);
+    color: var(--color-ivory);
+    font-size: 1.3rem;
+    cursor: pointer;
+    translate: 0 -50%;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+  #main [data-interactive] .featured-arrow:hover {
+    background: var(--color-bronze);
+    border-color: var(--color-bronze);
+    color: var(--color-black);
+  }
+  /* Arrows sit just outside the stacked photos: a neighbour's outer edge
+     is 0.725 card widths from the centre (30% offset + half of 85% scale). */
+  #main .featured-arrow-previous {
+    left: max(1.5rem, calc(50% - var(--coverflow-card-width) * 0.725 - 4rem));
+  }
+  #main .featured-arrow-next {
+    right: max(1.5rem, calc(50% - var(--coverflow-card-width) * 0.725 - 4rem));
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  #main .featured-slide {
+    transition:
+      transform 650ms var(--ease-out),
+      filter 650ms var(--ease-out),
+      opacity 400ms ease;
+  }
+}
