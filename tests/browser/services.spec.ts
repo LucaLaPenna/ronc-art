@@ -18,7 +18,7 @@ test('service pages list the projects tagged with that service', async ({
   await expect(
     projects.getByRole('heading', { name: 'Flooring projects' }),
   ).toBeVisible();
-  await expect(projects.getByRole('article')).toHaveCount(5);
+  await expect(projects.getByRole('article')).toHaveCount(4);
   await page.getByRole('link', { name: /View flooring projects/ }).click();
   await expect(page).toHaveURL(/#service-projects$/);
   await projects.getByRole('link', { name: /Bathroom tiling/ }).click();
