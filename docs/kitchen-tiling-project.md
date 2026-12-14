@@ -2,8 +2,8 @@
 
 The owner supplied the kitchen photographs in December 2026 for the indoor
 projects list. The project is at `/projects/kitchen-splashback-tiling/`,
-listed under Indoor projects and on the Flooring service page, which is where
-the site's tiling work sits. Its finished hob splashback photo joins the
+listed under Indoor projects and on the Tiling service page, added with this
+project. The bathroom tiling project is listed under both Flooring and Tiling. Its finished hob splashback photo joins the
 homepage carousel as the fourth slide.
 
 The project page contains three photographs and one user-controlled video.

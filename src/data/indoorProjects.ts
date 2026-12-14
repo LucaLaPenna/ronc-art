@@ -7,7 +7,7 @@ export const bathroomTiling: Project = {
   summary:
     'Wall and floor tiling in a bathroom where the bath made way for a shower, from strip-out to finish.',
   category: 'Indoor',
-  services: ['flooring'],
+  services: ['flooring', 'tiling'],
   homepageCarousel: false,
   photos: [
     {
@@ -80,7 +80,7 @@ export const kitchenSplashbackTiling: Project = {
   summary:
     'Patterned splashback tiles around the hob, sink and window, after the old tiles were stripped off.',
   category: 'Indoor',
-  services: ['flooring'],
+  services: ['tiling'],
   photos: [
     {
       src: mediaUrl(

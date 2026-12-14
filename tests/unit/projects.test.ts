@@ -72,7 +72,7 @@ describe('approved portfolio content', () => {
       (project) => project.slug === 'kitchen-splashback-tiling',
     );
     expect(kitchen?.category).toBe('Indoor');
-    expect(kitchen?.services).toContain('flooring');
+    expect(kitchen?.services).toEqual(['tiling']);
     const sources = kitchen
       ? projectMedia(kitchen).map((item) =>
           item.kind === 'photo' ? item.photo.src : item.video.src,
