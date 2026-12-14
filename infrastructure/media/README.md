@@ -98,6 +98,15 @@ indoor/002-kitchen-tiling/before/splashback-stripped.webp
 indoor/002-kitchen-tiling/during/splashback-tiling.mp4
 ```
 
+The bathroom renovation project, which has videos only, expects:
+
+```text
+indoor/003-bathroom-renovation/before/bathroom-before.mp4
+indoor/003-bathroom-renovation/before/bathroom-before.webp
+indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4
+indoor/003-bathroom-renovation/after/bathroom-finished.webp
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh

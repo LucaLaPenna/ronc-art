@@ -122,6 +122,25 @@ describe('approved portfolio content', () => {
       expect(order).toEqual([...order].sort((a, b) => a - b));
     }
   });
+  it('shows the video-only bathroom renovation with a poster frame cover', () => {
+    const bathroom = projects.find(
+      (project) => project.slug === 'bathroom-renovation',
+    );
+    expect(bathroom?.category).toBe('Indoor');
+    expect(bathroom?.photos).toHaveLength(0);
+    expect(bathroom && coverPhoto(bathroom)?.src).toBe(
+      '/indoor/003-bathroom-renovation/after/bathroom-finished.webp',
+    );
+    const sources = bathroom
+      ? projectMedia(bathroom).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toEqual([
+      '/indoor/003-bathroom-renovation/before/bathroom-before.mp4',
+      '/indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4',
+    ]);
+  });
   it('uses unique URL-safe project slugs', () => {
     const slugs = projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -132,8 +151,10 @@ describe('approved portfolio content', () => {
 
   it('uses local photographs with dimensions and alt text', () => {
     for (const project of projects) {
-      expect(project.photos.length).toBeGreaterThan(0);
+      // A video-only project has no photographs but needs a card cover.
       const photos = [...project.photos];
+      if (project.videoCover) photos.push(project.videoCover);
+      expect(photos.length).toBeGreaterThan(0);
       if (project.comparison) {
         photos.push(project.comparison.before, project.comparison.after);
       }

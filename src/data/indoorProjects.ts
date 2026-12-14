@@ -119,3 +119,46 @@ export const kitchenSplashbackTiling: Project = {
     },
   ],
 };
+
+// Supplied only as two videos, so the gallery shows the videos alone and the
+// project card uses the finished video's poster frame.
+export const bathroomRenovation: Project = {
+  slug: 'bathroom-renovation',
+  title: 'Bathroom renovation',
+  summary:
+    'A bathroom redecorated with new wall and floor tiles, painted walls above the tiling and a new shower enclosure.',
+  category: 'Indoor',
+  services: ['flooring', 'painting-decorating', 'general-building'],
+  homepageCarousel: false,
+  photos: [],
+  videoCover: {
+    src: mediaUrl(
+      '/indoor/003-bathroom-renovation/after/bathroom-finished.webp',
+    ),
+    alt: 'The finished bathroom with patterned black and pink floor tiles, marble-effect wall tiles and a black towel rail',
+    width: 720,
+    height: 1280,
+  },
+  videos: [
+    {
+      src: mediaUrl(
+        '/indoor/003-bathroom-renovation/before/bathroom-before.mp4',
+      ),
+      poster: mediaUrl(
+        '/indoor/003-bathroom-renovation/before/bathroom-before.webp',
+      ),
+      description:
+        'The bathroom before the work, with white wall tiles, a green mosaic border and the old shower.',
+    },
+    {
+      src: mediaUrl(
+        '/indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4',
+      ),
+      poster: mediaUrl(
+        '/indoor/003-bathroom-renovation/after/bathroom-finished.webp',
+      ),
+      description:
+        'Walk through the finished bathroom, showing the patterned floor, the marble-effect wall tiles with painted walls above and the new shower enclosure.',
+    },
+  ],
+};

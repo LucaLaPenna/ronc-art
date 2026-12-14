@@ -1,4 +1,8 @@
-import { bathroomTiling, kitchenSplashbackTiling } from './indoorProjects.ts';
+import {
+  bathroomRenovation,
+  bathroomTiling,
+  kitchenSplashbackTiling,
+} from './indoorProjects.ts';
 import { gardenPatioAndSidePath, patioAndPaths } from './outdoorProjects.ts';
 import type { Service, ServiceSlug } from './services.ts';
 
@@ -28,6 +32,9 @@ export interface Project {
   // while it still uses its featured photo as the project card cover.
   homepageCarousel?: boolean;
   videos?: readonly ProjectVideo[];
+  // Card cover for a project filmed only on video, with no photographs: a
+  // poster frame from one of its videos. It is not shown in the gallery.
+  videoCover?: ProjectPhoto;
   comparison?: {
     before: ProjectPhoto;
     after: ProjectPhoto;
@@ -43,10 +50,15 @@ export const projects: readonly Project[] = [
   bathroomTiling,
   gardenPatioAndSidePath,
   kitchenSplashbackTiling,
+  bathroomRenovation,
 ];
 
 export function coverPhoto(project: Project): ProjectPhoto | undefined {
-  return project.photos.find((photo) => photo.featured) ?? project.photos[0];
+  return (
+    project.photos.find((photo) => photo.featured) ??
+    project.photos[0] ??
+    project.videoCover
+  );
 }
 
 export function projectsForService(slug: ServiceSlug): readonly Project[] {
