@@ -114,7 +114,8 @@ export const kitchenSplashbackTiling: Project = {
       poster: mediaUrl(
         '/indoor/002-kitchen-tiling/before/splashback-stripped.webp',
       ),
-      description: 'The new splashback tiles going up during the work.',
+      description:
+        'The new patterned tiles going up behind the hob and beside the window during the work.',
     },
   ],
 };
