@@ -89,6 +89,15 @@ outdoor/002-patio/before/old-patio-lifted.webp
 outdoor/002-patio/before/side-garden-cleared.webp
 ```
 
+The kitchen tiling project expects:
+
+```text
+indoor/002-kitchen-tiling/after/hob-splashback-finished.webp
+indoor/002-kitchen-tiling/after/sink-splashback-finished.webp
+indoor/002-kitchen-tiling/before/splashback-stripped.webp
+indoor/002-kitchen-tiling/during/splashback-tiling.mp4
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh
