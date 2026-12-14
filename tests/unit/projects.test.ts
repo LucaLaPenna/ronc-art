@@ -67,6 +67,24 @@ describe('approved portfolio content', () => {
       '/outdoor/002-patio/after/patio-and-path-walkthrough.mp4',
     );
   });
+  it('places the kitchen tiling during-work video between before and after', () => {
+    const kitchen = projects.find(
+      (project) => project.slug === 'kitchen-splashback-tiling',
+    );
+    expect(kitchen?.category).toBe('Indoor');
+    expect(kitchen?.services).toContain('flooring');
+    const sources = kitchen
+      ? projectMedia(kitchen).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toEqual([
+      '/indoor/002-kitchen-tiling/before/splashback-stripped.webp',
+      '/indoor/002-kitchen-tiling/during/splashback-tiling.mp4',
+      '/indoor/002-kitchen-tiling/after/hob-splashback-finished.webp',
+      '/indoor/002-kitchen-tiling/after/sink-splashback-finished.webp',
+    ]);
+  });
   it('keeps finished-work videos after the photographs', () => {
     for (const project of projects) {
       const kinds = projectMedia(project).map((item) => item.kind);

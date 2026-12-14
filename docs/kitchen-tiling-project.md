@@ -1,0 +1,32 @@
+# Kitchen splashback tiling project
+
+The owner supplied the kitchen photographs in December 2026 for the indoor
+projects list. The project is at `/projects/kitchen-splashback-tiling/`,
+listed under Indoor projects and on the Flooring service page, which is where
+the site's tiling work sits. Its finished hob splashback photo joins the
+homepage carousel as the fourth slide.
+
+The project page contains three photographs and one user-controlled video.
+The video filmed during the work sits between the before and after
+photographs (`src/data/projectMedia.ts`).
+
+Website copies are WebP photographs (longest side 1280 px) with source
+metadata removed. The video should be 1080 px H.264 MP4 with audio and
+metadata removed, like the other projects. The originals stay outside the
+repository. No AI alterations or invented photographs are used.
+
+Media provenance:
+
+| Website asset (`indoor/002-kitchen-tiling/`) | Source                   |
+| -------------------------------------------- | ------------------------ |
+| `before/splashback-stripped.webp`            | `20261119_091258.jpg`    |
+| `after/hob-splashback-finished.webp`         | `20261121_111443.jpg`    |
+| `after/sink-splashback-finished.webp`        | `20261121_111453.jpg`    |
+| `during/splashback-tiling.mp4`               | Owner's during-work clip |
+
+Copy describes the visible tiling only. It does not mention the cooker hood,
+sockets, sink or any electrical or plumbing work, dates, location or material
+specifications.
+
+The media files are not in Git. Upload them to the media bucket under the keys
+above before merging; see `infrastructure/media/README.md`.
