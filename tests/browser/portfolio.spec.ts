@@ -51,6 +51,25 @@ test('the video-only bathroom renovation shows its two videos', async ({
   await expect(gallery.getByRole('status')).toHaveText('1 of 2');
 });
 
+test('the full bathroom renovation shows its single video', async ({
+  page,
+}) => {
+  await page.goto('/projects/');
+  const indoor = page.getByRole('region', { name: 'Indoor projects' });
+  const card = indoor.getByRole('link', { name: /Full bathroom renovation/ });
+  await expect(card.getByRole('img')).toHaveAttribute(
+    'src',
+    /004-bathroom-renovation\/after\/bathroom-finished\.webp$/,
+  );
+  await card.click();
+  await expect(page).toHaveURL(/\/projects\/full-bathroom-renovation\/$/);
+  const gallery = page.getByRole('region', {
+    name: 'Project gallery',
+    exact: true,
+  });
+  await expect(gallery.locator('video')).toHaveCount(1);
+});
+
 test('the second patio project shows its during-work video between before and after', async ({
   page,
 }) => {

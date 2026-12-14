@@ -1,0 +1,34 @@
+# Full bathroom renovation project
+
+The owner supplied this bathroom renovation in December 2026 as a single video
+for the indoor projects list. The project is at
+`/projects/full-bathroom-renovation/`, listed under Indoor projects and on the
+General building, Flooring and Painting & decorating service pages.
+
+The video was already edited together by the owner and runs from the
+strip-out, through boarding and floor tiling, to the finished room. It is kept
+whole rather than split into before and after clips, so the gallery shows the
+one video. There are no photographs; the project card uses a poster frame from
+the finished room (`videoCover` in the project data), which is not repeated in
+the gallery. The project stays out of the homepage carousel, which shows
+photographs.
+
+The copy describes the visible building, tiling and decorating work only. It
+does not mention the sanitaryware, shower fittings, plumbing or electrics,
+dates, location or material specifications.
+
+The website copy is a 720 × 1280 H.264 MP4 with audio and source metadata
+removed, and a WebP poster frame taken from the same video. The original stays
+outside the repository. No AI alterations or invented photographs are used.
+
+Media provenance:
+
+| Website asset (`indoor/004-bathroom-renovation/`) | Source                                    |
+| ------------------------------------------------- | ----------------------------------------- |
+| `after/bathroom-before-and-after.mp4`             | `2026-04-04-115753259.mp4`, full length   |
+| `after/bathroom-finished.webp`                    | `2026-04-04-115753259.mp4`, frame at 33 s |
+
+The project is numbered 004 because the video-only bathroom renovation uses
+`indoor/003-bathroom-renovation/`. The media files are not in Git. Upload them
+to the media bucket under the keys above before merging; see
+`infrastructure/media/README.md`.

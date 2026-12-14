@@ -162,3 +162,36 @@ export const bathroomRenovation: Project = {
     },
   ],
 };
+
+// Supplied as one video, edited by the owner, that runs from strip-out to the
+// finished room. It is kept whole rather than split into before and after.
+export const fullBathroomRenovation: Project = {
+  slug: 'full-bathroom-renovation',
+  title: 'Full bathroom renovation',
+  summary:
+    'A bathroom stripped back to the brickwork and rebuilt, with boarded walls, large tiles on the floor and lower walls, and painted walls above.',
+  category: 'Indoor',
+  services: ['general-building', 'flooring', 'painting-decorating'],
+  homepageCarousel: false,
+  photos: [],
+  videoCover: {
+    src: mediaUrl(
+      '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+    ),
+    alt: 'The finished bathroom with large grey tiles, painted walls above and a black-framed shower enclosure',
+    width: 720,
+    height: 1280,
+  },
+  videos: [
+    {
+      src: mediaUrl(
+        '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
+      ),
+      poster: mediaUrl(
+        '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+      ),
+      description:
+        'The whole job in one video: the old tiles stripped off, the walls boarded, the floor tiled, then a look round the finished bathroom.',
+    },
+  ],
+};
