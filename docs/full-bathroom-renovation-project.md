@@ -3,7 +3,8 @@
 The owner supplied this bathroom renovation in December 2026 as a single video
 for the indoor projects list. The project is at
 `/projects/full-bathroom-renovation/`, listed under Indoor projects and on the
-General building, Flooring and Painting & decorating service pages.
+General building, Flooring, Tiling and Painting & decorating service
+pages.
 
 The video was already edited together by the owner and runs from the
 strip-out, through boarding and floor tiling, to the finished room. It is kept

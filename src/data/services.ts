@@ -40,6 +40,16 @@ export const services = [
     photoProject: 'patio-and-paths',
   },
   {
+    slug: 'tiling',
+    name: 'Tiling',
+    description: 'Wall and floor tiling for kitchens and bathrooms.',
+    details: [
+      'We tile kitchen splashbacks, bathroom walls and floors, from stripping off the old tiles to the finished grout.',
+      'Tiles show every uneven wall, so we prepare the surface first and set out the layout before fixing the first tile.',
+    ],
+    photoProject: 'kitchen-splashback-tiling',
+  },
+  {
     slug: 'painting-decorating',
     name: 'Painting & decorating',
     description: 'Interior and exterior painting and decorating.',
