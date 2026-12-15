@@ -3,7 +3,8 @@
 The owner supplied this bathroom renovation in December 2026 as two videos
 only, one before and one after the work, for the indoor projects list. The
 project is at `/projects/bathroom-renovation/`, listed under Indoor projects
-and on the Flooring, Painting & decorating and General building service pages.
+and on the Tiling, Flooring, Painting & decorating and General building
+service pages.
 
 Giuseppe replaced the wall and floor tiles, tiling the walls to about 1.5 m
 and painting above, and fitted a new shower enclosure. The copy describes the

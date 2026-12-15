@@ -11,8 +11,8 @@ strip-out, through boarding and floor tiling, to the finished room. It is kept
 whole rather than split into before and after clips, so the gallery shows the
 one video. There are no photographs; the project card uses a poster frame from
 the finished room (`videoCover` in the project data), which is not repeated in
-the gallery. The project stays out of the homepage carousel, which shows
-photographs.
+the gallery. The same frame is the project's homepage carousel slide and the
+General building service card photo.
 
 The copy describes the visible building, tiling and decorating work only. It
 mentions the new shower enclosure but not the sanitaryware, plumbing,

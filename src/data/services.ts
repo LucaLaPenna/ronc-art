@@ -19,6 +19,7 @@ export const services = [
       'We carry out general building, renovations and improvements for homes and business premises, inside and out.',
       'Every job starts with a free site visit, so we can agree what needs doing and give you a clear quote.',
     ],
+    photoProject: 'full-bathroom-renovation',
   },
   {
     slug: 'plastering',

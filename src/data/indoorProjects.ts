@@ -128,7 +128,7 @@ export const bathroomRenovation: Project = {
   summary:
     'A bathroom redecorated with new wall and floor tiles, painted walls above the tiling and a new shower enclosure.',
   category: 'Indoor',
-  services: ['flooring', 'painting-decorating', 'general-building'],
+  services: ['tiling', 'flooring', 'painting-decorating', 'general-building'],
   homepageCarousel: false,
   photos: [],
   videoCover: {
@@ -172,7 +172,6 @@ export const fullBathroomRenovation: Project = {
     'A bathroom stripped back to the brickwork and rebuilt, with large tiles on the floor and lower walls, painted walls above and a new shower enclosure.',
   category: 'Indoor',
   services: ['general-building', 'flooring', 'tiling', 'painting-decorating'],
-  homepageCarousel: false,
   photos: [],
   videoCover: {
     src: mediaUrl(

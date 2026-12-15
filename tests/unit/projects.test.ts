@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { coverPhoto, projects } from '../../src/data/projects';
+import { coverPhoto, projects, servicePhoto } from '../../src/data/projects';
 import { projectMedia } from '../../src/data/projectMedia';
 import { services } from '../../src/data/services';
 
@@ -158,6 +158,14 @@ describe('approved portfolio content', () => {
     expect(sources).toEqual([
       '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
     ]);
+  });
+  it('uses the full bathroom cover frame for the General building card', () => {
+    const generalBuilding = services.find(
+      (service) => service.slug === 'general-building',
+    );
+    expect(generalBuilding && servicePhoto(generalBuilding)?.src).toBe(
+      '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+    );
   });
   it('uses unique URL-safe project slugs', () => {
     const slugs = projects.map((project) => project.slug);
