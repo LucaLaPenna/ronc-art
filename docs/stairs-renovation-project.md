@@ -6,9 +6,9 @@ listed under Indoor projects and on the Tiling and Painting & decorating
 service pages. Its finished front photo joins the homepage carousel as the
 sixth slide.
 
-The project page contains two photographs and one user-controlled video.
-The video filmed during the work sits between the before and after
-photographs (`src/data/projectMedia.ts`).
+The project page contains two photographs and one user-controlled video. At
+the owner's request the video, filmed during the work, comes last, after the
+before and after photographs (`placeLast` in the project data).
 
 Website copies are WebP photographs with source metadata removed and standard
 brightness, colour, contrast and sharpening adjustments only. Both photographs

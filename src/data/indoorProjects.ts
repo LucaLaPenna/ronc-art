@@ -229,6 +229,7 @@ export const stairsRenovation: Project = {
       ),
       description:
         'The staircase during the work, with the patterned riser tiles in place and the treads stained dark.',
+      placeLast: true,
     },
   ],
 };

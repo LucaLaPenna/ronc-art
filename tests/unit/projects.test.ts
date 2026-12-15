@@ -167,7 +167,7 @@ describe('approved portfolio content', () => {
       '/indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp',
     );
   });
-  it('tells the staircase story with the during-work video between before and after', () => {
+  it('shows the staircase video after the before and after photos', () => {
     const stairs = projects.find(
       (project) => project.slug === 'stairs-renovation',
     );
@@ -183,8 +183,8 @@ describe('approved portfolio content', () => {
       : [];
     expect(sources).toEqual([
       '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
-      '/indoor/005-stairs-renovation/during/stairs-tiling.mp4',
       '/indoor/005-stairs-renovation/after/stairs-finished.webp',
+      '/indoor/005-stairs-renovation/during/stairs-tiling.mp4',
     ]);
   });
   it('uses unique URL-safe project slugs', () => {

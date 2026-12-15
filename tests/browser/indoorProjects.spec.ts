@@ -19,9 +19,7 @@ test('the full bathroom renovation shows its single video', async ({
   await expect(gallery.locator('video')).toHaveCount(1);
 });
 
-test('the staircase renovation shows its during-work video second', async ({
-  page,
-}) => {
+test('the staircase renovation shows its video last', async ({ page }) => {
   await page.goto('/projects/');
   const indoor = page.getByRole('region', { name: 'Indoor projects' });
   await indoor.getByRole('link', { name: /Staircase renovation/ }).click();
@@ -32,6 +30,6 @@ test('the staircase renovation shows its during-work video second', async ({
   });
   await expect(gallery.getByRole('status')).toHaveText('1 of 3');
   await expect(
-    gallery.getByRole('group', { name: '2 of 3: video' }),
+    gallery.getByRole('group', { name: '3 of 3: video' }),
   ).toBeAttached();
 });
