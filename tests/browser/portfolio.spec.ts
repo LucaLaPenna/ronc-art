@@ -59,7 +59,7 @@ test('the full bathroom renovation shows its single video', async ({
   const card = indoor.getByRole('link', { name: /Full bathroom renovation/ });
   await expect(card.getByRole('img')).toHaveAttribute(
     'src',
-    /004-bathroom-renovation\/after\/bathroom-finished-hd\.webp$/,
+    /004-bathroom-renovation\/after\/bathroom-finished-enhanced\.webp$/,
   );
   await card.click();
   await expect(page).toHaveURL(/\/projects\/full-bathroom-renovation\/$/);

@@ -20,14 +20,15 @@ electrics, dates, location or material specifications.
 
 The video is the owner's original file, uploaded unchanged at the owner's
 request (1080 × 1920 HEVC MP4, 57 s, with its audio). The poster is a full-resolution (1080 × 1920) WebP frame taken from the same
-video, lightly sharpened. No AI alterations or invented photographs are used.
+video, with standard brightness, colour, contrast and sharpening
+adjustments only. No AI alterations or invented photographs are used.
 
 Media provenance:
 
 | Website asset (`indoor/004-bathroom-renovation/`) | Source                                    |
 | ------------------------------------------------- | ----------------------------------------- |
 | `after/bathroom-before-and-after.mp4`             | `2026-04-04-115753259.mp4`, unchanged     |
-| `after/bathroom-finished-hd.webp`                 | `2026-04-04-115753259.mp4`, frame at 33 s |
+| `after/bathroom-finished-enhanced.webp`           | `2026-04-04-115753259.mp4`, frame at 33 s |
 
 The project is numbered 004 because the video-only bathroom renovation uses
 `indoor/003-bathroom-renovation/`. The media files are not in Git. Upload them
