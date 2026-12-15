@@ -114,6 +114,15 @@ indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4
 indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp
 ```
 
+The staircase renovation project expects:
+
+```text
+indoor/005-stairs-renovation/before/stairs-stripped.webp
+indoor/005-stairs-renovation/during/stairs-tiling.mp4
+indoor/005-stairs-renovation/after/stairs-finished.webp
+indoor/005-stairs-renovation/after/stairs-side-view.webp
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh
