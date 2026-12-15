@@ -4,6 +4,7 @@ import {
   fullBathroomRenovation,
   kitchenSplashbackTiling,
 } from './indoorProjects.ts';
+import { kitchenBrickStyleSplashback } from './brickSplashbackProject.ts';
 import { gardenPatioAndSidePath, patioAndPaths } from './outdoorProjects.ts';
 import type { Service, ServiceSlug } from './services.ts';
 
@@ -53,6 +54,7 @@ export const projects: readonly Project[] = [
   kitchenSplashbackTiling,
   bathroomRenovation,
   fullBathroomRenovation,
+  kitchenBrickStyleSplashback,
 ];
 
 export function coverPhoto(project: Project): ProjectPhoto | undefined {
