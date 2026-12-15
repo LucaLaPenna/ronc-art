@@ -122,6 +122,25 @@ describe('approved portfolio content', () => {
       expect(order).toEqual([...order].sort((a, b) => a - b));
     }
   });
+  it('shows the video-only bathroom renovation with a poster frame cover', () => {
+    const bathroom = projects.find(
+      (project) => project.slug === 'bathroom-renovation',
+    );
+    expect(bathroom?.category).toBe('Indoor');
+    expect(bathroom?.photos).toHaveLength(0);
+    expect(bathroom && coverPhoto(bathroom)?.src).toBe(
+      '/indoor/003-bathroom-renovation/after/bathroom-finished.webp',
+    );
+    const sources = bathroom
+      ? projectMedia(bathroom).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toEqual([
+      '/indoor/003-bathroom-renovation/before/bathroom-before.mp4',
+      '/indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4',
+    ]);
+  });
   it('keeps the full bathroom renovation as one video with a poster frame cover', () => {
     const bathroom = projects.find(
       (project) => project.slug === 'full-bathroom-renovation',
