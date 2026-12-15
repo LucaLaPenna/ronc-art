@@ -194,3 +194,42 @@ export const fullBathroomRenovation: Project = {
     },
   ],
 };
+
+// The photographs are cropped to portrait around the staircase, which keeps
+// a parcel label and a household sign out of frame.
+export const stairsRenovation: Project = {
+  slug: 'stairs-renovation',
+  title: 'Staircase renovation',
+  summary:
+    'A carpeted staircase stripped back and refinished, with patterned tiles on the risers, dark-stained treads and a white-painted balustrade.',
+  category: 'Indoor',
+  services: ['tiling', 'painting-decorating'],
+  photos: [
+    {
+      src: mediaUrl(
+        '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
+      ),
+      alt: 'The staircase before the work, with the carpet lifted and the bare timber treads and risers showing',
+      width: 960,
+      height: 1280,
+    },
+    {
+      src: mediaUrl('/indoor/005-stairs-renovation/after/stairs-finished.webp'),
+      alt: 'The finished staircase from the bottom step, with patterned tiles on every riser and dark-stained treads',
+      width: 960,
+      height: 1280,
+      featured: true,
+    },
+  ],
+  videos: [
+    {
+      src: mediaUrl('/indoor/005-stairs-renovation/during/stairs-tiling.mp4'),
+      poster: mediaUrl(
+        '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
+      ),
+      description:
+        'The staircase during the work, with the patterned riser tiles in place and the treads stained dark.',
+      placeLast: true,
+    },
+  ],
+};

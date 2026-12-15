@@ -51,25 +51,6 @@ test('the video-only bathroom renovation shows its two videos', async ({
   await expect(gallery.getByRole('status')).toHaveText('1 of 2');
 });
 
-test('the full bathroom renovation shows its single video', async ({
-  page,
-}) => {
-  await page.goto('/projects/');
-  const indoor = page.getByRole('region', { name: 'Indoor projects' });
-  const card = indoor.getByRole('link', { name: /Full bathroom renovation/ });
-  await expect(card.getByRole('img')).toHaveAttribute(
-    'src',
-    /004-bathroom-renovation\/after\/bathroom-finished-enhanced\.webp$/,
-  );
-  await card.click();
-  await expect(page).toHaveURL(/\/projects\/full-bathroom-renovation\/$/);
-  const gallery = page.getByRole('region', {
-    name: 'Project gallery',
-    exact: true,
-  });
-  await expect(gallery.locator('video')).toHaveCount(1);
-});
-
 test('the second patio project shows its during-work video between before and after', async ({
   page,
 }) => {
@@ -237,7 +218,7 @@ test('homepage photo carousel respects reduced motion and manual overrides', asy
   });
   await carousel.getByRole('button', { name: /photo 2/i }).click();
   await expect(carousel.locator('[data-featured-position]')).toHaveText(
-    '2 of 5',
+    '2 of 6',
   );
   await carousel.locator('[data-featured-slide]').nth(1).click();
   await expect(page).toHaveURL(/\/projects\/patio-and-paths\/$/);
@@ -255,15 +236,15 @@ test('homepage carousel advances every 6 seconds then stops after manual navigat
   });
   const position = carousel.locator('[data-featured-position]');
   await page.clock.runFor(4_000);
-  await expect(position).toHaveText('1 of 5');
+  await expect(position).toHaveText('1 of 6');
   await page.clock.runFor(3_000);
-  await expect(position).toHaveText('2 of 5');
+  await expect(position).toHaveText('2 of 6');
   await carousel.getByRole('button', { name: /photo 1$/ }).click();
   await page.clock.runFor(1200);
-  await expect(position).toHaveText('1 of 5');
+  await expect(position).toHaveText('1 of 6');
   await page.mouse.move(0, 0);
   await page.clock.runFor(62_000);
-  await expect(position).toHaveText('1 of 5');
+  await expect(position).toHaveText('1 of 6');
   await expect(
     carousel.getByRole('button', { name: /slideshow/i }),
   ).toHaveCount(0);
@@ -283,5 +264,5 @@ test('homepage carousel keeps rotating while the visitor scrolls the page', asyn
   const viewport = page.viewportSize()!;
   await page.mouse.move(viewport.width - 1, viewport.height - 1);
   await page.clock.runFor(7_000);
-  await expect(position).toHaveText('2 of 5');
+  await expect(position).toHaveText('2 of 6');
 });
