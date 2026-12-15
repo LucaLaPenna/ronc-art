@@ -169,7 +169,7 @@ export const fullBathroomRenovation: Project = {
   slug: 'full-bathroom-renovation',
   title: 'Full bathroom renovation',
   summary:
-    'A bathroom stripped back to the brickwork and rebuilt, with boarded walls, large tiles on the floor and lower walls, and painted walls above.',
+    'A bathroom stripped back to the brickwork and rebuilt, with large tiles on the floor and lower walls, painted walls above and a new shower enclosure.',
   category: 'Indoor',
   services: ['general-building', 'flooring', 'tiling', 'painting-decorating'],
   homepageCarousel: false,
@@ -191,7 +191,7 @@ export const fullBathroomRenovation: Project = {
         '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
       ),
       description:
-        'The whole job in one video: the old tiles stripped off, the walls boarded, the floor tiled, then a look round the finished bathroom.',
+        'The bathroom from strip-out to finish, ending with the new tiling, the painted walls and the black-framed glass shower enclosure.',
     },
   ],
 };

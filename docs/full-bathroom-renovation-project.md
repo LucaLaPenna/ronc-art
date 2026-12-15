@@ -15,8 +15,8 @@ the gallery. The project stays out of the homepage carousel, which shows
 photographs.
 
 The copy describes the visible building, tiling and decorating work only. It
-does not mention the sanitaryware, shower fittings, plumbing or electrics,
-dates, location or material specifications.
+mentions the new shower enclosure but not the sanitaryware, plumbing,
+electrics, dates, location or material specifications.
 
 The video is the owner's original file, uploaded unchanged at the owner's
 request (1080 × 1920 HEVC MP4, 57 s, with its audio). The poster is a WebP frame
