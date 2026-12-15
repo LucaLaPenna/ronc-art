@@ -195,8 +195,8 @@ export const fullBathroomRenovation: Project = {
   ],
 };
 
-// The photographs are cropped around the staircase, which keeps a parcel
-// label, a household sign and the storage under the stairs out of frame.
+// The photographs are cropped to portrait around the staircase, which keeps
+// a parcel label and a household sign out of frame.
 export const stairsRenovation: Project = {
   slug: 'stairs-renovation',
   title: 'Staircase renovation',
@@ -219,14 +219,6 @@ export const stairsRenovation: Project = {
       width: 960,
       height: 1280,
       featured: true,
-    },
-    {
-      src: mediaUrl(
-        '/indoor/005-stairs-renovation/after/stairs-balustrade.webp',
-      ),
-      alt: 'The bottom of the finished staircase from the side, with the white-painted balustrade, dark-stained treads and tiled risers',
-      width: 960,
-      height: 1280,
     },
   ],
   videos: [

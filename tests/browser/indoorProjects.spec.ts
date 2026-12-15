@@ -30,8 +30,8 @@ test('the staircase renovation shows its during-work video second', async ({
     name: 'Project gallery',
     exact: true,
   });
-  await expect(gallery.getByRole('status')).toHaveText('1 of 4');
+  await expect(gallery.getByRole('status')).toHaveText('1 of 3');
   await expect(
-    gallery.getByRole('group', { name: '2 of 4: video' }),
+    gallery.getByRole('group', { name: '2 of 3: video' }),
   ).toBeAttached();
 });
