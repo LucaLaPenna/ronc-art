@@ -122,6 +122,13 @@ indoor/005-stairs-renovation/during/stairs-tiling.mp4
 indoor/005-stairs-renovation/after/stairs-finished.webp
 ```
 
+The brick-style kitchen splashback project, a single video, expects:
+
+```text
+indoor/007-kitchen-tiling/after/kitchen-splashback-walkthrough.mp4
+indoor/007-kitchen-tiling/after/kitchen-splashback-finished.webp
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh

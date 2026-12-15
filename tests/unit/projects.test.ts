@@ -159,6 +159,25 @@ describe('approved portfolio content', () => {
       '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
     ]);
   });
+  it('shows the brick-style kitchen splashback as one video, off the carousel', () => {
+    const kitchen = projects.find(
+      (project) => project.slug === 'kitchen-brick-style-splashback',
+    );
+    expect(kitchen?.category).toBe('Indoor');
+    expect(kitchen?.services).toEqual(['tiling']);
+    expect(kitchen?.homepageCarousel).toBe(false);
+    expect(kitchen && coverPhoto(kitchen)?.src).toBe(
+      '/indoor/007-kitchen-tiling/after/kitchen-splashback-finished.webp',
+    );
+    const sources = kitchen
+      ? projectMedia(kitchen).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toEqual([
+      '/indoor/007-kitchen-tiling/after/kitchen-splashback-walkthrough.mp4',
+    ]);
+  });
   it('uses the full bathroom cover frame for the General building card', () => {
     const generalBuilding = services.find(
       (service) => service.slug === 'general-building',
