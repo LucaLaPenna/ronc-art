@@ -148,7 +148,7 @@ describe('approved portfolio content', () => {
     expect(bathroom?.category).toBe('Indoor');
     expect(bathroom?.photos).toHaveLength(0);
     expect(bathroom && coverPhoto(bathroom)?.src).toBe(
-      '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+      '/indoor/004-bathroom-renovation/after/bathroom-finished-hd.webp',
     );
     const sources = bathroom
       ? projectMedia(bathroom).map((item) =>
@@ -164,7 +164,7 @@ describe('approved portfolio content', () => {
       (service) => service.slug === 'general-building',
     );
     expect(generalBuilding && servicePhoto(generalBuilding)?.src).toBe(
-      '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+      '/indoor/004-bathroom-renovation/after/bathroom-finished-hd.webp',
     );
   });
   it('uses unique URL-safe project slugs', () => {

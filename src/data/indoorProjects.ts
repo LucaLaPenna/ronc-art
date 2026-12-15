@@ -175,11 +175,11 @@ export const fullBathroomRenovation: Project = {
   photos: [],
   videoCover: {
     src: mediaUrl(
-      '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+      '/indoor/004-bathroom-renovation/after/bathroom-finished-hd.webp',
     ),
     alt: 'The finished bathroom with large grey tiles, painted walls above and a black-framed shower enclosure',
-    width: 720,
-    height: 1280,
+    width: 1080,
+    height: 1920,
   },
   videos: [
     {
@@ -187,7 +187,7 @@ export const fullBathroomRenovation: Project = {
         '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
       ),
       poster: mediaUrl(
-        '/indoor/004-bathroom-renovation/after/bathroom-finished.webp',
+        '/indoor/004-bathroom-renovation/after/bathroom-finished-hd.webp',
       ),
       description:
         'The bathroom from strip-out to finish, ending with the new tiling, the painted walls and the black-framed glass shower enclosure.',
