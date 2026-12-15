@@ -186,6 +186,26 @@ describe('approved portfolio content', () => {
       '/indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp',
     );
   });
+  it('shows the staircase video after the before and after photos', () => {
+    const stairs = projects.find(
+      (project) => project.slug === 'stairs-renovation',
+    );
+    expect(stairs?.category).toBe('Indoor');
+    expect(stairs?.services).toEqual(['tiling', 'painting-decorating']);
+    expect(stairs && coverPhoto(stairs)?.src).toBe(
+      '/indoor/005-stairs-renovation/after/stairs-finished.webp',
+    );
+    const sources = stairs
+      ? projectMedia(stairs).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toEqual([
+      '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
+      '/indoor/005-stairs-renovation/after/stairs-finished.webp',
+      '/indoor/005-stairs-renovation/during/stairs-tiling.mp4',
+    ]);
+  });
   it('uses unique URL-safe project slugs', () => {
     const slugs = projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

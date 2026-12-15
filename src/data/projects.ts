@@ -3,6 +3,7 @@ import {
   bathroomTiling,
   fullBathroomRenovation,
   kitchenSplashbackTiling,
+  stairsRenovation,
 } from './indoorProjects.ts';
 import { kitchenBrickStyleSplashback } from './brickSplashbackProject.ts';
 import { gardenPatioAndSidePath, patioAndPaths } from './outdoorProjects.ts';
@@ -20,6 +21,9 @@ export interface ProjectVideo {
   src: string;
   poster: string;
   description: string;
+  // Show a during-work video after the photographs instead of between the
+  // before and after photographs.
+  placeLast?: boolean;
 }
 
 export interface Project {
@@ -54,6 +58,7 @@ export const projects: readonly Project[] = [
   kitchenSplashbackTiling,
   bathroomRenovation,
   fullBathroomRenovation,
+  stairsRenovation,
   kitchenBrickStyleSplashback,
 ];
 

@@ -114,6 +114,14 @@ indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4
 indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp
 ```
 
+The staircase renovation project expects:
+
+```text
+indoor/005-stairs-renovation/before/stairs-stripped.webp
+indoor/005-stairs-renovation/during/stairs-tiling.mp4
+indoor/005-stairs-renovation/after/stairs-finished.webp
+```
+
 The brick-style kitchen splashback project, a single video, expects:
 
 ```text
