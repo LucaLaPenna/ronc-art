@@ -1,5 +1,4 @@
 import {
-  bathroomRenovation,
   bathroomTiling,
   fullBathroomRenovation,
   kitchenSplashbackTiling,
@@ -51,7 +50,6 @@ export const projects: readonly Project[] = [
   bathroomTiling,
   gardenPatioAndSidePath,
   kitchenSplashbackTiling,
-  bathroomRenovation,
   fullBathroomRenovation,
 ];
 

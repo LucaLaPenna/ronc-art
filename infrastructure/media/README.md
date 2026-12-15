@@ -98,15 +98,6 @@ indoor/002-kitchen-tiling/before/splashback-stripped.webp
 indoor/002-kitchen-tiling/during/splashback-tiling.mp4
 ```
 
-The bathroom renovation project, which has videos only, expects:
-
-```text
-indoor/003-bathroom-renovation/before/bathroom-before.mp4
-indoor/003-bathroom-renovation/before/bathroom-before.webp
-indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4
-indoor/003-bathroom-renovation/after/bathroom-finished.webp
-```
-
 The full bathroom renovation project, a single video, expects:
 
 ```text

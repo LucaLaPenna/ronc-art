@@ -32,25 +32,6 @@ test('the bathroom tiling project is listed under indoor projects', async ({
   await expect(gallery.getByRole('status')).toHaveText('1 of 7');
 });
 
-test('the video-only bathroom renovation shows its two videos', async ({
-  page,
-}) => {
-  await page.goto('/projects/');
-  const indoor = page.getByRole('region', { name: 'Indoor projects' });
-  const card = indoor.getByRole('link', { name: /Bathroom renovation/ });
-  await expect(card.getByRole('img')).toHaveAttribute(
-    'src',
-    /003-bathroom-renovation\/after\/bathroom-finished\.webp$/,
-  );
-  await card.click();
-  await expect(page).toHaveURL(/\/projects\/bathroom-renovation\/$/);
-  const gallery = page.getByRole('region', {
-    name: 'Project gallery',
-    exact: true,
-  });
-  await expect(gallery.getByRole('status')).toHaveText('1 of 2');
-});
-
 test('the full bathroom renovation shows its single video', async ({
   page,
 }) => {
