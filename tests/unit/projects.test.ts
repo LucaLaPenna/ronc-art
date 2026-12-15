@@ -185,7 +185,7 @@ describe('approved portfolio content', () => {
       '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
       '/indoor/005-stairs-renovation/during/stairs-tiling.mp4',
       '/indoor/005-stairs-renovation/after/stairs-finished.webp',
-      '/indoor/005-stairs-renovation/after/stairs-side-view.webp',
+      '/indoor/005-stairs-renovation/after/stairs-balustrade.webp',
     ]);
   });
   it('uses unique URL-safe project slugs', () => {
