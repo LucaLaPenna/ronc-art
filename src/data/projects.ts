@@ -6,6 +6,7 @@ import {
   stairsRenovation,
 } from './indoorProjects.ts';
 import { kitchenBrickStyleSplashback } from './brickSplashbackProject.ts';
+import { geometricKitchenSplashback } from './geometricSplashbackProject.ts';
 import { gardenPatioAndSidePath, patioAndPaths } from './outdoorProjects.ts';
 import type { Service, ServiceSlug } from './services.ts';
 
@@ -59,6 +60,7 @@ export const projects: readonly Project[] = [
   bathroomRenovation,
   fullBathroomRenovation,
   stairsRenovation,
+  geometricKitchenSplashback,
   kitchenBrickStyleSplashback,
 ];
 

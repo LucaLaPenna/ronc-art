@@ -122,6 +122,13 @@ indoor/005-stairs-renovation/during/stairs-tiling.mp4
 indoor/005-stairs-renovation/after/stairs-finished.webp
 ```
 
+The geometric tile kitchen splashback project, a single video, expects:
+
+```text
+indoor/006-kitchen-splashback/after/splashback-finished.mp4
+indoor/006-kitchen-splashback/after/splashback-finished.webp
+```
+
 The brick-style kitchen splashback project, a single video, expects:
 
 ```text
