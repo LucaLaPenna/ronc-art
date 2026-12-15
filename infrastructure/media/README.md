@@ -107,6 +107,13 @@ indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4
 indoor/003-bathroom-renovation/after/bathroom-finished.webp
 ```
 
+The full bathroom renovation project, a single video, expects:
+
+```text
+indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4
+indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp
+```
+
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 
 ```sh

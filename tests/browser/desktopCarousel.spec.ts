@@ -20,16 +20,16 @@ test('homepage carousel shows stacked photos with arrows on desktop only', async
   }
 
   await next.click();
-  await expect(position).toHaveText('2 of 4');
+  await expect(position).toHaveText('2 of 5');
   await previous.click();
   await previous.click();
-  await expect(position).toHaveText('4 of 4');
+  await expect(position).toHaveText('5 of 5');
   // A neighbouring photo comes to the front instead of opening its project.
   // The first photo now peeks out to the right of the last.
   const first = carousel.locator('[data-featured-slide]').first();
   const box = await first.boundingBox();
   await first.click({ position: { x: (box?.width ?? 0) - 24, y: 80 } });
-  await expect(position).toHaveText('1 of 4');
+  await expect(position).toHaveText('1 of 5');
   await expect(page).toHaveURL(/\/$/);
   await first.click();
   await expect(page).toHaveURL(/\/projects\/patio-and-paths\/$/);

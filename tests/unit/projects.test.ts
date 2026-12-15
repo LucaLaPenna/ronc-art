@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { coverPhoto, projects } from '../../src/data/projects';
+import { coverPhoto, projects, servicePhoto } from '../../src/data/projects';
 import { projectMedia } from '../../src/data/projectMedia';
 import { services } from '../../src/data/services';
 
@@ -140,6 +140,32 @@ describe('approved portfolio content', () => {
       '/indoor/003-bathroom-renovation/before/bathroom-before.mp4',
       '/indoor/003-bathroom-renovation/after/bathroom-walkthrough.mp4',
     ]);
+  });
+  it('keeps the full bathroom renovation as one video with a poster frame cover', () => {
+    const bathroom = projects.find(
+      (project) => project.slug === 'full-bathroom-renovation',
+    );
+    expect(bathroom?.category).toBe('Indoor');
+    expect(bathroom?.photos).toHaveLength(0);
+    expect(bathroom && coverPhoto(bathroom)?.src).toBe(
+      '/indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp',
+    );
+    const sources = bathroom
+      ? projectMedia(bathroom).map((item) =>
+          item.kind === 'photo' ? item.photo.src : item.video.src,
+        )
+      : [];
+    expect(sources).toEqual([
+      '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
+    ]);
+  });
+  it('uses the full bathroom cover frame for the General building card', () => {
+    const generalBuilding = services.find(
+      (service) => service.slug === 'general-building',
+    );
+    expect(generalBuilding && servicePhoto(generalBuilding)?.src).toBe(
+      '/indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp',
+    );
   });
   it('uses unique URL-safe project slugs', () => {
     const slugs = projects.map((project) => project.slug);
