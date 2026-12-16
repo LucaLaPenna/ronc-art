@@ -22,6 +22,16 @@ locals {
   contact_log_group = "arn:aws:logs:${var.aws_region}:${var.aws_account_id}:log-group:/aws/lambda/ronc-art-contact"
 }
 
+# API Gateway shares this role across the account. Only bootstrap manages it.
+resource "aws_iam_service_linked_role" "api_gateway" {
+  count            = local.apply_enabled ? 1 : 0
+  aws_service_name = "ops.apigateway.amazonaws.com"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 # Assumable only from the reviewer-gated production-infrastructure environment,
 # which only the release apply job uses. Release and planning jobs cannot reach it.
 resource "aws_iam_role" "production_apply" {
@@ -200,6 +210,13 @@ resource "aws_iam_role_policy" "production_apply" {
         Action    = ["apigateway:POST", "apigateway:PUT", "apigateway:PATCH", "apigateway:DELETE"]
         Resource  = "arn:aws:apigateway:${var.aws_region}::/apis/*"
         Condition = { StringEquals = { "aws:ResourceTag/Project" = "ronc-art" } }
+      },
+      {
+        # CreateStage checks tagging on the stages collection itself.
+        Effect    = "Allow"
+        Action    = ["apigateway:TagResource"]
+        Resource  = "arn:aws:apigateway:${var.aws_region}::/apis/*/stages"
+        Condition = { StringEquals = { "aws:RequestTag/Project" = "ronc-art" } }
       },
       {
         # Tags other than Project may change; Project marks what this role may manage.

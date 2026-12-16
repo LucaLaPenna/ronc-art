@@ -32,11 +32,17 @@ init() {
   fi
 }
 
+report_failure() {
+  # Never forward raw diagnostics, even if the reporter itself fails.
+  node scripts/reportTerraformFailure.mjs "$mode" "$private/$mode.log" 2>/dev/null ||
+    echo "::error::Terraform $mode failed. Inspect the private state before retrying."
+}
+
 case "$mode" in
   plan)
     init
     status=0
-    terraform -chdir=infrastructure plan -input=false -lock-timeout=120s -detailed-exitcode \
+    terraform -chdir=infrastructure plan -json -input=false -lock-timeout=120s -detailed-exitcode \
       -var-file="$private/production.tfvars.json" -out="$private/production.tfplan" \
       > "$private/plan.log" 2>&1 || status=$?
     if [[ $status == 0 ]]; then
@@ -45,7 +51,7 @@ case "$mode" in
       exit 0
     fi
     if [[ $status != 2 ]]; then
-      echo '::error::Planning failed. Reproduce privately with operator credentials.'
+      report_failure
       exit 1
     fi
     terraform -chdir=infrastructure show -json "$private/production.tfplan" \
@@ -77,9 +83,9 @@ case "$mode" in
     crypt -d -in "$encrypted/production.tfplan.enc" -out "$private/production.tfplan"
     init
     # A saved plan is applied exactly; Terraform rejects it if state moved on.
-    if ! terraform -chdir=infrastructure apply -input=false -lock-timeout=120s \
+    if ! terraform -chdir=infrastructure apply -json -input=false -lock-timeout=120s \
       "$private/production.tfplan" > "$private/apply.log" 2>&1; then
-      echo '::error::Apply failed or the plan is stale. Publish a new release or recover privately.'
+      report_failure
       exit 1
     fi
     echo 'Infrastructure: approved plan applied.' >> "$GITHUB_STEP_SUMMARY"
