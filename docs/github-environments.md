@@ -48,8 +48,8 @@ boundary, even though the current workflow validates ancestry.
 | `CLOUDFRONT_DISTRIBUTION_ID`              | Website `production_distribution_id` output                  |
 | `TF_STATE_BUCKET`                         | Bootstrap `state_bucket` output                              |
 | `AWS_TERRAFORM_PLAN_ROLE_ARN`             | Bootstrap `production_plan_role_arn` output                  |
-| `GITHUB_OIDC_PROVIDER_ARN`                | Approved existing provider ARN                               |
-| `GITHUB_PRODUCTION_OIDC_SUBJECT`          | Verified exact production subject; see bootstrap             |
+| `OIDC_PROVIDER_ARN`                       | Approved existing provider ARN                               |
+| `PRODUCTION_OIDC_SUBJECT`                 | Verified exact production subject; see bootstrap             |
 | `TF_PRODUCTION_CONFIG_JSON`               | Initially `{}`; approved certificate/contact settings only   |
 | `SES_SENDER_EMAIL`, `SES_RECIPIENT_EMAIL` | Only for separately approved contact planning                |
 | `TF_PLAN_PASSPHRASE`                      | Random 64+ characters; also set in production-infrastructure |
