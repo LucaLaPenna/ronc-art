@@ -112,6 +112,11 @@ img {
   }
 }
 
+address {
+  font-style: normal;
+  margin-block: 0 1rem;
+}
+
 @media (min-width: 800px) {
   html {
     scroll-padding-top: var(--header-height);

@@ -14,10 +14,20 @@ import { business } from '../data/business';
     </p>
     <h2>Who is responsible for your information?</h2>
     <p>
-      {business.owner}, trading as {business.name}, is the proposed data
-      controller. Confirm the business correspondence address and privacy
-      contact before publication.
+      {business.owner}, a sole trader trading as {business.name}, is the data
+      controller.
     </p>
+    <address>
+      {business.owner} trading as {business.name}
+      <br />
+      {business.address.street}
+      <br />
+      {business.address.town}
+      <br />
+      {business.address.postcode}
+      <br />
+      <a href={`mailto:${business.contact.email}`}>{business.contact.email}</a>
+    </address>
     <h2>Information and purposes</h2>
     <p>
       The proposed enquiry service uses your name, email address, phone number
@@ -46,8 +56,10 @@ import { business } from '../data/business';
       Office at <a href="https://ico.org.uk/">ico.org.uk</a>.
     </p>
     <p>
-      Contact details and the date of this notice will be provided after
-      approval.
+      To ask about your information or use any of these rights, email
+      <a href={`mailto:${business.contact.email}`}>{business.contact.email}</a>
+      or write to the address above. The date of this notice will be added when
+      it is approved.
     </p>
   </article>
 </BaseLayout>
