@@ -3,7 +3,12 @@
 Implement the requested single `production` GitHub environment. Manually published
 stable `vMAJOR.MINOR.PATCH` releases validate the tag's resolved commit against
 current main ancestry and successful main push CI before building without AWS.
-Only the protected publish job gets OIDC. Keep every existing content/launch gate.
+The prepare job records the exact commit checked out from main for validation
+and the separate commit resolved from the release tag. Both approval checks run
+the original validator with fresh tag, ancestry and CI evidence. A merge to main
+during approval cannot replace the validator. A moved tag still blocks delivery.
+The build, Terraform plan and apply use the release commit. Deployment checks
+the prepared artifact against that same commit.
 
 Use immutable GitHub Actions artifacts, selected by numeric ID and original
 successful release run, for rollback without rebuilding. Retain for 90 days; this

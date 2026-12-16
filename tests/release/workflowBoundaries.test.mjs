@@ -33,6 +33,31 @@ for (const name of ['production', 'preview']) {
   });
 }
 
+test('advancing main during approval cannot change the validator or release', async () => {
+  const workflow = await readFile('.github/workflows/production.yml', 'utf8');
+  const [prepare, plan, apply, deploy] = workflow.split(
+    /^  (?:infrastructure-plan|infrastructure-apply|deploy):$/m,
+  );
+  assert.match(
+    prepare,
+    /id: trusted\s+uses: actions\/checkout@[^\n]+\s+with:\s+ref: main/,
+  );
+  assert.ok(
+    prepare.includes('validation_sha: ${{ steps.trusted.outputs.commit }}'),
+  );
+  assert.ok(prepare.includes('sha: ${{ steps.validate.outputs.sha }}'));
+  assert.ok(plan.includes('ref: ${{ needs.prepare.outputs.sha }}'));
+  for (const job of [apply, deploy]) {
+    assert.doesNotMatch(job, /ref: main/);
+    assert.ok(job.includes('ref: ${{ needs.prepare.outputs.validation_sha }}'));
+    assert.match(job, /fetch-depth: 0/);
+    assert.match(job, /node scripts\/releaseDelivery\.mjs/);
+    assert.ok(job.includes('RELEASE_SHA: ${{ needs.prepare.outputs.sha }}'));
+    assert.ok(job.includes('RECHECK_SHA: ${{ steps.recheck.outputs.sha }}'));
+    assert.ok(job.includes('[[ "$RECHECK_SHA" == "$RELEASE_SHA" ]]'));
+  }
+});
+
 test('production release builds have no AWS and rollback never rebuilds', async () => {
   const workflow = await readFile('.github/workflows/production.yml', 'utf8');
   assert.match(workflow, /release:\s+types: \[published\]/);
