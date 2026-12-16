@@ -26,7 +26,7 @@ mail addresses or Terraform outputs in this public checklist.
 
 ## Acceptance after separately approved deployment
 
-- [ ] Selected release SHA and successful five-workflow main CI, review reference,
+- [ ] Selected release SHA and successful CI/CD push run on main, review reference,
       config/state versions, private plan findings, apply and publish run evidence.
 - [ ] HTTPS certificate and redirect behaviour on all agreed hostnames; no loops,
       wrong certificates, unexpected public aliases or mixed content.

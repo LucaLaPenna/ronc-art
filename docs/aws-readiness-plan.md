@@ -18,7 +18,7 @@ checks after merging an ancestor. Do not enable auto-merge.
 Validate workflow changes with Actionlint/Zizmor and the existing CI suite;
 Terraform with fmt, backend-free init and validate. Add dependency-free tests for
 configuration rejection and workflow security boundaries. Run release guard
-tests locally and all five CI workflows on every PR. Preserve critical-finding
+tests locally and the CI/CD workflow on every PR. Preserve critical-finding
 and secret-blocking policy. Never publish Terraform plans or configuration.
 
 No merge, resource provisioning, environment configuration, live deployment or

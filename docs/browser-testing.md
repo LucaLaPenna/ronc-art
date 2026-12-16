@@ -4,7 +4,7 @@ The Playwright suite builds the actual Astro website and serves its static outpu
 
 Run `npm ci`, `npm run test:browser:install` and `npm run test:browser`.
 
-GitHub Actions runs six shards in parallel with two workers each. Each shard uses the official Playwright Docker image, which includes Chromium, WebKit and their system libraries. When updating `@playwright/test`, update the image tag in `.github/workflows/browser.yml` to the same version.
+GitHub Actions runs six shards in parallel with two workers each. Each shard uses the official Playwright Docker image, which includes Chromium, WebKit and their system libraries. When updating `@playwright/test`, update the image tag in `.github/workflows/ci-cd.yaml` to the same version.
 
 To reproduce the first shard locally, run `npm run test:browser -- --shard=1/6`. Change the first number to select another shard.
 
