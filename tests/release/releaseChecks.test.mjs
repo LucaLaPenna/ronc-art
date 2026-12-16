@@ -25,6 +25,26 @@ test('unapproved content cannot be released', async () => {
   );
 });
 
+test('a project needs at least one photograph or video', async () => {
+  const approval = {
+    ...Object.fromEntries(requiredApprovals.map((key) => [key, true])),
+    legalName: 'Owner',
+    serviceAddress: 'Address',
+    approvalReference: 'Review',
+    logoPath: '/images/ronc-logo.webp',
+  };
+  const business = {
+    contact: { email: 'a@example.com', phone: '1' },
+    social: { instagram: 'i', tiktok: 't' },
+  };
+  const videoOnly = { photos: [], videos: [{ src: 'v.mp4' }] };
+  await verifyReleaseApproval(approval, business, [videoOnly]);
+  await assert.rejects(
+    verifyReleaseApproval(approval, business, [{ photos: [], videos: [] }]),
+    /photographs or videos/,
+  );
+});
+
 test('preview markers in generated HTML block a public build', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'ronc-release-'));
   try {

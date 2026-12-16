@@ -119,7 +119,8 @@ const enabled = release.publicSite && release.enquiries;
           return;
         }
         if (form.dataset.enabled !== 'true') {
-          status.textContent = 'Preview only: no enquiry was sent.';
+          status.textContent =
+            'Online enquiries are not switched on yet. Please call or email instead.';
           return;
         }
         button.disabled = true;

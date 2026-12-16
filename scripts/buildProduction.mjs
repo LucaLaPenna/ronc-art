@@ -9,6 +9,10 @@ import { business } from '../src/data/business.ts';
 import { projects } from '../src/data/projects.ts';
 
 try {
+  // Project photographs and videos are served only from the media bucket.
+  if (!process.env.PUBLIC_MEDIA_BASE_URL?.startsWith('https://')) {
+    throw new Error('Release blocked: PUBLIC_MEDIA_BASE_URL is not set.');
+  }
   const approval = JSON.parse(await readFile('release-approval.json', 'utf8'));
   await verifyReleaseApproval(approval, business, projects);
   const result = spawnSync('npm', ['run', 'build'], {
