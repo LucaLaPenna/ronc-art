@@ -22,6 +22,10 @@ jobs:
     # Pushes to main always run it, and releases need main to be green.
     if: ${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.labels.*.name, 'skip-browser-tests') }}
     runs-on: ubuntu-24.04
+    container:
+      # Keep the image version aligned with @playwright/test in package.json.
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --shm-size=2g
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -36,15 +40,6 @@ jobs:
           node-version-file: .nvmrc
       - run: npm install --global npm@11.19.1
       - run: npm ci
-      - name: Install browsers and system dependencies
-        run: |
-          install_browsers() {
-            timeout --kill-after=10s 2m npx --no-install playwright install --with-deps chromium webkit
-          }
-          if ! install_browsers; then
-            echo "::warning::Browser setup failed or timed out. Retrying once."
-            install_browsers
-          fi
       - run: npm run test:browser -- --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,blob
       - name: Upload shard report
         if: ${{ !cancelled() }}
