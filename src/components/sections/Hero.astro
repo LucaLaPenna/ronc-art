@@ -12,9 +12,14 @@ import FeaturedProjectCarousel from '../gallery/FeaturedProjectCarousel.astro';
         {business.name} · {business.location}
       </p>
       <h1 id="hero-heading">{business.description}</h1>
-      <a class="scroll-cue" href="#services">
-        See what we do <span aria-hidden="true">↓</span>
-      </a>
+      <div class="hero-links">
+        <a class="scroll-cue" href="#services">
+          See what we do <span aria-hidden="true">↓</span>
+        </a>
+        <a class="projects-link" href="/projects/">
+          See all our projects <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -46,7 +51,15 @@ import FeaturedProjectCarousel from '../gallery/FeaturedProjectCarousel.astro';
     color: var(--color-ivory);
     text-shadow: 0 1px 12px rgb(0 0 0 / 45%);
   }
-  .scroll-cue {
+  /* inline-flex so the pair follows the hero's own text alignment. */
+  .hero-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.75rem;
+  }
+  .scroll-cue,
+  .projects-link {
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
