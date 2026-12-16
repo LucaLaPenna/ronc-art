@@ -116,7 +116,7 @@ terraform -chdir=infrastructure/bootstrap output -json > "$PRIVATE/bootstrap-out
 5. Create `$PRIVATE/backend.production.hcl` (substitute the approved account):
 
 ```hcl
-bucket              = "ronc-art-terraform-state-APPROVED_ACCOUNT_ID"
+bucket              = "ronc-art-state"
 key                 = "production/terraform.tfstate"
 region              = "eu-west-2"
 allowed_account_ids = ["APPROVED_ACCOUNT_ID"]
