@@ -33,7 +33,7 @@ test('preview enquiry accepts an optional message without sending personal data'
   await phone.fill('+44 7700 900123');
   await form.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(form.getByRole('status')).toContainText(
-    'Preview only: no enquiry was sent.',
+    'Online enquiries are not switched on yet. Please call or email instead.',
   );
   expect(requests).toBe(0);
 });

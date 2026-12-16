@@ -54,6 +54,8 @@ jobs:
         env:
           RELEASE_SHA: ${{ steps.validate.outputs.sha }}
           RELEASE_TAG: ${{ steps.validate.outputs.tag }}
+          # Public HTTPS address of the media CloudFront distribution.
+          PUBLIC_MEDIA_BASE_URL: ${{ vars.PUBLIC_MEDIA_BASE_URL }}
         run: |
           set -euo pipefail
           git checkout --detach "$RELEASE_SHA"

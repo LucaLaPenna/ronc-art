@@ -75,6 +75,9 @@ Repository variables (not environment variables, because job guards run first):
 `INFRASTRUCTURE_PLANNING_ENABLED=false`, `PRODUCTION_DEPLOYMENT_ENABLED=false`,
 `PREVIEW_DEPLOYMENT_ENABLED=false`. Enable planning after bootstrap/protection
 verification; enable production delivery only after explicit launch approval.
+Also set repository variable `PUBLIC_MEDIA_BASE_URL` to the media distribution's
+HTTPS address (`infrastructure/media` output). Production builds refuse to run
+without it, because project photographs and videos are served only from there.
 Keep Actions artifact retention at **90 days**. Record release run ID, artifact
 ID/digest and expiry privately after each successful release; deleting a run or
 artifact removes rollback availability. Public artifacts contain public website

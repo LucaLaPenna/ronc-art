@@ -27,8 +27,11 @@ export async function verifyReleaseApproval(approval, business, projects) {
   if (!business.social.instagram || !business.social.tiktok) {
     missing.push('verified social links');
   }
-  if (!projects.length || projects.some((project) => !project.photos.length)) {
-    missing.push('approved project photographs');
+  // A project may be shown by video alone, but it needs some real media.
+  const hasMedia = (project) =>
+    project.photos.length > 0 || (project.videos?.length ?? 0) > 0;
+  if (!projects.length || !projects.every(hasMedia)) {
+    missing.push('approved project photographs or videos');
   }
   if (
     typeof approval.logoPath !== 'string' ||
