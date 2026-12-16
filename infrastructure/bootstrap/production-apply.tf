@@ -209,6 +209,14 @@ resource "aws_iam_role_policy" "production_apply" {
         Condition = { "ForAllValues:StringNotEquals" = { "aws:TagKeys" = ["Project"] } }
       },
       {
+        # Creating an HTTP API with tags is also authorised as a tagging call
+        # that includes Project. Allow it only when Project is ronc-art.
+        Effect    = "Allow"
+        Action    = ["apigateway:POST"]
+        Resource  = "arn:aws:apigateway:${var.aws_region}::/tags/*"
+        Condition = { StringEquals = { "aws:RequestTag/Project" = "ronc-art" } }
+      },
+      {
         Effect   = "Allow"
         Action   = ["logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:PutRetentionPolicy", "logs:DeleteRetentionPolicy", "logs:TagResource", "logs:UntagResource", "logs:TagLogGroup", "logs:ListTagsForResource", "logs:ListTagsLogGroup", "logs:AssociateKmsKey"]
         Resource = [local.contact_log_group, "${local.contact_log_group}:*"]
