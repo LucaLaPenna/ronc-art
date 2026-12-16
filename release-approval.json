@@ -5,7 +5,7 @@
   "infrastructurePlanApproved": true,
   "accessibilityApproved": true,
   "productionApproved": true,
-  "enquiriesApproved": false,
+  "enquiriesApproved": true,
   "logoPath": "/images/ronc-logo.webp",
   "legalName": "Giuseppe Antonio Ronca",
   "serviceAddress": "14 Lovell Road, Cambridge, CB4 2QR",
