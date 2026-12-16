@@ -36,7 +36,7 @@ for (const name of ['production', 'preview']) {
 test('advancing main during approval cannot change the validator or release', async () => {
   const workflow = await readFile('.github/workflows/production.yml', 'utf8');
   const [prepare, plan, apply, deploy] = workflow.split(
-    /^  (?:infrastructure-plan|infrastructure-apply|deploy):$/m,
+    /^ {2}(?:infrastructure-plan|infrastructure-apply|deploy):$/m,
   );
   assert.match(
     prepare,
