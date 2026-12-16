@@ -93,9 +93,12 @@ const methods = [
     font-size: var(--text-sm);
     color: var(--color-olive-ink);
   }
+  /* Plain body font so numbers are easy to read and dial. */
   .value {
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-size: 1.1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
   @media (prefers-reduced-motion: reduce) {
