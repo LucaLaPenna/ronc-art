@@ -25,4 +25,22 @@ scan() {
 
 scan --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --exit-code 0 > "$reports/all-findings.txt"
 echo "All findings retained in $reports/all-findings.txt"
-scan --severity CRITICAL --exit-code 1 > "$reports/critical-findings.txt"
+# AWS-0067 needs a Lambda permission's source_arn. On a first apply that ARN
+# belongs to an API Gateway created in the same plan, so it is "known after
+# apply" and Trivy reads it as missing. Skip the rule in Trivy and enforce it
+# here instead: every Lambda permission must set source_arn, either as a value
+# or as a reference to a resource the plan creates.
+missing=$(jq -r '
+  .resource_changes[]?
+  | select(.type == "aws_lambda_permission")
+  | select(.change.actions | index("delete") | not)
+  | select(((.change.after.source_arn // "") == "")
+      and ((.change.after_unknown.source_arn // false) != true))
+  | .address' "$plan")
+if [[ -n "$missing" ]]; then
+  echo "Lambda permissions without a source ARN:" >> "$reports/critical-findings.txt"
+  echo "$missing" >> "$reports/critical-findings.txt"
+  exit 1
+fi
+printf 'AWS-0067\n' > "$cache/plan.trivyignore"
+scan --severity CRITICAL --ignorefile /cache/plan.trivyignore --exit-code 1 > "$reports/critical-findings.txt"
