@@ -1,10 +1,19 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+
+async function openOutdoorProject(link: Locator) {
+  // Centre the target before clicking so mobile WebKit does not click during a long scroll.
+  await link.evaluate((element) =>
+    element.scrollIntoView({ behavior: 'instant', block: 'center' }),
+  );
+  await link.click();
+}
 
 test('portfolio overview links to the real patio project', async ({ page }) => {
-  await page.goto('/');
   await page.goto('/projects/');
   await expect(page).toHaveURL(/\/projects\/$/);
-  await page.getByRole('link', { name: /Patio and side paths/ }).click();
+  await openOutdoorProject(
+    page.getByRole('link', { name: /Patio and side paths/ }),
+  );
   await expect(page).toHaveURL(/\/projects\/patio-and-paths\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Patio and side paths',
@@ -56,9 +65,9 @@ test('the second patio project shows its during-work video between before and af
 }) => {
   await page.goto('/projects/');
   const outdoor = page.getByRole('region', { name: 'Outdoor projects' });
-  await outdoor
-    .getByRole('link', { name: /Garden patio and side path/ })
-    .click();
+  await openOutdoorProject(
+    outdoor.getByRole('link', { name: /Garden patio and side path/ }),
+  );
   await expect(page).toHaveURL(/\/projects\/garden-patio-and-side-path\/$/);
   const gallery = page.getByRole('region', {
     name: 'Project gallery',
