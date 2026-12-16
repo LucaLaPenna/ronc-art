@@ -30,11 +30,14 @@ jobs:
       contents: read
       actions: read
     outputs:
+      validation_sha: ${{ steps.trusted.outputs.commit }}
       sha: ${{ steps.validate.outputs.sha }}
       tag: ${{ steps.validate.outputs.tag }}
       artifact_id: ${{ steps.archive.outputs.artifact-id || steps.validate.outputs.artifact_id }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Pin the validator before switching to the release commit.
+      - id: trusted
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
@@ -167,7 +170,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ needs.prepare.outputs.validation_sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -230,7 +233,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ needs.prepare.outputs.validation_sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
