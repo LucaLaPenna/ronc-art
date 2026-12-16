@@ -2,6 +2,8 @@ name: Browser tests
 
 on:
   pull_request:
+    # labeled/unlabeled re-run this check when skip-browser-tests changes.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,6 +18,9 @@ concurrency:
 jobs:
   browser:
     name: Responsive browser tests
+    # The skip-browser-tests label skips this job on a pull request only.
+    # Pushes to main always run it, and releases need main to be green.
+    if: ${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.labels.*.name, 'skip-browser-tests') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
