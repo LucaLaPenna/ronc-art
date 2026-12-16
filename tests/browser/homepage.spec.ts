@@ -88,3 +88,19 @@ test('hero shows the title over the photos and leads to services, area and free 
   await expect(contact).toContainText(/site visit/i);
   await expect(contact).toContainText(/free quote/i);
 });
+
+test('homepage links to the full projects page', async ({ page }) => {
+  await page.goto('/');
+  const heroLink = page
+    .locator('.hero')
+    .getByRole('link', { name: 'See all our projects' });
+  await expect(heroLink).toBeVisible();
+  await expect(
+    page.locator('footer').getByRole('link', { name: 'Our projects' }),
+  ).toHaveAttribute('href', '/projects/');
+  await heroLink.click();
+  await expect(page).toHaveURL(/\/projects\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Our projects',
+  );
+});
