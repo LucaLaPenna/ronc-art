@@ -1,5 +1,33 @@
+// Visitors to www are sent permanently to the bare domain so the site has
+// one address for search engines and bookmarks.
+function canonicalRedirect(request) {
+  const host = request.headers.host && request.headers.host.value;
+  if (host !== 'www.ronc-art.co.uk') {
+    return null;
+  }
+  const query = Object.keys(request.querystring)
+    .map((name) => {
+      const entry = request.querystring[name];
+      return entry.value === '' ? name : name + '=' + entry.value;
+    })
+    .join('&');
+  return {
+    statusCode: 301,
+    statusDescription: 'Moved Permanently',
+    headers: {
+      location: {
+        value: 'https://ronc-art.co.uk' + request.uri + (query ? '?' + query : ''),
+      },
+    },
+  };
+}
+
 function handler(event) {
   const request = event.request;
+  const redirect = canonicalRedirect(request);
+  if (redirect) {
+    return redirect;
+  }
   if (request.uri.endsWith('/')) {
     request.uri += 'index.html';
   } else if (!request.uri.split('/').pop().includes('.')) {
