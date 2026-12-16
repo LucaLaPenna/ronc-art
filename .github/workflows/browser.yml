@@ -36,7 +36,15 @@ jobs:
           node-version-file: .nvmrc
       - run: npm install --global npm@11.19.1
       - run: npm ci
-      - run: npx --no-install playwright install --with-deps chromium webkit
+      - name: Install browsers and system dependencies
+        run: |
+          install_browsers() {
+            timeout --kill-after=10s 2m npx --no-install playwright install --with-deps chromium webkit
+          }
+          if ! install_browsers; then
+            echo "::warning::Browser setup failed or timed out. Retrying once."
+            install_browsers
+          fi
       - run: npm run test:browser -- --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,blob
       - name: Upload shard report
         if: ${{ !cancelled() }}
