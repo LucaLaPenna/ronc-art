@@ -88,17 +88,16 @@ resource "aws_iam_role_policy" "contact" {
 }
 
 resource "aws_lambda_function" "contact" {
-  count                          = local.contact_enabled ? 1 : 0
-  function_name                  = "ronc-art-contact"
-  role                           = aws_iam_role.contact[0].arn
-  runtime                        = "nodejs22.x"
-  handler                        = "backend/index.handler"
-  s3_bucket                      = var.contact.artifact_bucket
-  s3_key                         = var.contact.artifact_key
-  s3_object_version              = var.contact.artifact_version
-  timeout                        = 10
-  memory_size                    = 128
-  reserved_concurrent_executions = 2
+  count             = local.contact_enabled ? 1 : 0
+  function_name     = "ronc-art-contact"
+  role              = aws_iam_role.contact[0].arn
+  runtime           = "nodejs22.x"
+  handler           = "backend/index.handler"
+  s3_bucket         = var.contact.artifact_bucket
+  s3_key            = var.contact.artifact_key
+  s3_object_version = var.contact.artifact_version
+  timeout           = 10
+  memory_size       = 128
 
   environment {
     variables = {
