@@ -13,7 +13,13 @@ import { business } from '../data/business';
       {business.owner} trades as {business.name}.
     </p>
     <p>Independent building services based in Cambridge.</p>
-    <p>Preview only: business correspondence address pending approval.</p>
+    <address>
+      {business.address.street}
+      <br />
+      {business.address.town}
+      <br />
+      {business.address.postcode}
+    </address>
     <p>
       <a href={`mailto:${business.contact.email}`}>Email Ronc Art</a>
     </p>
