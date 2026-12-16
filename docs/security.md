@@ -19,7 +19,7 @@ Third-party actions are pinned to full commit SHAs. Gitleaks and Trivy CLI image
 
 ## Repository merge enforcement
 
-Required checks should be enabled on main when the repository's GitHub plan supports branch protection. Require a pull request, up-to-date branches, passing checks and resolved conversations; prevent force pushes and deletion, including administrator bypass where supported. Do not require independent human approval if there is only one maintainer. Require these job names:
+Required checks should be enabled on main when the repository's GitHub plan supports branch protection. Require a pull request, up-to-date branches, passing checks and resolved conversations; prevent force pushes and deletion, including administrator bypass where supported. Do not require independent human approval if there is only one maintainer. The `ci-cd.yaml` workflow runs these required checks in one graph. The final **CI complete** job checks their results, allowing the browser skip label only on pull requests. Daily runs still perform only the four security scans. Preserve these required job names:
 
 - validate
 - Secret scanning

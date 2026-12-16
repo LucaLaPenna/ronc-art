@@ -8,9 +8,8 @@ remain in place. See [bootstrap](aws-bootstrap.md), [GitHub protections](github-
 
 ## Publish a versioned release
 
-1. Merge the reviewed changes into main. Wait for successful **push** runs of
-   `validate.yml`, `security.yml`, `pipeline-security.yml`, `infrastructure.yml`
-   and `browser.yml` for the exact commit. PR checks alone do not qualify.
+1. Merge the reviewed changes into main. Wait for a successful **push** run of
+   `ci-cd.yaml` for the exact commit. PR checks alone do not qualify.
 2. Complete the existing content/privacy/accessibility/infrastructure/production
    approvals honestly through review. Enquiries retain their separate approval.
    Complete the authorised launch/DNS work and acceptance prerequisites before
@@ -24,7 +23,7 @@ remain in place. See [bootstrap](aws-bootstrap.md), [GitHub protections](github-
    or authorised human CLI token; releases created with a workflow's
    `GITHUB_TOKEN` do not trigger another workflow. No release automation is added.
 4. **Deploy production release** resolves annotated/lightweight tags, verifies
-   main ancestry and the latest five exact-commit push workflows, and builds
+   main ancestry and the latest exact-commit CI/CD push run, and builds
    public content without AWS credentials. Drafts/pre-releases, malformed tags,
    off-main commits and incomplete/failed CI cannot deploy. Failed validation
    can be rerun after CI finishes; do not move the tag. Build/artifact upload

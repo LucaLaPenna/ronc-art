@@ -3,13 +3,14 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const repository = 'LucaLaPenna/ronc-art';
-const workflows = [
+const pipeline = '.github/workflows/ci-cd.yaml';
+const legacyWorkflows = [
   'validate',
   'security',
   'pipeline-security',
   'infrastructure',
   'browser',
-];
+].map((name) => `.github/workflows/${name}.yml`);
 
 export function validateRelease(release, tag, expectedId = release.id) {
   if (
@@ -25,12 +26,13 @@ export function validateRelease(release, tag, expectedId = release.id) {
   }
 }
 
-export function validateChecks(runs, sha) {
+export function validateChecks(runs, sha, legacyRollback = false) {
+  const workflows = legacyRollback ? legacyWorkflows : [pipeline];
   for (const file of workflows) {
     const latest = runs
       .filter(
         (run) =>
-          run.path?.split('@')[0] === `.github/workflows/${file}.yml` &&
+          run.path?.split('@')[0] === file &&
           run.head_sha === sha &&
           run.head_branch === 'main' &&
           run.event === 'push',
@@ -114,9 +116,17 @@ function verify() {
     `actions/runs?head_sha=${sha}&event=push&per_page=100`,
     true,
   );
+  // Older release artifacts predate the unified workflow. Inspect the tagged tree,
+  // never the outcome of a failed CI run, to select their original checks.
+  const legacyRollback =
+    rollback &&
+    !execFileSync('git', ['ls-tree', '--name-only', sha, '--', pipeline], {
+      encoding: 'utf8',
+    }).trim();
   validateChecks(
     pages.flatMap((page) => page.workflow_runs),
     sha,
+    legacyRollback,
   );
   let artifactId = '';
   if (rollback) {

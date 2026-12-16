@@ -49,7 +49,7 @@ test('annotated release tags resolve to main commits and off-main commits fail',
     rmSync(directory, { recursive: true, force: true });
   }
 });
-const runs = files.map((file, i) => ({
+const legacyRuns = files.map((file, i) => ({
   id: i + 1,
   run_number: 1,
   run_attempt: 1,
@@ -60,6 +60,8 @@ const runs = files.map((file, i) => ({
   status: 'completed',
   conclusion: 'success',
 }));
+
+const runs = [{ ...legacyRuns[0], path: '.github/workflows/ci-cd.yaml' }];
 
 test('only published stable SemVer releases are accepted', () => {
   assert.doesNotThrow(() => validateRelease(release, 'v1.2.3'));
@@ -86,10 +88,13 @@ test('a deleted and recreated release cannot replace the approved release', () =
   assert.throws(() => validateRelease({ ...release, id: 20 }, 'v1.2.3', 10));
 });
 
-test('all five latest exact-commit main push workflows must succeed', () => {
+test('the latest exact-commit main push pipeline must succeed', () => {
   assert.doesNotThrow(() => validateChecks(runs, sha));
   for (const change of [
     { conclusion: 'failure' },
+    { conclusion: 'cancelled' },
+    { path: '.github/workflows/other.yaml' },
+    { event: 'workflow_dispatch' },
     { status: 'in_progress' },
     { head_branch: 'feature' },
     { event: 'pull_request' },
@@ -103,6 +108,21 @@ test('all five latest exact-commit main push workflows must succeed', () => {
   assert.throws(() =>
     validateChecks(
       [...runs, { ...runs[0], id: 99, run_number: 2, conclusion: 'failure' }],
+      sha,
+    ),
+  );
+});
+
+test('only legacy rollbacks may rely on the five original checks', () => {
+  assert.throws(() => validateChecks(legacyRuns, sha));
+  assert.doesNotThrow(() => validateChecks(legacyRuns, sha, true));
+  assert.throws(() => validateChecks(legacyRuns.slice(1), sha, true));
+  assert.throws(() =>
+    validateChecks([...legacyRuns, { ...runs[0], conclusion: 'failure' }], sha),
+  );
+  assert.throws(() =>
+    validateChecks(
+      [...runs, { ...runs[0], run_attempt: 2, conclusion: 'failure' }],
       sha,
     ),
   );

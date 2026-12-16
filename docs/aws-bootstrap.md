@@ -70,7 +70,7 @@ examples for an authorised later session; do not run them in public Actions.
 Set `AWS_ACCOUNT_ID` to the approved account and verify the caller identity before
 any plan. Set `umask 077`. No command in this runbook has been executed on AWS.
 
-1. Merge the release pipeline PR and wait for all five main push workflows.
+1. Merge the release pipeline PR and wait for the CI/CD push run on main to pass.
    Configure the single `production` environment, main and tag rules, reviewers,
    release-tag protections and switches exactly as in
    [GitHub configuration](github-environments.md). Keep every switch false.

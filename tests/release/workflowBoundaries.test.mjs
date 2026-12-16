@@ -75,16 +75,18 @@ test('production release builds have no AWS and rollback never rebuilds', async 
 });
 
 test('PR checks do not receive deployment environments or OIDC permission', async () => {
-  for (const name of [
-    'validate',
-    'security',
-    'pipeline-security',
-    'infrastructure',
-    'browser',
-  ]) {
-    const workflow = await readFile(`.github/workflows/${name}.yml`, 'utf8');
-    assert.match(workflow, /pull_request:/);
-    assert.doesNotMatch(workflow, /id-token:|environment:|secrets\./);
+  const workflow = await readFile('.github/workflows/ci-cd.yaml', 'utf8');
+  assert.match(workflow, /pull_request:/);
+  assert.match(workflow, /push:\s+branches: \[main\]/);
+  assert.doesNotMatch(
+    workflow,
+    /id-token:|environment:|secrets\.|pull_request_target:/,
+  );
+  assert.match(workflow, /SKIP_BROWSER: .*github.event_name == 'pull_request'/);
+  for (const name of ['preview', 'production-plan']) {
+    const gate = await readFile(`.github/workflows/${name}.yml`, 'utf8');
+    assert.ok(gate.includes('.github/workflows/ci-cd.yaml'));
+    assert.ok(gate.includes('.conclusion == "success"'));
   }
 });
 

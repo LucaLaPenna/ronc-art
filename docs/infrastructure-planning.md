@@ -1,8 +1,8 @@
 # Production infrastructure planning and apply
 
 `production-plan.yml` is manual, main-only, and disabled unless repository
-variable `INFRASTRUCTURE_PLANNING_ENABLED=true`. It verifies all five successful
-main push workflows and enters the single `production` environment. It validates
+variable `INFRASTRUCTURE_PLANNING_ENABLED=true`. It verifies a successful
+`ci-cd.yaml` push run on main and enters the single `production` environment. It validates
 account/role/configuration, assumes the **planning** role through OIDC, locks
 state and scans a saved Terraform plan. It never applies or uploads plans, state,
 configuration or scan reports. Temporary material is deleted even on failure.
