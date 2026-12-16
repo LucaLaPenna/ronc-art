@@ -107,8 +107,8 @@ jobs:
           terraform_wrapper: false
       - name: Prepare private configuration
         env:
-          GITHUB_OIDC_PROVIDER_ARN: ${{ secrets.GITHUB_OIDC_PROVIDER_ARN }}
-          GITHUB_PRODUCTION_OIDC_SUBJECT: ${{ secrets.GITHUB_PRODUCTION_OIDC_SUBJECT }}
+          GITHUB_OIDC_PROVIDER_ARN: ${{ secrets.OIDC_PROVIDER_ARN }}
+          GITHUB_PRODUCTION_OIDC_SUBJECT: ${{ secrets.PRODUCTION_OIDC_SUBJECT }}
           TF_PRODUCTION_CONFIG_JSON: ${{ secrets.TF_PRODUCTION_CONFIG_JSON }}
           SES_SENDER_EMAIL: ${{ secrets.SES_SENDER_EMAIL }}
           SES_RECIPIENT_EMAIL: ${{ secrets.SES_RECIPIENT_EMAIL }}
