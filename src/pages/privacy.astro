@@ -5,17 +5,16 @@ import { business } from '../data/business';
 
 <BaseLayout
   title="Privacy notice | Ronc Art"
-  description="Proposed privacy information for Ronc Art."
+  description="How Ronc Art uses the personal information you share with us."
 >
   <article class="container section">
     <h1>Privacy notice</h1>
-    <p>
-      <strong>Draft for review. Not an approved public privacy notice.</strong>
-    </p>
+    <p>Last updated: 16 December 2026</p>
     <h2>Who is responsible for your information?</h2>
     <p>
       {business.owner}, a sole trader trading as {business.name}, is the data
-      controller.
+      controller. {business.owner} is registered with the Information
+      Commissioner's Office.
     </p>
     <address>
       {business.owner} trading as {business.name}
@@ -28,38 +27,45 @@ import { business } from '../data/business';
       <br />
       <a href={`mailto:${business.contact.email}`}>{business.contact.email}</a>
     </address>
-    <h2>Information and purposes</h2>
+    <h2>What we collect and why</h2>
     <p>
-      The proposed enquiry service uses your name, email address, phone number
-      and optional project message to respond to your request. Please do not
-      submit sensitive information. The preview form does not transmit any
-      personal information.
+      When you use the enquiry form, email or phone us, we collect your name,
+      email address, phone number and any details you give us about your
+      project. We use them only to reply to you, arrange a site visit and give
+      you a quote. Please do not send sensitive information, such as health
+      details.
     </p>
-    <h2>Lawful basis and retention</h2>
+    <h2>Lawful basis</h2>
     <p>
-      Handling requests for a quotation may be necessary to take steps at your
-      request before entering a contract. Other enquiries may rely on legitimate
-      interests where appropriate. The business must approve the applicable
-      bases and the retention schedule before activation.
+      We use your information to take steps you ask for before entering into a
+      contract, such as visiting and quoting for your job. If you become a
+      customer, we use it to carry out the work and to meet our legal
+      obligations, such as keeping tax records.
     </p>
-    <h2>Recipients and transfers</h2>
+    <h2>How long we keep it</h2>
     <p>
-      Amazon Web Services is the proposed hosting and email delivery provider.
-      Confirm the processing locations, recipients, contracts and any
-      international transfer safeguards before publication.
+      If your enquiry does not lead to any work, we delete it within 12 months
+      of our last contact. If you become a customer, we keep your details and
+      job records for 6 years after the work is finished, for tax and legal
+      reasons, and then delete them.
+    </p>
+    <h2>Who we share it with</h2>
+    <p>
+      We do not sell your information or use it for marketing. Amazon Web
+      Services hosts this website and processes enquiry form messages in its
+      London data centres before delivering them to our mailbox. Our email
+      provider stores the messages we receive. These providers act only on our
+      instructions.
     </p>
     <h2>Your rights</h2>
     <p>
-      Depending on the circumstances, you may have rights to access, correct,
-      erase, restrict or object to processing, or receive your information in a
-      portable format. You may also complain to the Information Commissioner's
-      Office at <a href="https://ico.org.uk/">ico.org.uk</a>.
-    </p>
-    <p>
-      To ask about your information or use any of these rights, email
+      You have the right to ask for a copy of your information, and to ask us to
+      correct or delete it, restrict or object to how we use it, or send it to
+      you in a portable format. To use any of these rights, email
       <a href={`mailto:${business.contact.email}`}>{business.contact.email}</a>
-      or write to the address above. The date of this notice will be added when
-      it is approved.
+      or write to the address above. If you are unhappy with how we have handled
+      your information, you can complain to the Information Commissioner's
+      Office at <a href="https://ico.org.uk/">ico.org.uk</a>.
     </p>
   </article>
 </BaseLayout>
