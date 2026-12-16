@@ -96,7 +96,7 @@ resource "aws_cloudfront_distribution" "production" {
   default_root_object = "index.html"
   price_class         = "PriceClass_100"
   is_ipv6_enabled     = true
-  aliases             = var.production_certificate_arn == null ? [] : ["ronc-art.co.uk"]
+  aliases             = var.production_certificate_arn == null ? [] : ["ronc-art.co.uk", "www.ronc-art.co.uk"]
 
   origin {
     domain_name              = aws_s3_bucket.website.bucket_regional_domain_name

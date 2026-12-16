@@ -92,8 +92,8 @@ if (
   try {
     const config = createPlanConfig({
       account: process.env.AWS_ACCOUNT_ID,
-      oidc: process.env.GITHUB_OIDC_PROVIDER_ARN,
-      subject: process.env.GITHUB_PRODUCTION_OIDC_SUBJECT,
+      oidc: process.env.OIDC_PROVIDER_ARN,
+      subject: process.env.PRODUCTION_OIDC_SUBJECT,
       configuration: process.env.TF_PRODUCTION_CONFIG_JSON,
       sender: process.env.SES_SENDER_EMAIL,
       recipient: process.env.SES_RECIPIENT_EMAIL,
