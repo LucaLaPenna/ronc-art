@@ -4,7 +4,9 @@ The Playwright suite builds the actual Astro website and serves its static outpu
 
 Run `npm ci`, `npm run test:browser:install` and `npm run test:browser`.
 
-GitHub Actions runs six shards in parallel with two workers each. To reproduce the first shard locally, run `npm run test:browser -- --shard=1/6`. Change the first number to select another shard.
+GitHub Actions runs six shards in parallel with two workers each. Each shard uses the official Playwright Docker image, which includes Chromium, WebKit and their system libraries. When updating `@playwright/test`, update the image tag in `.github/workflows/browser.yml` to the same version.
+
+To reproduce the first shard locally, run `npm run test:browser -- --shard=1/6`. Change the first number to select another shard.
 
 The Responsive browser tests check combines the shard reports into one HTML report in the `browser-test-results` artifact for seven days. A failed shard fails the check even when the report merges successfully. The `skip-browser-tests` label applies only to pull requests.
 
