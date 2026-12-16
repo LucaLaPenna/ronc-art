@@ -93,9 +93,13 @@ const methods = [
     font-size: var(--text-sm);
     color: var(--color-olive-ink);
   }
+  /* Plain body font: the heading serif's old-style digits made phone
+     numbers look uneven. */
   .value {
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-size: 1.1rem;
+    font-weight: var(--weight-strong);
+    font-variant-numeric: lining-nums;
     overflow-wrap: anywhere;
   }
   @media (prefers-reduced-motion: reduce) {
