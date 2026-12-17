@@ -184,7 +184,7 @@ export const fullBathroomRenovation: Project = {
   videos: [
     {
       src: mediaUrl(
-        '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
+        '/indoor/004-bathroom-renovation/after/bathroom-before-and-after-v2.mp4',
       ),
       poster: mediaUrl(
         '/indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp',
@@ -223,7 +223,9 @@ export const stairsRenovation: Project = {
   ],
   videos: [
     {
-      src: mediaUrl('/indoor/005-stairs-renovation/during/stairs-tiling.mp4'),
+      src: mediaUrl(
+        '/indoor/005-stairs-renovation/during/stairs-tiling-v2.mp4',
+      ),
       poster: mediaUrl(
         '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
       ),

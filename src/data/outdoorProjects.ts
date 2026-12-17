@@ -43,13 +43,13 @@ export const patioAndPaths: Project = {
   ],
   videos: [
     {
-      src: mediaUrl('/outdoor/001-patio/after/patio-walkthrough.mp4'),
+      src: mediaUrl('/outdoor/001-patio/after/patio-walkthrough-v2.mp4'),
       poster: mediaUrl('/outdoor/001-patio/after/patio-finished.webp'),
       description:
         'Walk through the finished side passage and rear patio, showing the paving, edging and area beside the doors.',
     },
     {
-      src: mediaUrl('/outdoor/001-patio/after/entrance-walkthrough.mp4'),
+      src: mediaUrl('/outdoor/001-patio/after/entrance-walkthrough-v2.mp4'),
       poster: mediaUrl('/outdoor/001-patio/after/side-path-finished.webp'),
       description:
         'A closer look at the paving along the entrance path, including its border and the patterned tiles beside the door.',
@@ -117,13 +117,15 @@ export const gardenPatioAndSidePath: Project = {
   ],
   videos: [
     {
-      src: mediaUrl('/outdoor/002-patio/during/patio-slabs-being-laid.mp4'),
+      src: mediaUrl('/outdoor/002-patio/during/patio-slabs-being-laid-v2.mp4'),
       poster: mediaUrl('/outdoor/002-patio/during/patio-base-levelled.webp'),
       description:
         'The large grey slabs being bedded and spaced outside the doors during the work.',
     },
     {
-      src: mediaUrl('/outdoor/002-patio/after/patio-and-path-walkthrough.mp4'),
+      src: mediaUrl(
+        '/outdoor/002-patio/after/patio-and-path-walkthrough-v2.mp4',
+      ),
       poster: mediaUrl('/outdoor/002-patio/after/patio-finished.webp'),
       description:
         'Walk along the finished side path to the rear patio, showing the slabs and the dark block border.',

@@ -27,7 +27,7 @@ Media provenance:
 
 | Website asset (`indoor/004-bathroom-renovation/`) | Source                                    |
 | ------------------------------------------------- | ----------------------------------------- |
-| `after/bathroom-before-and-after.mp4`             | `2026-04-04-115753259.mp4`, unchanged     |
+| `after/bathroom-before-and-after-v2.mp4`          | `2026-04-04-115753259.mp4`, H.264 720 px  |
 | `after/bathroom-finished-enhanced.webp`           | `2026-04-04-115753259.mp4`, frame at 33 s |
 
 The project is numbered 004 because the video-only bathroom renovation uses

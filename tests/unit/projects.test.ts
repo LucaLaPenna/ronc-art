@@ -21,7 +21,9 @@ describe('approved portfolio content', () => {
     ).toBe(3);
     expect(patio?.videos).toHaveLength(2);
     for (const video of patio?.videos ?? []) {
-      expect(video.src).toMatch(/^\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/);
+      expect(video.src).toMatch(
+        /^\/outdoor\/001-patio\/after\/[a-z0-9-]+\.mp4$/,
+      );
       expect(video.poster).toMatch(
         /^\/outdoor\/001-patio\/after\/[a-z-]+\.webp$/,
       );
@@ -40,7 +42,7 @@ describe('approved portfolio content', () => {
     expect(bathroom?.videos).toHaveLength(2);
     for (const video of bathroom?.videos ?? []) {
       expect(video.src).toMatch(
-        /^\/indoor\/001-bathroom-tiling\/(before|after)\/[a-z-]+\.mp4$/,
+        /^\/indoor\/001-bathroom-tiling\/(before|after)\/[a-z0-9-]+\.mp4$/,
       );
       expect(video.description.length).toBeGreaterThan(0);
     }
@@ -60,11 +62,11 @@ describe('approved portfolio content', () => {
       : [];
     expect(sources).toHaveLength(10);
     expect(sources[5]).toBe(
-      '/outdoor/002-patio/during/patio-slabs-being-laid.mp4',
+      '/outdoor/002-patio/during/patio-slabs-being-laid-v2.mp4',
     );
     expect(sources[6]).toMatch(/\/after\/.+\.webp$/);
     expect(sources[9]).toBe(
-      '/outdoor/002-patio/after/patio-and-path-walkthrough.mp4',
+      '/outdoor/002-patio/after/patio-and-path-walkthrough-v2.mp4',
     );
   });
   it('places the kitchen tiling during-work video between before and after', () => {
@@ -108,7 +110,7 @@ describe('approved portfolio content', () => {
     );
     for (const video of patio?.videos ?? []) {
       expect(video.src).toMatch(
-        /^https:\/\/media\.example\.net\/outdoor\/001-patio\/after\/[a-z-]+\.mp4$/,
+        /^https:\/\/media\.example\.net\/outdoor\/001-patio\/after\/[a-z0-9-]+\.mp4$/,
       );
     }
   });
@@ -156,7 +158,7 @@ describe('approved portfolio content', () => {
         )
       : [];
     expect(sources).toEqual([
-      '/indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4',
+      '/indoor/004-bathroom-renovation/after/bathroom-before-and-after-v2.mp4',
     ]);
   });
   it('shows the brick-style kitchen splashback as one video, off the carousel', () => {
@@ -203,7 +205,7 @@ describe('approved portfolio content', () => {
     expect(sources).toEqual([
       '/indoor/005-stairs-renovation/before/stairs-stripped.webp',
       '/indoor/005-stairs-renovation/after/stairs-finished.webp',
-      '/indoor/005-stairs-renovation/during/stairs-tiling.mp4',
+      '/indoor/005-stairs-renovation/during/stairs-tiling-v2.mp4',
     ]);
   });
   it('uses unique URL-safe project slugs', () => {

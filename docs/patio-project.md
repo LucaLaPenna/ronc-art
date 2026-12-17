@@ -23,15 +23,15 @@ repository. No AI alterations or invented project photographs are used.
 
 Media provenance, source archive `wetransfer_patio_2026-12-10_2222.zip`:
 
-| Website asset               | Source                                |
-| --------------------------- | ------------------------------------- |
-| `patio-finished.webp`       | `1000047457.mp4`, frame at 33 seconds |
-| `side-path-finished.webp`   | `1000047457.mp4`, frame at 3 seconds  |
-| `garden-before.webp`        | `1000044779.jpg`                      |
-| `side-path-before.webp`     | `1000043887.jpg`                      |
-| `side-entrance-before.webp` | `1000044780.jpg`                      |
-| `patio-walkthrough.mp4`     | `1000047457.mp4`                      |
-| `entrance-walkthrough.mp4`  | `1000047452.mp4`                      |
+| Website asset                 | Source                                |
+| ----------------------------- | ------------------------------------- |
+| `patio-finished.webp`         | `1000047457.mp4`, frame at 33 seconds |
+| `side-path-finished.webp`     | `1000047457.mp4`, frame at 3 seconds  |
+| `garden-before.webp`          | `1000044779.jpg`                      |
+| `side-path-before.webp`       | `1000043887.jpg`                      |
+| `side-entrance-before.webp`   | `1000044780.jpg`                      |
+| `patio-walkthrough-v2.mp4`    | `1000047457.mp4`                      |
+| `entrance-walkthrough-v2.mp4` | `1000047452.mp4`                      |
 
 Copy describes visible paving and edging only, without dates, precise property
 location, material specifications or claims about drainage/other building work.
