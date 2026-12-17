@@ -212,9 +212,11 @@ resource "aws_iam_role_policy" "production_apply" {
         Condition = { StringEquals = { "aws:ResourceTag/Project" = "ronc-art" } }
       },
       {
-        # CreateStage checks tagging on the stages collection itself.
+        # CreateStage is apigateway:POST on the stages collection, which has no
+        # tags of its own, so it needs the request tag. API Gateway may also
+        # check apigateway:TagResource for the inline tags, so allow both.
         Effect    = "Allow"
-        Action    = ["apigateway:TagResource"]
+        Action    = ["apigateway:POST", "apigateway:TagResource"]
         Resource  = "arn:aws:apigateway:${var.aws_region}::/apis/*/stages"
         Condition = { StringEquals = { "aws:RequestTag/Project" = "ronc-art" } }
       },

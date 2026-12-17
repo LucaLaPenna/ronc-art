@@ -38,7 +38,7 @@ run "production" {
     condition = [for s in jsondecode(aws_iam_role_policy.production_apply[0].policy).Statement : s
       if contains(s.Action, "apigateway:TagResource")] == [{
         Effect    = "Allow"
-        Action    = ["apigateway:TagResource"]
+        Action    = ["apigateway:POST", "apigateway:TagResource"]
         Resource  = "arn:aws:apigateway:eu-west-2::/apis/*/stages"
         Condition = { StringEquals = { "aws:RequestTag/Project" = "ronc-art" } }
     }]
