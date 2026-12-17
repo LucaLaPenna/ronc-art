@@ -7,6 +7,8 @@
   --color-stone: #d4c9b8;
   --color-ivory: #f5f3ee;
   --color-text: #242722;
+  /* Form errors only: AA contrast on ivory, paired with text, never colour alone. */
+  --color-error: #9e2a1f;
   /* Surfaces derived from the palette, so cards and gradients stay in step. */
   --color-paper: #fffdf8;
   --color-sand: #e9e2d6;

@@ -1,5 +1,6 @@
+import { checkContactFields } from './contactFieldRules.js';
+
 export const MAX_ENQUIRY_BYTES = 4096;
-export const MAX_MESSAGE_LENGTH = 2000;
 
 export interface Enquiry {
   name: string;
@@ -16,14 +17,6 @@ export type EnquiryResult =
   | { ok: false; reason: 'invalid' | 'too_large' | 'spam' };
 
 const encoder = new TextEncoder();
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function containsControlCharacters(value: string): boolean {
-  return [...value].some((character) => {
-    const code = character.charCodeAt(0);
-    return code < 32 && code !== 9 && code !== 10 && code !== 13;
-  });
-}
 
 export function validateEnquiry(raw: string): EnquiryResult {
   if (encoder.encode(raw).byteLength > MAX_ENQUIRY_BYTES) {
@@ -62,22 +55,10 @@ export function validateEnquiry(raw: string): EnquiryResult {
   const name = fields.name.trim();
   const email = fields.email.trim();
   const phone = fields.phone.trim();
-  const phoneDigits = phone.replace(/\D/g, '');
   const message = (fields.message ?? '').trim();
 
   if (
-    name.length < 2 ||
-    name.length > 120 ||
-    email.length > 254 ||
-    !emailPattern.test(email) ||
-    phone.length > 32 ||
-    !/^\+?[0-9(). -]+$/.test(phone) ||
-    phoneDigits.length < 7 ||
-    phoneDigits.length > 15 ||
-    message.length > MAX_MESSAGE_LENGTH ||
-    containsControlCharacters(name + email + message) ||
-    name.includes('\n') ||
-    name.includes('\r')
+    Object.keys(checkContactFields({ name, email, phone, message })).length > 0
   ) {
     return { ok: false, reason: 'invalid' };
   }
