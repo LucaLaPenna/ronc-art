@@ -57,13 +57,12 @@ export function checkContactFields(values: Record<ContactField, string>) {
 
   if (!email) errors.email = 'Enter your email address.';
   else if (!isValidEmail(email) || hasControlCharacters(email)) {
-    errors.email = 'Enter a valid email address, like name@example.com.';
+    errors.email = 'Enter a valid email address.';
   }
 
   if (!phone) errors.phone = 'Enter your phone number.';
   else if (!isValidUkPhone(phone)) {
-    errors.phone =
-      'Enter a valid UK phone number, like 07700 900123 or 01223 123456.';
+    errors.phone = 'Enter a valid UK phone number.';
   }
 
   if (message.length > MAX_MESSAGE_LENGTH) {
