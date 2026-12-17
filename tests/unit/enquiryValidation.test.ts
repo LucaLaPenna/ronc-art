@@ -26,6 +26,8 @@ describe('enquiry validation', () => {
     JSON.stringify({ ...valid, phone: undefined }),
     JSON.stringify({ ...valid, phone: 'invalid' }),
     JSON.stringify({ ...valid, phone: '123' }),
+    JSON.stringify({ ...valid, phone: '+1 202 555 0100' }),
+    JSON.stringify({ ...valid, email: 'customer@example' }),
     JSON.stringify({ ...valid, message: null }),
     JSON.stringify({ ...valid, unexpected: 'extra' }),
   ])('rejects invalid payload %s', (payload) => {

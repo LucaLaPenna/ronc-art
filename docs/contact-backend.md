@@ -5,6 +5,22 @@ handler, SES delivery adapter, static form and opt-in HTTP API infrastructure.
 The default build contains no enquiry form and the default Terraform
 configuration creates no contact resources.
 
+## Field validation
+
+`src/lib/contactFieldRules.ts` holds the email and phone rules. The browser
+form uses them to show a message under each problem field, and the Lambda
+runs the same rules through `validateEnquiry`, so requests that skip the page
+are rejected with `400`. Phone numbers must be UK numbers (`07…`, `01…`,
+`02…`, `+44…`, `+44 (0)…` or `0044…`, with optional spaces, hyphens or
+brackets). Email addresses need a dotted domain with a top-level domain of at
+least two letters.
+
+Changing these rules changes the Lambda code, so a release alone only updates
+the browser side. To update the Lambda, repeat steps 3 and 4 of
+[enquiry email setup](enquiry-email-setup.md): package and upload a new
+`contact/<commit sha>.zip`, then update `TF_PRODUCTION_CONFIG_JSON` with the
+new key and S3 version ID before publishing the release.
+
 Use `bash scripts/packageContact.sh` after installing locked dependencies to
 produce the reviewable Lambda zip. No upload or deployment is performed.
 The Lambda relies on the runtime-provided SES v3 SDK; verify the version and
