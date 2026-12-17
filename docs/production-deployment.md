@@ -34,6 +34,12 @@ remain in place. See [bootstrap](aws-bootstrap.md), [GitHub protections](github-
    `TF_PLAN_PASSPHRASE` before upload and Terraform output never reaches public logs.
    The owner reviews and approves **production-infrastructure**; the apply job
    decrypts and applies exactly that saved plan (Terraform rejects stale plans).
+   On plan or apply failure, the summary shows only recognised resource names
+   and fixed error categories. Raw diagnostics stay private and are deleted
+   during cleanup. For access denials, check CloudTrail in the deployment
+   region and the global IAM events in us-east-1. Inspect the failed event's
+   responseElements privately. After a partial apply, reconcile state and
+   review a fresh plan before retrying.
    Rejecting the approval stops the release before any website upload.
 6. The publish job then runs without manual approval. It rechecks trust, downloads that
    exact immutable artifact ID, verifies the archive checksum/manifest/public

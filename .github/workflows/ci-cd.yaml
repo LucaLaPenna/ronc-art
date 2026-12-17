@@ -200,10 +200,12 @@ jobs:
           terraform_wrapper: false
       - run: terraform fmt -diff -check -recursive infrastructure
       - run: bash -n scripts/scanTerraformPlan.sh
+      - run: bash -n scripts/releaseInfrastructure.sh
       - name: Validate state bootstrap
         run: |
           terraform -chdir=infrastructure/bootstrap init -backend=false -input=false -lockfile=readonly
           terraform -chdir=infrastructure/bootstrap validate
+          terraform -chdir=infrastructure/bootstrap test
       - name: Validate website infrastructure
         run: |
           terraform -chdir=infrastructure init -backend=false -input=false -lockfile=readonly

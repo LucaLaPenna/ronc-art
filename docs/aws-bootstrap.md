@@ -36,6 +36,25 @@ Use the pinned Terraform version in CI and the committed provider lockfiles.
 8. Only after approved provisioning, populate protected environment secrets
    from reviewed outputs. Validate GitHub protections before enabling delivery.
 
+## API Gateway prerequisites for production
+
+Use the existing private bootstrap state before enabling or retrying the contact
+API. When production apply is enabled, bootstrap manages the shared
+`AWSServiceRoleForAPIGateway` for `ops.apigateway.amazonaws.com`. If the role
+already exists outside this state, confirm ownership and import its ARN into
+`aws_iam_service_linked_role.api_gateway[0]` before planning. Never delete the
+shared role to resolve a conflict. Disabling apply requires a separate ownership
+review because Terraform protects this role from destruction.
+
+Review the bootstrap plan for the role and the production apply policy. The
+deployment role cannot create service linked roles. Its additional tagging
+permission covers stage collections in the configured region only when the
+request carries `Project=ronc-art`. API Gateway checks `apigateway:TagResource`
+during CreateStage even though IAM Access Analyzer may flag the action as
+[unrecognised](https://repost.aws/questions/QUMw9zvPe8RQ6SiE7YDEKmRQ/).
+After the approved bootstrap apply, generate a fresh release plan and check that
+it accounts for resources already created by any partial apply.
+
 ## State access and recovery
 
 The state bucket inherits AWS-managed KMS encryption. Verify the chosen operator
