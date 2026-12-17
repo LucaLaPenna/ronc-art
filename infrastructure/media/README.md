@@ -55,8 +55,8 @@ Use key prefixes by project type and number, with before and after folders. The 
 ```text
 outdoor/001-patio/after/patio-finished.webp
 outdoor/001-patio/after/side-path-finished.webp
-outdoor/001-patio/after/patio-walkthrough.mp4
-outdoor/001-patio/after/entrance-walkthrough.mp4
+outdoor/001-patio/after/patio-walkthrough-v2.mp4
+outdoor/001-patio/after/entrance-walkthrough-v2.mp4
 outdoor/001-patio/before/garden.webp
 outdoor/001-patio/before/side-path.webp
 outdoor/001-patio/before/side-entrance.webp
@@ -80,9 +80,9 @@ The second patio project expects:
 outdoor/002-patio/after/patio-finished.webp
 outdoor/002-patio/after/side-path-finished.webp
 outdoor/002-patio/after/patio-from-doors.webp
-outdoor/002-patio/after/patio-and-path-walkthrough.mp4
+outdoor/002-patio/after/patio-and-path-walkthrough-v2.mp4
 outdoor/002-patio/during/patio-base-levelled.webp
-outdoor/002-patio/during/patio-slabs-being-laid.mp4
+outdoor/002-patio/during/patio-slabs-being-laid-v2.mp4
 outdoor/002-patio/before/house-wall-dug-out.webp
 outdoor/002-patio/before/garden-cleared.webp
 outdoor/002-patio/before/old-patio-lifted.webp
@@ -110,7 +110,7 @@ indoor/003-bathroom-renovation/after/bathroom-finished.webp
 The full bathroom renovation project, a single video, expects:
 
 ```text
-indoor/004-bathroom-renovation/after/bathroom-before-and-after.mp4
+indoor/004-bathroom-renovation/after/bathroom-before-and-after-v2.mp4
 indoor/004-bathroom-renovation/after/bathroom-finished-enhanced.webp
 ```
 
@@ -118,7 +118,7 @@ The staircase renovation project expects:
 
 ```text
 indoor/005-stairs-renovation/before/stairs-stripped.webp
-indoor/005-stairs-renovation/during/stairs-tiling.mp4
+indoor/005-stairs-renovation/during/stairs-tiling-v2.mp4
 indoor/005-stairs-renovation/after/stairs-finished.webp
 ```
 
@@ -135,6 +135,17 @@ The brick-style kitchen splashback project, a single video, expects:
 indoor/007-kitchen-tiling/after/kitchen-splashback-walkthrough.mp4
 indoor/007-kitchen-tiling/after/kitchen-splashback-finished.webp
 ```
+
+Phone videos must be re-encoded before upload. Originals are usually HEVC, which many browsers cannot play, and store portrait orientation as a rotation flag, which some mobile browsers ignore, so the video shows sideways. Bake the rotation in, use H.264 and drop audio and metadata:
+
+```sh
+ffmpeg -i original.mp4 -map 0:v:0 -an -vf "scale=720:-2,fps=30" \
+  -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p \
+  -map_metadata -1 -metadata:s:v:0 rotate=0 -movflags +faststart output.mp4
+ffprobe -v error -show_streams output.mp4 | grep -E "codec_name|width|height|rotat"
+```
+
+The check should show `h264`, a portrait size such as 720x1280 for a portrait video, and no rotation.
 
 Other types number independently, such as `indoor/001-kitchen/`. Upload optimised WebP images and MP4 videos with the right content type:
 

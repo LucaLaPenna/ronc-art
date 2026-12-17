@@ -21,11 +21,11 @@ invented photographs are used.
 
 Media provenance, source folder `wetransfer_renovation-stairs_2026-12-13_2159`:
 
-| Website asset (`indoor/005-stairs-renovation/`) | Source                           |
-| ----------------------------------------------- | -------------------------------- |
-| `before/stairs-stripped.webp`                   | `20261028_084753.jpg`, cropped   |
-| `during/stairs-tiling.mp4`                      | `20261102_114341.mp4`, unchanged |
-| `after/stairs-finished.webp`                    | `20261121_111513.jpg`, cropped   |
+| Website asset (`indoor/005-stairs-renovation/`) | Source                              |
+| ----------------------------------------------- | ----------------------------------- |
+| `before/stairs-stripped.webp`                   | `20261028_084753.jpg`, cropped      |
+| `during/stairs-tiling-v2.mp4`                   | `20261102_114341.mp4`, H.264 720 px |
+| `after/stairs-finished.webp`                    | `20261121_111513.jpg`, cropped      |
 
 Copy describes the visible work only: the riser tiling, the stained treads and
 the painted balustrade. It does not mention dates, location or material

@@ -18,18 +18,18 @@ No AI alterations or invented photographs are used.
 
 Media provenance, source folder `wetransfer_patio_2026-12-10_2229`:
 
-| Website asset (`outdoor/002-patio/`)   | Source                |
-| -------------------------------------- | --------------------- |
-| `before/house-wall-dug-out.webp`       | `20230522_100148.jpg` |
-| `before/garden-cleared.webp`           | `20230522_182232.jpg` |
-| `before/old-patio-lifted.webp`         | `20230522_182235.jpg` |
-| `before/side-garden-cleared.webp`      | `20230522_182243.jpg` |
-| `during/patio-base-levelled.webp`      | `20230524_205019.jpg` |
-| `after/patio-finished.webp`            | `20230601_110740.jpg` |
-| `after/side-path-finished.webp`        | `20230601_110806.jpg` |
-| `after/patio-from-doors.webp`          | `20230601_110846.jpg` |
-| `during/patio-slabs-being-laid.mp4`    | `20230529_141512.mp4` |
-| `after/patio-and-path-walkthrough.mp4` | `20230605_121110.mp4` |
+| Website asset (`outdoor/002-patio/`)      | Source                |
+| ----------------------------------------- | --------------------- |
+| `before/house-wall-dug-out.webp`          | `20230522_100148.jpg` |
+| `before/garden-cleared.webp`              | `20230522_182232.jpg` |
+| `before/old-patio-lifted.webp`            | `20230522_182235.jpg` |
+| `before/side-garden-cleared.webp`         | `20230522_182243.jpg` |
+| `during/patio-base-levelled.webp`         | `20230524_205019.jpg` |
+| `after/patio-finished.webp`               | `20230601_110740.jpg` |
+| `after/side-path-finished.webp`           | `20230601_110806.jpg` |
+| `after/patio-from-doors.webp`             | `20230601_110846.jpg` |
+| `during/patio-slabs-being-laid-v2.mp4`    | `20230529_141512.mp4` |
+| `after/patio-and-path-walkthrough-v2.mp4` | `20230605_121110.mp4` |
 
 Copy describes the visible paving and groundwork only. It does not mention
 drainage or plumbing, dates, location or material specifications.
