@@ -49,8 +49,10 @@ review because Terraform protects this role from destruction.
 Review the bootstrap plan for the role and the production apply policy. The
 deployment role cannot create service linked roles. Its additional tagging
 permission covers stage collections in the configured region only when the
-request carries `Project=ronc-art`. API Gateway checks `apigateway:TagResource`
-during CreateStage even though IAM Access Analyzer may flag the action as
+request carries `Project=ronc-art`. CreateStage is `apigateway:POST` on
+`/apis/<id>/stages`; that collection has no tags, so the grant uses the request
+tag. The same statement also allows `apigateway:TagResource`, which API Gateway
+may check for inline tags even though IAM Access Analyzer reports it as
 [unrecognised](https://repost.aws/questions/QUMw9zvPe8RQ6SiE7YDEKmRQ/).
 After the approved bootstrap apply, generate a fresh release plan and check that
 it accounts for resources already created by any partial apply.
