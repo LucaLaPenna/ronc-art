@@ -57,6 +57,7 @@ export const services = [
     details: [
       'We paint and decorate rooms and the outside of properties, preparing surfaces first for a clean, lasting finish.',
     ],
+    photoProject: 'stairs-renovation',
   },
   {
     slug: 'exterior-works',
